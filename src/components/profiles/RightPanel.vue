@@ -192,10 +192,10 @@
 </script>
 
 <template>
-    <div>
+    <div :class="managed ? 'h-full flex flex-col' : ''">
         <div
             class="bg-white/90 dark:bg-gray-900/80 backdrop-blur-md misub-radius-lg border border-gray-100/80 dark:border-white/10 shadow-sm transition-all duration-300"
-            :class="compact ? 'p-4' : 'p-6'"
+            :class="[compact ? 'p-4' : 'p-6', managed ? 'flex-1' : '']"
         >
             <h3
                 class="font-bold text-gray-900 dark:text-white mb-4 list-item-animation"

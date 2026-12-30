@@ -1,4 +1,5 @@
-import { mount, RouterLinkStub } from '@vue/test-utils';
+import { mount, RouterLinkStub, flushPromises } from '@vue/test-utils';
+import QRCode from 'qrcode';
 import { createPinia } from 'pinia';
 import { describe, expect, it } from 'vitest';
 import SwiftManagedLink from '../../src/components/SwiftManagedLink.vue';
@@ -20,7 +21,7 @@ describe('integrated managed link card', () => {
         expect(grid.classes()).toContain('flex-wrap');
         expect(grid.findAll('a')).toHaveLength(7);
         expect(grid.findAll('a').every(button => button.classes().includes('flex-none') && !button.classes().includes('w-full'))).toBe(true);
-        for (const [id, filename] of [['Clash','clash-original.png'], ['QuantumultX','quantumultx-brand-official.png'], ['Singbox','singbox-official.png'], ['Surfboard','surfboard-official.png'], ['V2Ray','v2rayng-official.png'], ['Shadowrocket','shadowrocket-official.jpg'], ['Surge','surge-brand-official.png']]) {
+        for (const [id, filename] of [['Clash','clash-reference.webp'], ['QuantumultX','quantumultx-reference.webp'], ['Singbox','singbox-reference.svg'], ['Surfboard','surfboard-reference.svg'], ['V2Ray','v2rayng-official.png'], ['Shadowrocket','shadowrocket-reference.webp'], ['Surge','surge-reference.svg']]) {
             expect(wrapper.get('[data-format='+id+'] img').attributes('src')).toBe('/icons/clients/'+filename);
         }
         wrapper.unmount();
@@ -46,6 +47,9 @@ describe('integrated managed link card', () => {
     it('opens the dedicated scheme directly and keeps manual fallback scoped to the clicked client', async () => {
         const wrapper = view({subscription: link, active: true});
         expect(wrapper.get('textarea').element.value).toBe(link);
+        await flushPromises();
+        const svg = await QRCode.toString(link, { type: 'svg', width: 180, margin: 2, errorCorrectionLevel: 'M' });
+        expect(wrapper.get('[data-testid="managed-inline-qr"]').attributes('src')).toBe('data:image/svg+xml;base64,' + btoa(svg));
         expect(wrapper.find('[data-testid="managed-base-copy"]').exists()).toBe(true);
         await wrapper.get('[data-testid="managed-base-qr"]').trigger('click');
         expect(wrapper.emitted('qrcode').at(-1)[0]).toBe(link);
@@ -62,6 +66,9 @@ describe('integrated managed link card', () => {
         expect(wrapper.emitted('qrcode').at(-1)[0]).toBe(expected);
         await wrapper.setProps({subscription: nextLink});
         expect(wrapper.get('textarea').element.value).toBe(nextLink);
+        await flushPromises();
+        const nextSvg = await QRCode.toString(nextLink, { type: 'svg', width: 180, margin: 2, errorCorrectionLevel: 'M' });
+        expect(wrapper.get('[data-testid="managed-inline-qr"]').attributes('src')).toBe('data:image/svg+xml;base64,' + btoa(nextSvg));
         expect(wrapper.find('[data-testid="managed-copy-link"]').exists()).toBe(false);
         expect(wrapper.get('[data-format="Shadowrocket"]').attributes('href')).toBe(managedClientImport('Shadowrocket', nextLink + '?format=shadowrocket'));
         wrapper.unmount();
@@ -84,12 +91,14 @@ describe('integrated managed link card', () => {
         await wrapper.setProps({active: false});
         expect(wrapper.html()).not.toContain(link);
         expect(wrapper.find('[data-format]').exists()).toBe(false);
+        expect(wrapper.find('[data-testid="managed-inline-qr"]').exists()).toBe(false);
         expect(wrapper.find('[data-testid="managed-qr-link"]').exists()).toBe(false);
         wrapper.unmount();
     });
     it('translates the single component into English', () => {
         const wrapper = view({subscription: link, active: true}, 'en-US');
         expect(wrapper.text()).toContain('Quick import to a client');
+        expect(wrapper.text()).toContain('Scan to import the subscription');
         expect(wrapper.text()).not.toContain('Universal');
         expect(wrapper.text()).not.toContain('dashboard.linkCard');
         wrapper.unmount();

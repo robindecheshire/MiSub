@@ -46,3 +46,14 @@ Additional original downloader artwork (2026-12-30):
 - quantumultx-brand-official.png: [https://quantumult.app/x/quantumult_files/logo.png](https://quantumult.app/x/quantumult_files/logo.png) — SHA-256 96be7ebb66b56af06ab4069018c87bdc90a600214862a2131cff71ff5705264d
 
 The six GitHub repository marks are upstream GPL-3.0 artwork; see each repository and existing GPL license copy. Surge and Quantumult X official website marks remain property of their respective owners. The reference's black Quantumult-type glyph is not verified as current Quantumult X artwork; the genuine developer brand is used instead. Surfboard's import pill uses a monochrome CSS presentation of the official arrow logo; the download card retains the official full-color source.
+
+### Reference site client glyphs (2026-12-30)
+
+At Robin's explicit request, the six exact small client identification icons in the rendered public-CDN assets of the open reference page (sufe.us/settings and /dashboard) are bundled locally in the import card. The actual asset URLs were read from the six client buttons, and the selected image files were exported; no account URLs, QR codes, cookies or private page contents were copied. These are the reference site's presentation assets, not claimed to be the official/current versions. Download cards continue using genuine upstream app marks.
+
+- clash-reference.webp: [Clash.9gwri62wr1.webp](https://cdn.jsdelivr.net/gh/dc8683/picx-images-hosting@master/rocket/Clash.9gwri62wr1.webp) — SHA-256 e2b3d62f637daf8bc9f9156329ffaf4bb61ee9735ab3cd03e799119f8b38f428
+- shadowrocket-reference.webp: [Shadowrocket.8z6ptl1j67.webp](https://cdn.jsdelivr.net/gh/dc8683/picx-images-hosting@master/rocket/Shadowrocket.8z6ptl1j67.webp) — SHA-256 de408c73406b10e3f4bc842277ac526d35c7fe3960d29c1e318e44e1907271c9
+- surge-reference.svg: [Surge.8s3hy5fdqo.svg](https://cdn.jsdelivr.net/gh/dc8683/picx-images-hosting@master/rocket/Surge.8s3hy5fdqo.svg) — SHA-256 75a4cb80ee646201861c924e1b2084a9e698457c5f49a46f0dd5533d8f690dad
+- quantumultx-reference.webp: [Quantumult.102cyimf66.webp](https://cdn.jsdelivr.net/gh/dc8683/picx-images-hosting@master/rocket/Quantumult.102cyimf66.webp) — SHA-256 66f926838306a939e641fe77aab5e014f71b2b27db2d7ec272e179cde58e3370
+- singbox-reference.svg: [Singbox.espc7ryvj.svg](https://cdn.jsdelivr.net/gh/dc8683/picx-images-hosting@master/rocket/Singbox.espc7ryvj.svg) — SHA-256 2f14bc985fe00cecda1213ee74dade3a357d880e6d57c196f254f810428524ae
+- surfboard-reference.svg: [Surfboard.8vn3vv8ggg.svg](https://cdn.jsdelivr.net/gh/dc8683/picx-images-hosting@master/rocket/Surfboard.8vn3vv8ggg.svg) — SHA-256 691a5d2844d65e053a6e8aea10c10a6158af1d746524ca414a4bfaaa6ede6bfa

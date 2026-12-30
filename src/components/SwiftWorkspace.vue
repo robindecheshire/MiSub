@@ -133,8 +133,8 @@ function qrcode(url, title) {
                 :total-nodes-count="nodes.length" nodes-path="/dashboard/nodes"
                 :active-profiles-count="1" @navigate="(path, query) => router.push({ path, query })"
             />
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="lg:col-span-2 space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-6 items-stretch" data-testid="managed-dashboard-columns">
+                <div class="min-w-0 space-y-6" data-testid="managed-dashboard-left">
                     <section :class="card">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                             <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2"><BaseIcon :path="NAV_ICONS.dashboard" className="h-5 w-5 text-primary-500" />订阅状态</h2>
@@ -162,7 +162,7 @@ function qrcode(url, title) {
                         </div>
                     </section>
                 </div>
-                <div class="lg:col-span-1 space-y-6">
+                <div class="min-w-0 h-full" data-testid="managed-dashboard-right">
                     <RightPanel managed-mode :managed-subscription="workspace.subscription" :managed-active="canImport" :managed-loading="loading" @qrcode="qrcode" />
                 </div>
             </div>

@@ -48,7 +48,7 @@ it('shows the authenticated subscription and copies the selected format in one c
     expect(workspaceView.text()).toContain('197 GB')
     expect(workspaceView.text()).toContain('订阅状态')
     expect(workspaceView.text()).not.toContain('订阅健康')
-    expect(workspaceView.text()).toContain('导入订阅链接')
+    expect(workspaceView.text()).toContain('订阅中心')
     expect(workspaceView.text()).not.toContain('生成订阅链接')
     expect(workspaceView.text()).not.toContain('新手使用指南')
     expect(workspaceView.text()).not.toContain('选择订阅内容')
