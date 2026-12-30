@@ -89,7 +89,6 @@
     - 写入：`misub_error_reports`，最多保留 100 条。
     - 限制：消息、stack、附加数据长度限制；内存级去重与每分钟持久化预算。
 
-- `GET /api/clients*`
     - Handler：`handleClientRequest()`，`functions/modules/handlers/client-handler.js`
     - 认证：公开只读。
     - 读取：`misub_clients_v1`；无 KV 或存储暂停时回退内置默认客户端列表。
@@ -211,7 +210,7 @@
     - 读取：旧 `misub_data_v1` 与新 `misub_subscriptions_v1`。
     - 写入：`misub_subscriptions_v1`、`misub_profiles_v1`、旧数据备份 key，并删除旧 key。
 
-- `POST/DELETE /api/clients*`、`POST /api/clients/init`
+- `GET/POST/DELETE /api/clients*`、`POST /api/clients/init`（管理员鉴权；普通成员登录后使用内建官方下载目录）
     - Handler：`handleClientRequest()`
     - 写入：`misub_clients_v1`。
 
@@ -346,7 +345,7 @@
 
 ## 当前值得关注的边界
 
-- `GET /api/clients*` 是公开只读接口，但当前可能在图标迁移时写回 KV；如果未来要严格区分只读公开接口，可单独收敛这个副作用。
+- `GET /api/clients*` 需要管理员鉴权；普通成员在经验证的订阅会话中查看内建官方客户端目录。
 - `POST /api/public/guestbook` 与 `POST /api/system/error_report` 是公开写接口，已有限制与节流，但仍是滥用风险点，后续可补更明确的速率限制/验证码/Turnstile 方案。
 - `/api/auth_debug` 与 `/api/auth_check` 不要求登录，但默认关闭；部署时必须保持 `ENABLE_AUTH_DIAGNOSTICS` 关闭，除非正在排查登录问题。
 - `/api/cron/trigger` 已与 `/cron` 收敛到同一条节点快照刷新链路，旧的独立定时实现已删除；后续只需跟踪外部监控是否仍在使用旧入口。

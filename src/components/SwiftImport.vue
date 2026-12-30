@@ -33,7 +33,7 @@ function launch(app) {
   <div ref="panel" class="quick" @keydown.esc="open=''">
     <div class="flex items-center justify-between gap-2">
       <h2 class="text-base font-bold">便捷导入</h2>
-      <RouterLink to="/help" target="_blank" rel="noopener">使用教程 ↗</RouterLink>
+      <RouterLink to="/help">使用教程 ↗</RouterLink>
     </div>
     <div class="choices">
       <div v-for="app in apps" :key="app" class="relative" @focusout="e=>{if(e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && open===app)open=''}">

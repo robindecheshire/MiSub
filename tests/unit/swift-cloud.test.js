@@ -10,6 +10,7 @@ import { MAIN_NAV_ITEMS, MEMBER_NAV_ITEMS, isMemberDashboardPath } from '../../s
 import { endAdminWorkspace, endMemberWorkspace, adminWorkspace, memberWorkspace, refreshAdminWorkspace, refreshTrafficUsage } from '../../src/stores/member-workspace.js'
 const link='https://x8v3kn7q2mf9wr6j4t.294815.xyz:9446/s/'+'a'.repeat(43)
 let view, workspaceView, router
+const realSetTimeout = globalThis.setTimeout
 async function login(admin=false,total=200e9){
     const row={up:1e9,down:2e9,total,id:'friend1',enabled:true,gb:200,label:'Sample',revision:0}
     vi.stubGlobal('fetch',vi.fn(async(url)=>({ok:true,json:async()=>url.endsWith('/workspace')
@@ -31,6 +32,8 @@ async function login(admin=false,total=200e9){
     await flushPromises()
     if(!admin){
         workspaceView=mount(SwiftWorkspace,{global:{plugins:[router,createPinia(),createI18n({initialLocale:'zh-CN'})],stubs:{StatCards:{props:['formattedTotalRemainingTraffic'],template:'<div>{{ formattedTotalRemainingTraffic }}</div>'}}}})
+        for(let i=0;i<100 && !memberWorkspace.value?.credentialsReady;i++) await new Promise(resolve=>realSetTimeout(resolve,10))
+        expect(memberWorkspace.value?.credentialsReady).toBe(true)
         await flushPromises()
     }
 }
@@ -210,7 +213,7 @@ it('uses the actual CopyButton for each personal node', async()=>{
     expect(copy).toHaveBeenCalledWith('proxies: []')
 })
 
-it('allocates the freed navigation slot to help without treating the public guide as a member dashboard', () => {
+it('allocates the freed navigation slot to help without treating the authenticated guide as a member dashboard', () => {
     expect(MAIN_NAV_ITEMS.map(item => item.path)).toEqual(['/dashboard','/dashboard/subscriptions','/dashboard/nodes','/help','/dashboard/settings'])
     expect(MEMBER_NAV_ITEMS.map(item => item.path)).toEqual(['/dashboard','/dashboard/subscriptions','/dashboard/nodes','/help'])
     expect(isMemberDashboardPath('/help')).toBe(false)

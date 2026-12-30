@@ -1,7 +1,10 @@
 <script setup>
     import { computed } from 'vue';
+    import { useI18n } from '../../i18n/index.js';
+    const { t } = useI18n();
 
     defineProps({
+        showHelp: { type: Boolean, default: false },
         hideBranding: {
             type: Boolean,
             default: false,
@@ -30,7 +33,7 @@
                 </template>
                 <template v-else> Copyright © {{ currentYear }}. All Rights Reserved. </template>
             </p>
-            <a href="/help" class="hover:text-primary-500 dark:hover:text-primary-400 hover:opacity-80">使用教程</a>
+            <RouterLink v-if="showHelp" to="/help" class="hover:text-primary-500 dark:hover:text-primary-400 hover:opacity-80">{{ t('nav.help') }}</RouterLink>
 
         </div>
     </footer>

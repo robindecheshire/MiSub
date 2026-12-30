@@ -22,7 +22,7 @@ describe('API route access boundaries', () => {
         SettingsCache.clear();
     });
 
-    it('keeps documented public read endpoints reachable without an admin session', async () => {
+    it('keeps public configuration and profiles reachable but protects the client catalog', async () => {
         const env = { MISUB_KV: createKv() };
 
         const publicConfig = await handleApiRequest(
@@ -40,7 +40,7 @@ describe('API route access boundaries', () => {
 
         expect(publicConfig.status).toBe(200);
         expect(publicProfiles.status).toBe(200);
-        expect(publicClients.status).toBe(200);
+        expect(publicClients.status).toBe(401);
     });
 
     it('does not expose the custom login path through public configuration', async () => {

@@ -93,7 +93,7 @@
 </script>
 
 <template>
-    <div class="flex items-center gap-2">
+    <div class="nav-action-group flex items-center gap-2">
         <router-link
             v-if="canShowExplore"
             to="/explore"
@@ -106,6 +106,7 @@
 
         <button
             v-if="showPublicFeedback"
+            class="nav-public-feedback"
             @click="handlePublicFeedback"
             :class="buildBtnClass('neutral')"
             :title="t('nav.feedback')"

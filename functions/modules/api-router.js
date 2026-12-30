@@ -281,11 +281,6 @@ export async function handleApiRequest(request, env, context = null) {
         return await handleErrorReportRequest(request, env);
     }
 
-    // Public GET access for clients
-    if (path.startsWith('/clients') && request.method === 'GET') {
-        return await handleClientRequest(request, env);
-    }
-
     // Special handling for /data to return 200 OK for unauthenticated requests
     if (path === '/data') {
         if (!(await authMiddleware(request, env))) {
@@ -339,7 +334,7 @@ export async function handleApiRequest(request, env, context = null) {
         return createJsonResponse({ error: 'Unauthorized' }, 401);
     }
 
-    // Auth-only route for client management (POST, DELETE, etc.)
+    // Auth-only route for the configured client catalog and management
     if (path.startsWith('/clients')) {
         return await handleClientRequest(request, env);
     }

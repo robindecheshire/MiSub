@@ -1,5 +1,10 @@
 <script setup>
 import SwiftDownloads from '../components/SwiftDownloads.vue';
+import { computed } from 'vue';
+import { useSessionStore } from '../stores/session.js';
+import { memberWorkspace } from '../stores/member-workspace.js';
+const sessionStore = useSessionStore();
+const authorized = computed(() => sessionStore.sessionState === 'loggedIn' || !!memberWorkspace.value);
 const clients = [
     { name: 'Clash / Mihomo', supported: 'Clash Verge Rev、Clash Party、FlClash、ClashMI、ClashBox、Clash Meta for Android', steps: [
         '安装适合设备的客户端，进入仪表盘点击 Clash，若浏览器询问是否打开客户端，确认即可。',
@@ -33,7 +38,7 @@ const clients = [
 </script>
 
 <template>
-    <main class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6" data-testid="swift-help-page">
+    <main v-if="authorized" class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6" data-testid="swift-help-page">
         <header>
             <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">使用教程</h1>
             <p class="mt-3 text-sm leading-relaxed text-gray-500 dark:text-gray-400">先下载适合设备的客户端，再返回仪表盘使用对应的快速导入入口。订阅仅限本人使用，请妥善保管专属链接。</p>

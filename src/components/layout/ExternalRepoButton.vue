@@ -20,13 +20,14 @@
         :href="href"
         target="_blank"
         rel="noopener noreferrer"
+        class="nav-repo-btn"
         :class="className"
         title="GitHub"
         :aria-label="t('nav.githubRepo')"
     >
         <svg
             xmlns="http://www.w3.org/2000/svg"
-            class="h-5 w-5"
+            class="block h-5 w-5 shrink-0"
             fill="currentColor"
             viewBox="0 0 24 24"
         >

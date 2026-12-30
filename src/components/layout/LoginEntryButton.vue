@@ -27,13 +27,13 @@
 <template>
     <router-link
         :to="loginPath"
-        class="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 dark:text-red-400 dark:bg-red-900/30 dark:hover:bg-red-900/50 misub-radius-md transition-colors"
+        class="nav-login-btn inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-sm font-medium misub-radius-md transition-colors"
         :title="t('actions.login')"
         :aria-label="t('actions.login')"
     >
         <svg
             xmlns="http://www.w3.org/2000/svg"
-            class="h-4 w-4"
+            class="block h-4 w-4 shrink-0"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"

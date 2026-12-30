@@ -167,3 +167,55 @@
  .sc-balance{gap:4px;padding:4px 7px;font-size:11px}
  .sc-balance b{font-size:12px}
 }
+
+/* Public header: intrinsic brand width, consistent control baselines and blue theme. */
+.swift-shell .nav-brand-wrap{flex-shrink:0;gap:7px}
+.swift-shell .nav-brand-badge{flex-shrink:0}
+.swift-shell .nav-brand-text{white-space:nowrap;line-height:1.15}
+.swift-shell .nav-action-group{flex-shrink:0}
+.swift-shell .nav-action-btn{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;vertical-align:middle}
+.swift-shell .nav-repo-btn{color:var(--color-primary-600)}
+.swift-shell.dark .nav-repo-btn,.dark .swift-shell .nav-repo-btn{color:var(--color-primary-300)}
+.swift-shell .nav-repo-btn:hover,.swift-shell .nav-repo-btn:focus-visible{color:var(--color-primary-600);background:var(--sc-sky)}
+.swift-shell.dark .nav-repo-btn:hover,.dark .swift-shell .nav-repo-btn:hover{color:var(--color-primary-300)}
+.swift-shell .nav-login-btn{white-space:nowrap;flex-shrink:0;min-height:36px;line-height:1.2;color:var(--color-primary-700);background:var(--color-primary-100)}
+.swift-shell .nav-login-btn:hover{background:var(--color-primary-200)}
+.swift-shell.dark .nav-login-btn,.dark .swift-shell .nav-login-btn{color:var(--color-primary-300);background:#2676b533}
+.swift-shell.dark .nav-login-btn:hover,.dark .swift-shell .nav-login-btn:hover{background:#2676b555}
+.swift-shell .sc-public-header-row{gap:8px}
+@media(max-width:640px){
+ .swift-shell .sc-public-header-row{gap:6px}
+ .swift-shell .sc-public-header-row .nav-brand-badge-sm{width:28px;height:28px}
+ .swift-shell .sc-public-header-row .nav-brand-wrap{gap:5px}
+ .swift-shell .sc-public-header-row .nav-brand-text{font-size:16px;letter-spacing:-.4px}
+ .swift-shell .sc-public-nav-actions{gap:2px}
+ .swift-shell .sc-public-nav-actions .nav-action-btn{width:40px;height:40px;min-width:40px;min-height:40px;padding:8px}
+ .swift-shell .sc-public-nav-actions .nav-login-btn{min-height:40px;padding-inline:9px;font-size:13px;gap:4px}
+}
+@media(max-width:380px){
+ /* Keep all controls on one row. Only the brand may wrap at very narrow widths. */
+ .swift-shell .sc-public-header-row .nav-brand-text{font-size:15px;line-height:1.08}
+ .swift-shell .sc-public-nav-actions .nav-action-btn{width:36px;min-width:36px;padding:7px}
+ .swift-shell .sc-public-nav-actions .nav-login-btn{padding-inline:7px}
+}
+@media(max-width:340px){
+ .swift-shell .sc-public-header-row .nav-brand-text{max-width:52px;white-space:normal}
+ .swift-shell .sc-public-nav-actions .nav-action-btn{width:34px;min-width:34px;padding:6px}
+ .swift-shell .sc-public-nav-actions:has(.nav-public-feedback){gap:0}
+ .swift-shell .sc-public-nav-actions:has(.nav-public-feedback) .nav-action-btn{width:31px;min-width:31px}
+}
+
+@media(max-width:410px){
+ .swift-shell .sc-public-header-row:has(.nav-public-feedback) .nav-brand-text{max-width:52px;white-space:normal;line-height:1.08}
+}
+
+@media(max-width:640px){
+ .swift-shell .sc-mobile-auth-header .nav-brand-badge-sm{width:28px;height:28px}
+ .swift-shell .sc-mobile-auth-header .nav-brand-wrap{gap:5px}
+ .swift-shell .sc-mobile-auth-header .nav-brand-text{font-size:16px;letter-spacing:-.4px}
+ .swift-shell .sc-mobile-auth-header .nav-action-group{gap:2px}
+ .swift-shell .sc-mobile-auth-header .nav-action-btn{min-width:40px;width:40px;min-height:40px;justify-content:center}
+}
+@media(max-width:340px){
+ .swift-shell .sc-mobile-auth-header .nav-action-btn{min-width:36px;width:36px;padding:7px}
+}

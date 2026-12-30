@@ -47,7 +47,7 @@
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="safe-top-inset">
-                <div class="flex justify-between items-center h-16 md:h-[76px]">
+                <div class="sc-public-header-row flex justify-between items-center h-16 md:h-[76px]">
                     <BrandLogo
                         v-if="!hideBranding"
                         :to="isLoggedIn ? '/dashboard' : '/'"
@@ -62,6 +62,7 @@
                     >
 
                     <NavActionGroup
+                        class="sc-public-nav-actions"
                         :is-logged-in="isLoggedIn"
                         :show-explore="false"
                         :show-settings="true"

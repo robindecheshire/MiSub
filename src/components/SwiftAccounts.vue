@@ -3,7 +3,8 @@ import SwiftLink from './SwiftLink.vue'
 import {loadAdminLink, SWIFT_SUBSCRIPTION_ORIGIN as host} from '../lib/adminLink.js'
 const resolveLink = account => loadAdminLink(host,account,expired)
 import SwiftImport from './SwiftImport.vue'
-import SwiftDownloads from './SwiftDownloads.vue'
+import { useI18n } from '../i18n/index.js'
+const { t } = useI18n()
 import { useRouter } from 'vue-router'
 import { endMemberWorkspace, formatSwiftBytes as size, startMemberWorkspace } from '../stores/member-workspace.js'
 const remaining = u => Math.max(0,u.total-u.up-u.down)
@@ -25,10 +26,10 @@ function expired(){
 function unlock(){
     let value = input.value.trim()
     if(!props.admin) {
-        if (!value.startsWith(host+'/s/')) {note.value='请粘贴完整的 Swift Cloud 个人订阅链接';return}
+        if (!value.startsWith(host+'/s/')) {note.value=t('swiftAccount.fullLink');return}
         value=value.slice(host.length+3).split(/[?#]/)[0]
     }
-    if(!/^[A-Za-z0-9_-]{43}$/.test(value)){note.value='请检查输入是否完整';return}
+    if(!/^[A-Za-z0-9_-]{43}$/.test(value)){note.value=t('swiftAccount.incomplete');return}
     token=value
     input.value=''
     request()
@@ -64,7 +65,7 @@ async function request(change=null){
             if(props.admin && [401,403].includes(res.status)){expired();return}
             if(!props.admin && [401,403].includes(res.status))lock()
             if(res.status===409)draft.value=null
-            note.value=({401:'凭据无效',403:'凭据无效或无权访问',409:'其他会话已修改，请刷新后重试',503:'计量暂时离线，请稍后刷新'})[res.status]||'请求失败，请检查输入'
+            note.value=props.admin ? (({401:'凭据无效',403:'凭据无效或无权访问',409:'其他会话已修改，请刷新后重试',503:'计量暂时离线，请稍后刷新'})[res.status]||'请求失败，请检查输入') : t(res.status===401||res.status===403?'swiftAccount.invalid':res.status===503?'swiftAccount.offline':'swiftAccount.failed')
             return
         }
         const result=await res.json()
@@ -84,7 +85,7 @@ async function request(change=null){
         data.value=result
         if(change){draft.value=null;note.value='已保存，线路状态以同步结果为准'}
         schedule(result.users.some(pending)?30000:120000)
-    }catch{note.value='连接失败，请刷新核实最新状态'}
+    }catch{note.value=props.admin?'连接失败，请刷新核实最新状态':t('swiftAccount.failed')}
     finally{busy.value=false}
 }
 </script>
@@ -95,30 +96,30 @@ async function request(change=null){
   <section v-if="!admin" class="info rounded-3xl border border-gray-200 bg-white p-5 sm:p-7 dark:border-gray-700 dark:bg-gray-900">
     <h2 class="flex items-center gap-2 font-semibold text-primary-600 dark:text-primary-400">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9h6l11-5v16L9 15H3zM9 9v6M5 15l2 6h4l-2-6"/></svg>
-      使用公告
+      {{ t('swiftAccount.notice') }}
     </h2>
-    <h1>欢迎使用 Swift Cloud</h1>
-    <p>首次使用时，粘贴收到的个人订阅链接，再选择已安装的客户端。已有订阅的设备只需刷新配置。</p>
-    <h3>线路与流量</h3>
-    <div class="regions"><span>东京 · 3</span><span>俄勒冈 · 2</span><span>新加坡 · 3</span></div>
-    <p>上传和下载都计入用量，每月 1 日北京时间 08:00 重置。共享额度用完后暂停全部地区，分区额度用完后仅暂停对应地区。</p>
-    <h3>注意事项</h3>
+    <h1>{{ t('swiftAccount.welcome') }}</h1>
+    <p>{{ t('swiftAccount.intro') }}</p>
+    <h3>{{ t('swiftAccount.traffic') }}</h3>
+    <div class="regions"><span>{{ t('swiftAccount.tokyo') }} · 3</span><span>{{ t('swiftAccount.oregon') }} · 2</span><span>{{ t('swiftAccount.singapore') }} · 3</span></div>
+    <p>{{ t('swiftAccount.metering') }}</p>
+    <p>{{ t('swiftAccount.quota') }}</p>
+    <h3>{{ t('swiftAccount.reminders') }}</h3>
     <ul>
-      <li>订阅仅限本人使用。请勿转发、转售或公开订阅链接，也不要把链接粘贴到第三方转换网站。</li>
-      <li>请勿用于扫描、群发或其他滥用行为。大文件同步前，请留意剩余额度。</li>
-      <li>若连接异常，先刷新订阅并检查设备时间，再尝试同地区的其他线路。</li>
+      <li>{{ t('swiftAccount.privacy') }}</li>
+      <li>{{ t('swiftAccount.abuse') }}</li>
+      <li>{{ t('swiftAccount.troubleshoot') }}</li>
     </ul>
   </section>
   <section :class="{roster:admin}" class="sc min-w-0 rounded-3xl border border-gray-200 bg-white p-5 text-gray-900 shadow-sm sm:p-7 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
     <div class="line">
       <div>
-        <h2 class="text-xl font-bold">{{admin?'成员管理':'我的订阅'}}</h2>
+        <h2 class="text-xl font-bold">{{admin?'成员管理':t('swiftAccount.signInTitle')}}</h2>
       </div>
       <template v-if="admin && data">
         <span class="sync">同步于 {{new Date(data.updated*1000).toLocaleTimeString('zh-CN',{hour12:false})}}</span>
         <button :disabled="busy||!!draft" @click="request()">{{busy?'同步中…':'刷新'}}</button>
       </template>
-      <RouterLink v-if="!admin && !data"  to="/help">使用教程 ↗</RouterLink>
     </div>
     <div v-if="admin && !data" class="line mt-4">
       <div v-if="busy" class="placeholder" role="status">正在加载成员和用量…</div>
@@ -128,10 +129,10 @@ async function request(change=null){
       </template>
     </div>
     <form v-else-if="!data" @submit.prevent="unlock">
-      <p>使用专属订阅链接登录，访问自己的用量、订阅和节点。</p>
+      <p>{{ t('swiftAccount.signInPrompt') }}</p>
       <div class="line">
-        <input v-model="input" type="password" autocomplete="off" required placeholder="https://…" aria-label="订阅链接" class="flex-1">
-        <button class="primary" :disabled="busy">{{busy?'登录中…':'登录'}}</button>
+        <input v-model="input" type="password" autocomplete="off" required placeholder="https://…" :aria-label="t('swiftAccount.link')" class="flex-1">
+        <button class="primary" :disabled="busy">{{busy?t('swiftAccount.signingIn'):t('actions.login')}}</button>
       </div>
     </form>
     <template v-else>
@@ -192,7 +193,6 @@ async function request(change=null){
     <div v-if="note" role="status" class="mt-3">{{note}}</div>
   </section>
   </div>
-  <SwiftDownloads v-if="!admin" />
   </div>
 </template>
 

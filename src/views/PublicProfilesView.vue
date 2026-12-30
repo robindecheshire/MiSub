@@ -164,53 +164,6 @@
         );
     };
 
-    const clients = ref([]);
-
-    const fetchClients = async () => {
-        try {
-            const data = await api.get('/api/clients');
-            if (data.success && data.data && data.data.length > 0) {
-                clients.value = data.data;
-            }
-        } catch (e) {
-            // 客户端列表属辅助信息（推荐下载），失败时保持该区块为空即可，不必打扰访客；
-            // 核心订阅数据由 loadProfiles 单独处理并向访客提示。
-            console.error('Failed to fetch clients', e);
-        }
-    };
-
-    const fetchClientVersions = async () => {
-        clients.value.forEach(async (client) => {
-            if (!client.repo) return;
-            try {
-                const data = await api.get(`/api/github/release?repo=${client.repo}`);
-                if (data && data.tag_name) {
-                    client.version = data.tag_name;
-                }
-            } catch (e) {
-                console.warn(`Failed to fetch version for ${client.name}`, e);
-            }
-        });
-    };
-
-    const getPlatformLabel = (p) => {
-        const map = {
-            windows: 'Windows',
-            macos: 'macOS',
-            linux: 'Linux',
-            android: 'Android',
-            ios: 'iOS',
-        };
-        return map[p] || p;
-    };
-
-    const getClientVersionLabel = (client) => {
-        if (client.version) return client.version;
-        if (!client.repo && client.platforms?.includes('ios'))
-            return t('publicProfiles.appStoreVersion');
-        return t('publicProfiles.stableVersion');
-    };
-
     const showPreviewModal = ref(false);
     const previewProfileId = ref(null);
     const previewProfileName = ref('');
@@ -275,33 +228,15 @@
         showToast(t('publicProfiles.qrDownloaded'), 'success');
     };
 
-    const getPlatformStyle = (p) => {
-        const map = {
-            windows:
-                'bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-300 border border-red-200 dark:border-red-500/30',
-            macos: 'bg-slate-100 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300 border border-slate-200 dark:border-slate-500/30',
-            linux: 'bg-orange-100 text-orange-800 dark:bg-orange-500/20 dark:text-orange-300 border border-orange-200 dark:border-orange-500/30',
-            android:
-                'bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-300 border border-red-200 dark:border-red-500/30',
-            HarmonyOS:
-                'bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-300 border border-red-200 dark:border-red-500/30',
-            ios: 'bg-gray-800 text-white dark:bg-white dark:text-gray-900 border border-gray-700 dark:border-gray-200',
-        };
-        return map[p] || 'bg-gray-100 text-gray-800 border border-gray-200';
-    };
-
     const ICONS = {
         feedback:
             'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z',
         error: 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z',
         empty: 'M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2-2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4',
-        download: 'M17 8l4 4m0 0l-4 4m4-4H3',
     };
 
-    onMounted(async () => {
+    onMounted(() => {
         fetchPublicProfiles();
-        await fetchClients();
-        fetchClientVersions();
         if (typeof window !== 'undefined') {
             window.addEventListener('open-guestbook', handleGuestbookEvent);
         }
@@ -601,111 +536,6 @@
                     </div>
                 </div>
 
-                <!-- Clients Section (Visually Separated) -->
-                <div
-                    class="mt-10 pt-8 pb-8 sm:mt-16 sm:pt-12 sm:pb-10 border-t border-transparent bg-transparent dark:bg-transparent backdrop-blur-sm"
-                >
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div class="text-center mb-16 relative">
-                            <div class="relative inline-flex flex-col items-center">
-                                <span
-                                    class="text-sm font-bold tracking-widest text-primary-600 dark:text-primary-400 uppercase mb-2"
-                                    >{{ t('publicProfiles.clientsEyebrow') }}</span
-                                >
-                                <h2
-                                    class="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight"
-                                >
-                                    {{ t('publicProfiles.clientsTitle') }}
-                                </h2>
-                                <p class="mt-4 text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
-                                    {{ t('publicProfiles.clientsDescription') }}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                            <div
-                                v-for="client in clients"
-                                :key="client.name"
-                                class="group relative glass-panel dark:bg-white/5 backdrop-blur-2xl rounded-[2rem] p-6 shadow-xl border border-white/40 dark:border-white/5 hover:border-primary-500/30 transition-all duration-300 hover:shadow-primary-500/5"
-                            >
-                                <div class="flex items-start gap-5">
-                                    <div
-                                        class="h-12 w-12 misub-radius-lg flex items-center justify-center text-3xl shadow-sm bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/5 group-hover:scale-105 transition-transform duration-300 shrink-0 overflow-hidden"
-                                    >
-                                        <img
-                                            v-if="
-                                                client.icon &&
-                                                (client.icon.includes('/') ||
-                                                    client.icon.startsWith('data:'))
-                                            "
-                                            :src="client.icon"
-                                            :alt="client.name"
-                                            class="w-full h-full object-cover rounded-lg p-1"
-                                        />
-                                        <span v-else>{{ client.icon }}</span>
-                                    </div>
-
-                                    <div class="flex-1 min-w-0 pt-1">
-                                        <div class="flex items-center justify-between mb-2">
-                                            <h3
-                                                class="text-lg font-bold text-gray-900 dark:text-white truncate"
-                                            >
-                                                {{ client.name }}
-                                            </h3>
-                                        </div>
-                                        <div class="flex flex-wrap gap-1 mb-2">
-                                            <span
-                                                v-for="platform in client.platforms"
-                                                :key="platform"
-                                                class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium border"
-                                                :class="{
-                                                    'bg-red-50 text-red-600 border-red-200 dark:bg-red-900/20 dark:text-red-300 dark:border-red-900/50':
-                                                        platform === 'windows',
-                                                    'bg-gray-100 text-gray-600 border-gray-200 dark:bg-gray-700/50 dark:text-gray-300 dark:border-gray-600':
-                                                        platform === 'macos' || platform === 'ios',
-                                                    'bg-red-50 text-red-600 border-red-200 dark:bg-red-900/20 dark:text-red-300 dark:border-red-900/50':
-                                                        platform === 'android',
-                                                    'bg-orange-50 text-orange-600 border-orange-200 dark:bg-orange-900/20 dark:text-orange-300 dark:border-orange-900/50':
-                                                        platform === 'linux',
-                                                }"
-                                            >
-                                                {{ getPlatformLabel(platform) }}
-                                            </span>
-                                        </div>
-                                        <p
-                                            class="text-gray-500 dark:text-gray-400 text-sm line-clamp-2 leading-relaxed h-12"
-                                        >
-                                            {{ client.description }}
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div
-                                    class="mt-6 flex items-center justify-between pt-4 border-t border-gray-50 dark:border-white/5"
-                                >
-                                    <span
-                                        class="text-xs text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-white/5 px-2 py-1 misub-radius-md"
-                                    >
-                                        {{ getClientVersionLabel(client) }}
-                                    </span>
-
-                                    <a
-                                        :href="client.url"
-                                        target="_blank"
-                                        class="text-sm font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 flex items-center gap-1 group/link"
-                                    >
-                                        {{ t('publicProfiles.download') }}
-                                        <BaseIcon
-                                            :path="ICONS.download"
-                                            className="w-4 h-4 transform group-hover/link:translate-x-0.5 transition-transform"
-                                        />
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </template>
 
@@ -728,7 +558,7 @@
         <QuickImportModal
             :show="showQuickImportModal"
             :profile="selectedProfileForImport"
-            :clients="clients"
+            :clients="[]"
             :profile-token="config.profileToken || 'profiles'"
             @close="showQuickImportModal = false"
         />

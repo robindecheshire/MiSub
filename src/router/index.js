@@ -49,13 +49,13 @@ const routes = [
         path: '/account',
         name: 'SwiftAccount',
         component: () => import('../components/SwiftAccounts.vue'),
-        meta: { title: '我的订阅', isPublic: true },
+        meta: { titleKey: 'swiftAccount.signInTitle', isPublic: true },
     },
     {
         path: '/help',
         name: 'Help',
         component: HelpView,
-        meta: { titleKey: 'nav.help', isPublic: true },
+        meta: { titleKey: 'nav.help', requiresAuth: true },
     },
     {
         path: '/dashboard',
@@ -134,7 +134,7 @@ router.beforeEach((to) => {
     if (memberWorkspace.value) {
         if (to.name === 'SwiftAccount') return { name: 'Dashboard' };
         if (to.meta.requiresAuth) {
-            return isMemberDashboardPath(to.path) ? true : { name: 'Dashboard' };
+            return isMemberDashboardPath(to.path) || to.name === 'Help' ? true : { name: 'Dashboard' };
         }
     }
     if (!to.meta.requiresAuth) return true;
@@ -142,7 +142,7 @@ router.beforeEach((to) => {
     const context = authContextResolver() || {};
     if (context.state === 'loading') return true;
     if (context.state === 'loggedIn') return true;
-    if (isMemberDashboardPath(to.path)) return { name: 'SwiftAccount' };
+    if (isMemberDashboardPath(to.path) || to.name === 'Help') return { name: 'SwiftAccount' };
 
     return {
         path: context.loginPath || '/login',

@@ -106,7 +106,8 @@
     );
     const showAdminDashboard = computed(() => isLoggedIn.value && !memberWorkspace.value && isMemberDashboardPath(route.path));
     const showSwiftDashboard = computed(() => showMemberDashboard.value || showAdminDashboard.value);
-    const showMemberNav = computed(() => !!memberWorkspace.value && (showMemberDashboard.value || route.name === 'Help'));
+    const showMemberHelp = computed(() => !!memberWorkspace.value && route.name === 'Help');
+    const showMemberNav = computed(() => showMemberDashboard.value || showMemberHelp.value);
     const showModernNavBar = computed(() => showSwiftDashboard.value || showMemberNav.value || (isLoggedIn.value && (layoutMode.value === 'modern' || route.name === 'Help' || route.name === 'Settings')));
     watch(sessionState, (state) => { if (state !== 'loggedIn') endAdminWorkspace(); });
     const shouldHidePublicBranding = computed(() => {
@@ -272,10 +273,10 @@
     };
 
     const redirectUnauthenticatedRoute = () => {
-        if (showMemberDashboard.value || sessionState.value !== 'loggedOut' || !route.meta?.requiresAuth) return;
+        if (showMemberNav.value || sessionState.value !== 'loggedOut' || !route.meta?.requiresAuth) return;
         if (route.path === loginPath.value) return;
         router
-            .replace(isMemberDashboardPath(route.path)
+            .replace(isMemberDashboardPath(route.path) || route.name === 'Help'
                 ? { name: 'SwiftAccount' }
                 : { path: loginPath.value, query: { redirect: route.fullPath } })
             .catch(() => {});
@@ -327,7 +328,7 @@
                     ? 'grow w-full min-h-[100dvh]'
                     : 'grow w-full py-6 pb-24 md:pb-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8',
                 {
-                    'flex items-center justify-center': shouldCenterMain && !showMemberDashboard,
+                    'flex items-center justify-center': shouldCenterMain && !showMemberNav,
                     'ios-header-padding': showLegacyHeader,
                 },
             ]"
@@ -356,6 +357,10 @@
                     ></div>
                 </div>
             </div>
+
+            <router-view v-else-if="showMemberHelp" v-slot="{ Component }">
+                <RouteErrorBoundary :reset-key="route.fullPath"><component :is="Component" /></RouteErrorBoundary>
+            </router-view>
 
             <template v-else-if="isLoggedIn">
                 <!-- Security Banner -->
@@ -429,7 +434,7 @@
                     @discard="handleDiscard"
                 />
 
-                <router-view v-if="layoutMode === 'modern' || isPublicRoute || route.name === 'Settings'" v-slot="{ Component }">
+                <router-view v-if="layoutMode === 'modern' || isPublicRoute || route.name === 'Settings' || route.name === 'Help'" v-slot="{ Component }">
                     <transition name="fade" mode="out-in">
                         <RouteErrorBoundary :reset-key="route.fullPath">
                             <component :is="Component" />
@@ -473,7 +478,7 @@
             @confirm="handleVersionModalConfirm"
             @suppress="handleVersionModalSuppress"
         />
-        <Footer v-if="shouldShowFooter" :hide-branding="shouldHidePublicBranding" />
+        <Footer v-if="shouldShowFooter" :hide-branding="shouldHidePublicBranding" :show-help="isLoggedIn || !!memberWorkspace" />
         <ScrollToTop v-if="isLoggedIn || isPublicRoute" />
     </div>
 </template>

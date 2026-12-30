@@ -1,9 +1,15 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
 import { swiftDownloads } from '../constants/swift-clients.js';
+import { useSessionStore } from '../stores/session.js';
+import { memberWorkspace } from '../stores/member-workspace.js';
+const sessionStore = useSessionStore();
+const isAdmin = computed(() => sessionStore.sessionState === 'loggedIn' && !memberWorkspace.value);
+const authorized = computed(() => isAdmin.value || !!memberWorkspace.value);
 const configured = ref([]);
 const clients = computed(() => swiftDownloads(configured.value));
 async function load(){
+    if (!isAdmin.value) return; // Members receive the built-in official catalog; admin-only custom catalog stays private.
     try {
         const res=await fetch('/api/clients',{cache:'no-store'});
         const result=await res.json();
@@ -14,7 +20,7 @@ onMounted(load);
 const platformNames = {windows:'Windows',ios:'iOS',android:'Android',macos:'macOS',linux:'Linux',harmonyos:'HarmonyOS'};
 </script>
 <template>
-    <section class="downloads rounded-2xl border border-gray-200/80 bg-white/90 p-5 sm:p-6 dark:border-gray-700 dark:bg-gray-900" data-testid="official-downloads">
+    <section v-if="authorized" class="downloads rounded-2xl border border-gray-200/80 bg-white/90 p-5 sm:p-6 dark:border-gray-700 dark:bg-gray-900" data-testid="official-downloads">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-lg font-bold">客户端下载</h2>
             <RouterLink to="/help" v-if="$route.path!=='/help'" class="text-sm font-medium text-primary-600">导入教程 ↗</RouterLink>

@@ -1,4 +1,8 @@
-import { expect, it, vi } from 'vitest';
+import { expect, it, vi, afterEach } from 'vitest';
+import { createPinia, setActivePinia } from 'pinia';
+import { useSessionStore } from '../../src/stores/session.js';
+import { endMemberWorkspace, startMemberWorkspace } from '../../src/stores/member-workspace.js';
+import router, { configureAuthGuard } from '../../src/router/index.js';
 import { mount, flushPromises, RouterLinkStub } from '@vue/test-utils';
 import { existsSync } from 'node:fs';
 import HelpView from '../../src/views/HelpView.vue';
@@ -19,7 +23,8 @@ it('has 13 distinct verified built-in clients and local original art', () => {
 });
 it('renders the wide practical guide with complete downloads even if client list is unavailable', async () => {
     vi.stubGlobal('fetch',vi.fn().mockRejectedValue(new Error('offline')));
-    const wrapper=mount(HelpView,{global:{mocks:{$route:{path:'/help'}},stubs:{RouterLink:RouterLinkStub}}});
+    const pinia=createPinia(); setActivePinia(pinia); useSessionStore().sessionState='loggedIn';
+    const wrapper=mount(HelpView,{global:{plugins:[pinia],mocks:{$route:{path:'/help'}},stubs:{RouterLink:RouterLinkStub}}});
     await flushPromises();
     expect(wrapper.get('[data-testid=swift-help-page]').classes()).toContain('max-w-7xl');
     expect(wrapper.findAll('[data-client]')).toHaveLength(13);
@@ -38,4 +43,35 @@ it('migrates a known customized client record to the official icon without overw
     const data=(await response.json()).data;
     expect(data[0].icon).toBe('/icons/clients/clash-meta-android-official.png');
     expect(data[0].url).toBe('https://example.org/download');
+});
+
+afterEach(() => { endMemberWorkspace(); vi.unstubAllGlobals(); configureAuthGuard(() => ({state:'loading'})); });
+it('does not mount or fetch the downloads for a guest, including a direct help route', async () => {
+    const pinia=createPinia(); setActivePinia(pinia); useSessionStore().sessionState='loggedOut';
+    configureAuthGuard(() => ({state:'loggedOut',loginPath:'/login'}));
+    vi.stubGlobal('fetch',vi.fn());
+    await router.push('/help');
+    expect(router.currentRoute.value.path).toBe('/account');
+    const wrapper=mount(HelpView,{global:{plugins:[pinia],mocks:{$route:{path:'/help'}},stubs:{RouterLink:RouterLinkStub}}});
+    await flushPromises();
+    expect(wrapper.find('[data-testid=swift-help-page]').exists()).toBe(false);
+    expect(wrapper.findAll('[data-client]')).toHaveLength(0);
+    expect(fetch).not.toHaveBeenCalled();
+    wrapper.unmount();
+});
+it('allows an authenticated subscription member to read the guide without calling the admin catalog API', async () => {
+    const pinia=createPinia(); setActivePinia(pinia); useSessionStore().sessionState='loggedOut';
+    configureAuthGuard(() => ({state:'loggedOut',loginPath:'/login'}));
+    startMemberWorkspace('a'.repeat(43),{users:[{up:0,down:0,total:200e9}]});
+    vi.stubGlobal('fetch',vi.fn());
+    await router.push('/help');
+    expect(router.currentRoute.value.path).toBe('/help');
+    const wrapper=mount(HelpView,{global:{plugins:[pinia],mocks:{$route:{path:'/help'}},stubs:{RouterLink:RouterLinkStub}}});
+    await flushPromises();
+    expect(wrapper.findAll('[data-client]')).toHaveLength(13);
+    expect(fetch).not.toHaveBeenCalled();
+    endMemberWorkspace();
+    await flushPromises();
+    expect(wrapper.findAll('[data-client]')).toHaveLength(0);
+    wrapper.unmount();
 });
