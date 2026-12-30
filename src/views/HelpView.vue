@@ -52,6 +52,17 @@
             </ol>
         </section>
 
+        <section class="mt-8 rounded-2xl border border-gray-200 bg-white/70 p-4 dark:border-white/10 dark:bg-gray-800/60">
+            <h2 class="text-sm font-semibold text-gray-900 dark:text-white">声明</h2>
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                <li>本服务仅供朋友同事个人使用，不对外开放注册与售卖。</li>
+                <li>订阅链接每人独立，请勿转发、共享或转售；多地同时使用会被提醒，严重者停用。</li>
+                <li>请勿用于违法违规用途；因滥用导致节点或账号异常，管理员可直接停用且不另行通知。</li>
+                <li>节点为自建线路，速度与可用性不作保证，维护期间可能短暂中断。</li>
+                <li>重要数据请自行备份，服务到期或停用后不提供数据导出。</li>
+            </ul>
+        </section>
+
         <section class="mt-8">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">常见问题</h2>
             <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
