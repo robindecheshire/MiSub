@@ -202,7 +202,7 @@
                 :class="compact ? 'text-base' : 'text-lg'"
                 style="--delay-index: 0"
             >
-                {{ t('dashboard.linkCard.title') }}
+                {{ t(managed ? 'dashboard.linkCard.managedTitle' : 'dashboard.linkCard.title') }}
             </h3>
 
             <div
@@ -224,7 +224,11 @@
                 </div>
             </div>
 
-            <div class="mb-4 list-item-animation" style="--delay-index: 2">
+            <div v-if="managed" class="mb-4 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                <span class="h-2 w-2 shrink-0 rounded-full bg-primary-500"></span>
+                {{ t('dashboard.linkCard.managedAccount') }}
+            </div>
+            <div v-else class="mb-4 list-item-animation" style="--delay-index: 2">
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{
                     t('dashboard.linkCard.selectContent')
                 }}</label>
@@ -233,7 +237,7 @@
                     class="w-full px-3 py-2.5 bg-white/80 dark:bg-gray-800/70 border border-gray-200/80 dark:border-white/10 misub-radius-lg shadow-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/40 focus:border-primary-500 text-sm text-gray-900 dark:text-white input-enhanced"
                 >
                     <option value="default">
-                        {{ managed ? 'Swift Cloud · 全部线路' : t('dashboard.linkCard.defaultSubscription') }}
+                        {{ t('dashboard.linkCard.defaultSubscription') }}
                     </option>
                     <option v-if="!managed" :value="personalSubscription">SC-Meter · 个人订阅</option>
                     <option

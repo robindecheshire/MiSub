@@ -51,10 +51,10 @@ function showQr() {
 <template>
     <section class="space-y-3 min-w-0 list-item-animation" data-testid="managed-subscription-link" style="--delay-index: 3">
         <div class="flex items-center justify-between gap-2">
-            <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ t('dashboard.linkCard.selectFormat') }}</span>
+            <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ t('dashboard.linkCard.managedSelectFormat') }}</span>
             <RouterLink to="/help" class="shrink-0 text-xs font-medium text-gray-500 hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-400">{{ t('dashboard.linkCard.managedHelp') }} ↗</RouterLink>
         </div>
-        <div class="grid grid-cols-2 gap-2" role="group" :aria-label="t('dashboard.linkCard.selectFormat')">
+        <div class="grid grid-cols-2 gap-2" role="group" :aria-label="t('dashboard.linkCard.managedSelectFormat')">
             <button
                 v-for="format in formats" :key="format.id" type="button"
                 :data-format="format.id" :aria-pressed="selected === format.id"

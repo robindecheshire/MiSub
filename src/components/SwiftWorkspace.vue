@@ -117,7 +117,7 @@ function qrcode(url, title) {
                             </span>
                             <span v-if="admin" data-testid="admin-role-badge" class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600 dark:bg-white/10 dark:text-gray-300">管理员</span>
                         </div>
-                        <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-400 flex flex-wrap items-center gap-x-2 gap-y-1">概览订阅健康、节点容量与生成链接 <span class="hidden sm:inline">|</span> <span>上次更新: {{ syncedAt }}</span></p>
+                        <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-400 flex flex-wrap items-center gap-x-2 gap-y-1">概览订阅健康与节点容量 <span class="hidden sm:inline">|</span> <span>上次更新: {{ syncedAt }}</span></p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
                         <button :class="button" :disabled="loading" @click="refresh">刷新数据</button>
@@ -142,7 +142,7 @@ function qrcode(url, title) {
                         <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gray-100 bg-gray-50/80 p-4 dark:border-white/10 dark:bg-white/5">
                             <div>
                                 <p class="font-semibold text-gray-900 dark:text-white">{{ active ? '个人订阅已自动配置' : '订阅额度已用完或暂停' }}</p>
-                                <p class="mt-1 text-sm text-gray-500">{{ active ? '1 个订阅源、' + nodes.length + ' 条节点、1 个组合订阅。无需手动导入。' : '请联系管理员核实状态。' }}</p>
+                                <p class="mt-1 text-sm text-gray-500">{{ active ? '1 个订阅源、' + nodes.length + ' 条节点、1 个组合订阅。' : '请联系管理员核实状态。' }}</p>
                             </div>
                             <RouterLink to="/dashboard/groups" class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-primary-600 dark:border-white/10 dark:bg-white/5">查看订阅</RouterLink>
                         </div>
@@ -159,10 +159,6 @@ function qrcode(url, title) {
                                 <div class="h-full rounded-full bg-gradient-to-r from-primary-500 to-orange-400" :style="{ width: Math.min(100,Math.max(0,100*(region.up+region.down)/region.total))+'%' }"></div>
                             </div>
                         </div>
-                    </section>
-                    <section :class="card" class="flex flex-wrap items-center justify-between gap-3">
-                        <div><h2 class="text-lg font-semibold text-gray-900 dark:text-white">新手使用指南</h2><p class="mt-1 text-sm text-gray-500">打开教程了解已支持的客户端及订阅用量。</p></div>
-                        <RouterLink to="/help" class="text-primary-600 font-medium text-sm">使用教程 ↗</RouterLink>
                     </section>
                 </div>
                 <div class="lg:col-span-1 space-y-6">
