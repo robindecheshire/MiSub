@@ -306,7 +306,8 @@ export async function onRequest(context) {
                     url.pathname !== '/' &&
                     url.pathname !== '/login' &&
                     url.pathname !== customLoginPath &&
-                    !url.pathname.startsWith('/explore');
+                    !url.pathname.startsWith('/explore') &&
+                    !url.pathname.startsWith('/help');
 
                 // Route protection for SPA pages
                 // If accessing a protected route without auth, redirect to login
