@@ -25,6 +25,7 @@
     const props = defineProps({
         isLoggedIn: Boolean,
         member: Boolean,
+        managed: Boolean,
     });
 
     const emit = defineEmits(['logout']);
@@ -47,8 +48,8 @@
 
         <NavActionGroup
             :is-logged-in="isLoggedIn"
-            :show-explore="!member && isPublicEnabled"
-            :show-layout="!member"
+            :show-explore="!member && !managed && isPublicEnabled"
+            :show-layout="!member && !managed"
             :hide-external-repo="hideBranding"
             :with-focus-ring="true"
             rounded-class="rounded-full"
@@ -92,8 +93,8 @@
             <div class="flex items-center pl-5 ml-3 gap-2">
                 <NavActionGroup
                     :is-logged-in="isLoggedIn"
-                    :show-explore="!member && isPublicEnabled"
-                    :show-layout="!member"
+                    :show-explore="!member && !managed && isPublicEnabled"
+                    :show-layout="!member && !managed"
                     :hide-external-repo="hideBranding"
                     :with-focus-ring="true"
                     :show-divider="true"

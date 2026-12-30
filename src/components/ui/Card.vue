@@ -1,6 +1,7 @@
 <script setup>
     import { computed, ref } from 'vue';
-    import { formatBytes } from '../../lib/utils.js';
+    import { formatBytes as formatMiSubBytes } from '../../lib/utils.js';
+    import { formatSwiftBytes } from '../../stores/member-workspace.js';
     import { inferAirportRootDomain } from '../../utils/airport-domain.js';
     import { lookupDomainName } from '../../utils/domain-name-memory.js';
     import { api } from '../../lib/http.js';
@@ -15,6 +16,7 @@
             required: true,
         },
         // 只有开启 D1 节点持久化时，「已禁用自动刷新」徽标才有意义。
+        readOnly: { type: Boolean, default: false },
         persistenceEnabled: {
             type: Boolean,
             default: false,
@@ -31,6 +33,7 @@
         'applyDetectedName',
     ]);
     const { t } = useI18n();
+    const formatBytes = (value) => props.readOnly ? formatSwiftBytes(value) : formatMiSubBytes(value);
 
     const getProtocol = (url) => {
         try {
@@ -340,7 +343,7 @@
                         </h3>
                         <!-- 机场识别结果：优先响应头自报名称，其次官网标题。仅作提示，不覆盖用户命名。 -->
                         <div
-                            v-if="effectiveDetectedName && effectiveDetectedName !== misub.name"
+                            v-if="!readOnly && effectiveDetectedName && effectiveDetectedName !== misub.name"
                             class="mt-1 flex items-center gap-1 text-[11px] text-gray-500 dark:text-gray-400"
                             :title="t('subscriptions.detectedNameHint')"
                         >
@@ -368,7 +371,7 @@
                         </div>
                         <!-- 未识别到名称时：提供手动触发识别（抓官网标题），按需请求 -->
                         <div
-                            v-else-if="rootDomain && !localDetectedName"
+                            v-else-if="!readOnly && rootDomain && !localDetectedName"
                             class="mt-1 flex items-center gap-1"
                         >
                             <button
@@ -387,7 +390,7 @@
                         </div>
                         <!-- 机场主域名：可点击访问官网 -->
                         <a
-                            v-if="rootDomain"
+                            v-if="!readOnly && rootDomain"
                             :href="`https://${rootDomain}`"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -410,6 +413,7 @@
                     <!-- Action Buttons (Visible on Hover/Touch) -->
                     <!-- 移动端收成紧凑图标组：负外边距抵掉触控留白，避免挤占徽标/标题宽度 -->
                     <div
+                        v-if="!readOnly"
                         class="-mr-2 -mt-1 flex shrink-0 items-center gap-0 hover-reveal-md sm:mr-0 sm:gap-1 transition-opacity duration-200"
                     >
                         <button
@@ -529,7 +533,7 @@
                 </div>
                 <input
                     type="text"
-                    :value="misub.url"
+                    :value="readOnly ? '专属订阅链接 · 已隐藏' : misub.url"
                     readonly
                     class="w-full rounded-lg border border-gray-100 bg-gray-50/80 py-2 pl-9 pr-3 font-mono text-xs text-gray-500 transition-all focus:border-primary-500/30 focus:bg-white focus-visible:outline-none dark:border-white/5 dark:bg-black/20 dark:text-gray-400 dark:focus:bg-black/40"
                     :aria-label="t('subscriptions.urlLabel')"
@@ -648,13 +652,15 @@
                 </div>
             </div>
 
+            <slot v-if="readOnly" name="managed-actions" />
             <!-- Footer Actions -->
             <div
                 class="mt-4 flex items-center justify-between border-t border-gray-100 pt-3 dark:border-white/10"
             >
-                <Switch v-model="misub.enabled" @change="emit('change')" />
+                <Switch v-if="!readOnly" v-model="misub.enabled" @change="emit('change')" />
+                <span v-else class="text-xs text-gray-500">{{ misub.enabled ? '正常运行' : '暂停' }}</span>
 
-                <div class="flex items-center gap-3">
+                <div v-if="!readOnly" class="flex items-center gap-3">
                     <button
                         @click.stop="emit('update')"
                         :disabled="misub.isUpdating"

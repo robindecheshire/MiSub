@@ -18,7 +18,7 @@
     import { installRoutePrefetch, prefetchAllRoutes } from './utils/route-prefetch.js';
     import { readSessionPreference } from './utils/session-preference.js';
     import { isMemberDashboardPath } from './constants/navigation.js';
-    import { endMemberWorkspace, memberWorkspace } from './stores/member-workspace.js';
+    import { endAdminWorkspace, endMemberWorkspace, memberWorkspace } from './stores/member-workspace.js';
 
     // Lazy components
     const Login = defineAsyncComponent(() => import('./components/modals/Login.vue'));
@@ -80,7 +80,7 @@
         currentVersion,
     } = storeToRefs(versionStore);
 
-    const isLoggedIn = computed(() => sessionState.value === 'loggedIn');
+    const isLoggedIn = computed(() => sessionState.value === 'loggedIn' && !memberWorkspace.value);
     const isPublicRoute = computed(() => route.meta.isPublic);
     const isSessionLoading = computed(() => sessionState.value === 'loading');
     const loginPath = computed(() => {
@@ -103,7 +103,11 @@
     const showMemberDashboard = computed(
         () => !!memberWorkspace.value && isMemberDashboardPath(route.path)
     );
-    const showModernNavBar = computed(() => showMemberDashboard.value || (isLoggedIn.value && layoutMode.value === 'modern'));
+    const showAdminDashboard = computed(() => isLoggedIn.value && !memberWorkspace.value && isMemberDashboardPath(route.path));
+    const showSwiftDashboard = computed(() => showMemberDashboard.value || showAdminDashboard.value);
+    const showModernNavBar = computed(() => showSwiftDashboard.value || (isLoggedIn.value && layoutMode.value === 'modern'));
+    watch(showAdminDashboard, (active) => { if (!active) endAdminWorkspace(); });
+    watch(sessionState, (state) => { if (state !== 'loggedIn') endAdminWorkspace(); });
     const shouldHidePublicBranding = computed(() => {
         if (isLoggedIn.value || !isPublicRoute.value) return false;
         return (
@@ -311,7 +315,7 @@
         <RouteProgress :active="navPending" />
 
         <!-- Navigation -->
-        <NavBar v-if="showModernNavBar" :is-logged-in="true" :member="showMemberDashboard" @logout="showMemberDashboard ? endMemberWorkspace() : logout()" />
+        <NavBar v-if="showModernNavBar" :is-logged-in="true" :member="showMemberDashboard" :managed="showSwiftDashboard" @logout="showMemberDashboard ? endMemberWorkspace() : logout()" />
         <Header
             v-else-if="showLegacyHeader"
             :is-logged-in="isLoggedIn"
@@ -330,7 +334,7 @@
                 },
             ]"
         >
-            <SwiftWorkspace v-if="showMemberDashboard" />
+            <SwiftWorkspace v-if="showSwiftDashboard" :key="showAdminDashboard ? 'admin' : 'member'" :admin="showAdminDashboard" />
             <div
                 v-else-if="sessionState === 'loading'"
                 class="flex flex-col items-center justify-center p-8 min-h-[60vh]"

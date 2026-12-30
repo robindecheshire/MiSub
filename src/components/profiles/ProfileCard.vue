@@ -10,6 +10,7 @@
             type: Object,
             required: true,
         },
+        readOnly: Boolean,
         isSorting: {
             type: Boolean,
             default: false,
@@ -100,6 +101,7 @@
             </div>
 
             <div
+                v-if="!readOnly"
                 class="shrink-0 flex flex-wrap items-center justify-end gap-1 self-end opacity-100 transition-opacity duration-200 sm:self-auto"
                 :class="compact ? 'self-end flex-wrap justify-end' : ''"
             >
@@ -206,6 +208,7 @@
             <div class="flex items-center justify-between gap-3 text-gray-600 dark:text-gray-300">
                 <span>{{ t('profiles.enabledStatus') }}</span>
                 <Switch
+                    :disabled="readOnly"
                     :model-value="isEnabled"
                     @update:model-value="(val) => $emit('change', { ...profile, enabled: val })"
                     :label="t('profiles.enable')"
@@ -214,12 +217,14 @@
             <div class="flex items-center justify-between gap-3 text-gray-600 dark:text-gray-300">
                 <span>{{ t('profiles.publicAccess') }}</span>
                 <Switch
+                    :disabled="readOnly"
                     :model-value="isPublic"
                     @update:model-value="(val) => $emit('change', { ...profile, isPublic: val })"
                     :label="t('profiles.publicSwitch')"
                 />
             </div>
             <div
+                v-if="!readOnly"
                 class="flex items-center justify-between gap-3 text-xs text-gray-500 dark:text-gray-400"
             >
                 <span>{{
@@ -256,6 +261,7 @@
             <div class="flex items-center gap-2 sm:gap-4">
                 <button
                     @click="emit('open-copy')"
+                    :disabled="readOnly && !isEnabled"
                     class="inline-flex items-center gap-1.5 rounded-lg bg-red-50 px-4 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-100 dark:bg-red-900/40 dark:text-red-300 dark:hover:bg-red-800/60"
                     :class="compact ? 'w-full justify-center' : ''"
                 >

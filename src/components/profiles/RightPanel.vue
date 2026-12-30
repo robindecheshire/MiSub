@@ -5,9 +5,12 @@
     import { getProfileShareIdentifier } from '../../utils/profile-link.js';
     import CopyButton from '../ui/CopyButton.vue';
     import SwiftLink from '../SwiftLink.vue';
+    import SwiftImport from '../SwiftImport.vue';
     import { loadAdminLink, SWIFT_SUBSCRIPTION_ORIGIN } from '../../lib/adminLink.js';
 
     const props = defineProps({
+        managedSubscription: String,
+        managedActive: Boolean,
         config: Object,
         profiles: Array,
         compact: {
@@ -21,12 +24,15 @@
     const uiStore = useUIStore();
     const { t } = useI18n();
 
-    const formats = ['universal', 'Clash', 'Shadowrocket', 'Surge'];
+    const formats = computed(() => props.managedSubscription ? ['universal', 'Clash', 'V2Ray', 'Shadowrocket', 'Surge'] : ['universal', 'Clash', 'Shadowrocket', 'Surge']);
     const selectedFormat = ref('universal');
     const selectedId = ref('default');
+    const managed = computed(() => !!props.managedSubscription);
+    const effectiveProfiles = computed(() => managed.value ? [] : (props.profiles || []));
     const personalSubscription = Symbol('personal subscription');
     const loadPersonalLink = (account) => loadAdminLink(SWIFT_SUBSCRIPTION_ORIGIN, account);
     const openImport = ref('');
+    const showManagedImport = ref(false);
     const copyImportLink = async (url) => { await navigator.clipboard.writeText(url); openImport.value = ''; };
 
     const formatLabel = (format) => {
@@ -53,6 +59,7 @@
 
     const setupTasks = computed(() => {
         const tasks = [];
+        if (managed.value) return tasks;
         if (!mainTokenReady.value) {
             tasks.push({
                 id: 'main-token',
@@ -96,9 +103,13 @@
               };
     });
 
-    const isLinkValid = computed(() => isStableToken(requiredToken.value.value));
+    const isLinkValid = computed(() => managed.value ? props.managedActive : isStableToken(requiredToken.value.value));
 
     const subLink = computed(() => {
+        if (managed.value) {
+            if (!props.managedActive) return '订阅暂不可导入';
+            return props.managedSubscription + (selectedFormat.value === 'universal' ? '' : '?format=' + (selectedFormat.value === 'V2Ray' ? 'base64' : selectedFormat.value.toLowerCase()));
+        }
         if (!isLinkValid.value) {
             return t('dashboard.linkCard.configureTokenFirst', { name: requiredToken.value.name });
         }
@@ -223,11 +234,11 @@
                     class="w-full px-3 py-2.5 bg-white/80 dark:bg-gray-800/70 border border-gray-200/80 dark:border-white/10 misub-radius-lg shadow-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/40 focus:border-primary-500 text-sm text-gray-900 dark:text-white input-enhanced"
                 >
                     <option value="default">
-                        {{ t('dashboard.linkCard.defaultSubscription') }}
+                        {{ managed ? 'Swift Cloud · 全部线路' : t('dashboard.linkCard.defaultSubscription') }}
                     </option>
-                    <option :value="personalSubscription">SC-Meter · 个人订阅</option>
+                    <option v-if="!managed" :value="personalSubscription">SC-Meter · 个人订阅</option>
                     <option
-                        v-for="profile in profiles"
+                        v-for="profile in effectiveProfiles"
                         :key="profile.id"
                         :value="getProfileShareIdentifier(profile)"
                     >
@@ -270,12 +281,12 @@
                     v-if="!isLinkValid"
                     class="w-full min-h-12 flex items-center text-sm leading-relaxed text-red-500 dark:text-red-500 bg-gray-100/80 dark:bg-gray-800/60 misub-radius-lg px-3 py-3 border border-gray-200/70 dark:border-white/10"
                 >
-                    {{ t('dashboard.linkCard.configureTokenFirst', { name: requiredToken.name }) }}
+                    {{ managed ? '订阅暂不可导入' : t('dashboard.linkCard.configureTokenFirst', { name: requiredToken.name }) }}
                 </div>
                 <input
                     v-else
                     type="text"
-                    :value="qrLink"
+                    :value="managed ? '专属链接 · 点击右侧复制' : qrLink"
                     readonly
                     class="w-full min-h-12 text-sm text-gray-600 dark:text-gray-300 bg-gray-100/80 dark:bg-gray-800/60 misub-radius-lg pl-3 pr-24 py-3 border border-gray-200/70 dark:border-white/10 focus-visible:outline-hidden focus-visible:ring-2 font-mono input-enhanced focus-visible:ring-primary-500"
                     :aria-label="t('dashboard.linkCard.linkField')"
@@ -317,6 +328,7 @@
                         </svg>
                     </button>
                     <CopyButton
+                        data-testid="managed-copy-link"
                         variant="icon"
                         :value="isLinkValid ? qrLink : ''"
                         :disabled="!isLinkValid"
@@ -327,7 +339,7 @@
             </div>
 
             <p
-                v-if="selectedId !== personalSubscription && (!isLinkValid || requiredToken.value === 'auto')"
+                v-if="!managed && selectedId !== personalSubscription && (!isLinkValid || requiredToken.value === 'auto')"
                 class="text-xs text-yellow-600 dark:text-yellow-500 mt-2 list-item-animation"
                 style="--delay-index: 5"
             >
@@ -347,6 +359,11 @@
                     {{ t('dashboard.linkCard.autoTokenWarning') }}
                 </span>
             </p>
+            <div v-if="managed && managedActive" class="mt-4 border-t border-gray-100 pt-3 dark:border-white/10">
+                <button type="button" class="text-sm font-medium text-primary-600 dark:text-primary-400" :aria-expanded="showManagedImport" @click="showManagedImport = !showManagedImport">{{ showManagedImport ? '收起便捷导入' : '便捷导入' }}</button>
+                <SwiftImport v-if="showManagedImport" :url="managedSubscription" />
+                <RouterLink v-else to="/help" class="float-right text-xs text-gray-500">使用教程 ↗</RouterLink>
+            </div>
         </div>
     </div>
 </template>

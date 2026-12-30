@@ -7,6 +7,7 @@
             type: Object,
             required: true,
         },
+        readOnly: Boolean,
         isSelectionMode: Boolean,
         isSelected: Boolean,
         pingResult: Object,
@@ -49,7 +50,7 @@
         return 'unknown';
     };
 
-    const protocol = computed(() => getProtocol(props.node.url));
+    const protocol = computed(() => props.readOnly ? props.node.type : getProtocol(props.node.url));
 
     const protocolStyle = computed(() => {
         // ... (protocol style map unchanged)
@@ -215,7 +216,7 @@
         </div>
 
         <div
-            v-if="!isSelectionMode"
+            v-if="!isSelectionMode && !readOnly"
             class="shrink-0 flex items-center gap-1 hover-reveal-md transition-opacity duration-200"
         >
             <button
@@ -284,5 +285,6 @@
                 </svg>
             </button>
         </div>
+        <slot v-if="readOnly" name="managed-actions" />
     </div>
 </template>

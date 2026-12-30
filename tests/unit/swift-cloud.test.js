@@ -1,9 +1,10 @@
 import { mount, flushPromises, RouterLinkStub } from '@vue/test-utils'
 import { afterEach, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
+import { createPinia } from 'pinia'
 import SwiftAccounts from '../../src/components/SwiftAccounts.vue'
 import SwiftWorkspace from '../../src/components/SwiftWorkspace.vue'
-import { endMemberWorkspace } from '../../src/stores/member-workspace.js'
+import { endAdminWorkspace, endMemberWorkspace, adminWorkspace, memberWorkspace, refreshAdminWorkspace } from '../../src/stores/member-workspace.js'
 const link='https://x8v3kn7q2mf9wr6j4t.294815.xyz:9446/s/'+'a'.repeat(43)
 let view, workspaceView, router
 async function login(admin=false,total=200e9){
@@ -26,7 +27,7 @@ async function login(admin=false,total=200e9){
     }
     await flushPromises()
     if(!admin){
-        workspaceView=mount(SwiftWorkspace,{global:{plugins:[router],stubs:{StatCards:{props:['formattedTotalRemainingTraffic'],template:'<div>{{ formattedTotalRemainingTraffic }}</div>'}}}})
+        workspaceView=mount(SwiftWorkspace,{global:{plugins:[router,createPinia()],stubs:{StatCards:{props:['formattedTotalRemainingTraffic'],template:'<div>{{ formattedTotalRemainingTraffic }}</div>'}}}})
         await flushPromises()
     }
 }
@@ -35,6 +36,7 @@ afterEach(()=>{
     workspaceView?.unmount()
     workspaceView=undefined
     endMemberWorkspace()
+    endAdminWorkspace()
     vi.restoreAllMocks()
     vi.unstubAllGlobals()
 })
@@ -44,6 +46,7 @@ it('shows live balance and copies only the requested format',async()=>{
     expect(workspaceView.text()).toContain('197 GB')
     expect(workspaceView.html()).not.toContain(link)
     const copy=vi.spyOn(navigator.clipboard,'writeText').mockResolvedValue()
+    await workspaceView.findAll('button').find(b=>b.text()==='便捷导入').trigger('click')
     for(const button of workspaceView.findAll('div.relative > .pill')){
         await button.trigger('click')
         const name=button.text()
@@ -56,7 +59,9 @@ it('shows live balance and copies only the requested format',async()=>{
 it('automatically fills all three member dashboard routes',async()=>{
     await login()
     await router.push('/dashboard/groups')
-    expect(workspaceView.text()).toContain('1 条线路')
+    expect(workspaceView.text()).toContain('Swift Cloud')
+    expect(workspaceView.text()).toContain('200 GB')
+    expect(workspaceView.html()).not.toContain(link)
     await router.push('/dashboard/nodes')
     expect(workspaceView.text()).toContain('Personal node')
     await router.push('/dashboard/subscriptions')
@@ -77,6 +82,7 @@ it('preserves built-in downloads on first add and serves the new list',async()=>
 it.each([0,3e9])('does not offer import for unavailable accounts %i',async total=>{
     await login(false,total)
     expect(workspaceView.find('.choices').exists()).toBe(false)
+    expect(workspaceView.text()).not.toContain('便捷导入')
 })
 it('shows real accounts without legacy onboarding or an import for the admin key',async()=>{
     await login(true)
@@ -96,4 +102,35 @@ it('clears member data on session expiry',async()=>{
     await flushPromises()
     expect(view.text()).not.toContain('Sample')
     expect(view.text()).toContain('重新登录')
+})
+
+it('uses the same workspace for a separately authorized administrator and a member', async()=>{
+    await login(true)
+    const ownerLink=link.replace(/a{43}$/, 'b'.repeat(43))
+    const owner={up:1e9,down:2e9,total:700e9}
+    fetch.mockImplementation(async(url)=>({ok:true,json:async()=>url.endsWith('/link/personal')?{url:ownerLink}:url.endsWith('/workspace')?{nodes:[{name:'Owner node',type:'ss',clash:'mock'}]}:{users:[owner],updated:1700000000}}))
+    await router.push('/dashboard')
+    workspaceView=mount(SwiftWorkspace,{props:{admin:true},global:{plugins:[router,createPinia()],stubs:{StatCards:{props:['formattedTotalRemainingTraffic'],template:'<div>{{ formattedTotalRemainingTraffic }}</div>'}}}})
+    await flushPromises()
+    expect(workspaceView.text()).toContain('697 GB')
+    expect(workspaceView.text()).toContain('管理员')
+    expect(workspaceView.text()).toContain('管理成员')
+    expect(adminWorkspace.value.usage.users[0].total).toBe(700e9)
+    expect(memberWorkspace.value).toBeNull()
+    await router.push('/dashboard/nodes')
+    expect(workspaceView.text()).toContain('Owner node')
+    expect(workspaceView.text()).not.toContain('Personal node')
+    const adminCall=fetch.mock.calls.find(([url])=>url.endsWith('/link/personal'))
+    expect(adminCall[1].credentials).toBe('same-origin')
+    expect(adminCall[1].headers.Authorization).toBeUndefined()
+    endAdminWorkspace()
+    expect(adminWorkspace.value).toBeNull()
+})
+it('does not reauthorize admin workspace while logged in as a member',async()=>{
+    await login()
+    const calls=fetch.mock.calls.length
+    await refreshAdminWorkspace()
+    expect(fetch.mock.calls.length).toBe(calls)
+    expect(adminWorkspace.value).toBeNull()
+    expect(workspaceView.text()).not.toContain('管理成员')
 })
