@@ -21,6 +21,7 @@ it('requires a session and restricts targets and writes',async()=>{
     expect((await run('/v1/users','https://example.org','POST')).status).toBe(403)
     expect((await run('/v1/link/personal',origin,'POST')).status).toBe(405)
     expect((await run('/v1/other')).status).toBe(404)
+    expect((await run('/enroll',origin,'POST')).status).toBe(404)
     expect(fetch).not.toHaveBeenCalled()
 })
 it.each(['GET','POST'])('keeps service authorization and browser cookies separate on %s',async method=>{

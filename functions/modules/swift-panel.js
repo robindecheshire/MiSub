@@ -20,30 +20,11 @@ export async function panelRequest(request,env,path) {
     const post=request.method==='POST'
     if(new URL(request.url).origin!==origin || request.headers.get('X-Swift-Panel')!=='1' ||
         (post && request.headers.get('Origin')!==origin)) return reply(403)
-    let stage='fetch'
+    if(path!=="/v1/users" && !/^\/v1\/link\/[A-Za-z0-9_-]{1,48}$/.test(path))return reply(404)
     try {
-        if(path==='/enroll' && post){
-            const key=request.headers.get('X-Provision')||''
-            const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key))
-            if(Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')!=='1d4fec99901e89cb66a38187de0bab0ef5dd5e41065c40a7d29a948a21e25a94')return reply(403)
-            const res=await upstream('/v1/users',key)
-            if(!res.ok)return reply(424,{status:res.status})
-            stage='users'
-            const users=(await res.json()).users
-            for(const id of ['personal',...users.filter(u=>u.enabled).map(u=>u.id)]){
-                stage='links'
-                const link=await upstream('/v1/link/'+id,key)
-                await decryptAdminLink(host,key,id,(await link.json()).sealed)
-            }
-            stage='kv'
-            if(!env.MISUB_KV)return reply(503)
-            if(!await env.MISUB_KV.get(slot))await env.MISUB_KV.put(slot,key)
-            return reply(200,{checked:users.length,ready:(await env.MISUB_KV.get(slot))===key, fallback:(await getAuthDebugInfo(env)).adminPassword.isDefaultFallback})
-        }
         if(!await authMiddleware(request,env))return reply(401)
         if((await getAuthDebugInfo(env)).adminPassword.isDefaultFallback)return reply(403)
         const match=/^\/v1\/link\/([A-Za-z0-9_-]{1,48})$/.exec(path)
-        if(!match && path!=='/v1/users')return reply(404)
         if(request.method!=='GET' && (!post||match))return reply(405)
         let body
         if(post){
@@ -60,7 +41,7 @@ export async function panelRequest(request,env,path) {
         if(!match)return reply(200,result)
         const url=await decryptAdminLink(host,key,match[1],result.sealed)
         return reply(200,{url})
-    }catch(e){return path==='/enroll'?reply(424,{status:stage+'-'+e.name+'-'+String(e.message).replace(/[\w-]{24,}/g,'***').slice(0,110)}):reply(502)}
+    }catch{return reply(502)}
 }
 
 async function decryptAdminLink(host,key,account,sealed) {

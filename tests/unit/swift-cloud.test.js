@@ -7,8 +7,10 @@ async function login(admin=false,total=200e9){
     const row={up:1e9,down:2e9,total,id:'friend1',enabled:true,gb:200,label:'Sample',revision:0}
     vi.stubGlobal('fetch',vi.fn(async()=>({ok:true,json:async()=>({users:[row],updated:1700000000})})))
     view=mount(SwiftAccounts,{props:{admin},global:{stubs:{RouterLink:RouterLinkStub,SwiftDownloads:true}}})
-    await view.get('input').setValue(admin?'b'.repeat(43):link)
-    await view.get('form').trigger('submit')
+    if(!admin){
+        await view.get('input').setValue(link)
+        await view.get('form').trigger('submit')
+    }
     await flushPromises()
 }
 afterEach(()=>{view?.unmount();vi.restoreAllMocks();vi.unstubAllGlobals()})
@@ -44,7 +46,19 @@ it.each([0,3e9])('does not offer import for unavailable accounts %i',async total
 it('shows real accounts without legacy onboarding or an import for the admin key',async()=>{
     await login(true)
     expect(view.text()).toContain('Sample')
+    expect(view.find('input[type=password]').exists()).toBe(false)
+    expect(fetch.mock.calls[0][1].credentials).toBe('same-origin')
+    expect(fetch.mock.calls[0][1].headers.Authorization).toBeUndefined()
     expect(view.text()).not.toMatch(/MiSub|机场订阅|工单|便捷导入/)
     expect(view.find('.summary').exists()).toBe(true)
     expect(fetch.mock.calls[0][0]).toMatch(/\/v1\/users$/)
+})
+
+it('clears member data on session expiry',async()=>{
+    await login(true)
+    fetch.mockResolvedValueOnce({ok:false,status:401})
+    await view.findAll('button').find(b=>b.text()==='刷新').trigger('click')
+    await flushPromises()
+    expect(view.text()).not.toContain('Sample')
+    expect(view.text()).toContain('重新登录')
 })

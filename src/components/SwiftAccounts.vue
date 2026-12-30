@@ -1,12 +1,12 @@
 <script setup>
 import SwiftLink from './SwiftLink.vue'
 import {loadAdminLink} from '../lib/adminLink.js'
-const resolveLink = account => loadAdminLink(host,token,account)
+const resolveLink = account => loadAdminLink(host,account,expired)
 import SwiftImport from './SwiftImport.vue'
 import SwiftDownloads from './SwiftDownloads.vue'
 const remaining = u => Math.max(0,u.total-u.up-u.down)
 const pct = u => u.total ? 100*remaining(u)/u.total : 0
-import { ref, onBeforeUnmount } from 'vue'
+import { ref, onBeforeUnmount, onMounted } from 'vue'
 const props = defineProps({admin:Boolean})
 const host = 'https://x8v3kn7q2mf9wr6j4t.294815.xyz:9446'
 const input = ref(''), data = ref(null), busy = ref(false), note = ref(''), draft = ref(null)
@@ -14,6 +14,12 @@ let token = '', timer
 const size = n => n === 0 ? '0 B' : n < 1e6 ? Math.ceil(n/1000)+' KB' : n < 1e9 ? (n/1e6).toFixed(2)+' MB' : Math.floor(n/1e7)/100+' GB'
 const status = u => !u.total ? '已暂停' : u.up+u.down>=u.total ? '已用完' : '正常'
 const pending = u => props.admin && (u.enabled ? u.gb*1e9 : 0)!==u.total
+let disposed=false
+onMounted(()=>{if(props.admin)request()})
+function expired(){
+    lock()
+    note.value='管理员登录已过期，请重新登录。'
+}
 function unlock(){
     let value = input.value.trim()
     if(!props.admin) {
@@ -31,27 +37,28 @@ function lock(){
     data.value=draft.value=null
     note.value=input.value=''
 }
-onBeforeUnmount(lock)
+onBeforeUnmount(()=>{disposed=true;lock()})
 async function request(change=null){
-    if(busy.value || !token)return
+    if(disposed || busy.value || (!props.admin && !token))return
     if(change && (!change.enabled || change.gb*1e9<=change.up+change.down)
         && !confirm('这将暂停该用户的线路，可能让共享连接短暂重连。继续吗？'))return
     busy.value=true
     note.value=''
     clearTimeout(timer)
     try{
-        const res=await fetch(host+(props.admin?'/v1/users':'/v1/me'),{
-            method:change?'POST':'GET', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer',
-            headers:{Authorization:'Bearer '+token,...(change?{'Content-Type':'application/json'}:{})},
+        const res=await fetch(props.admin?'/api/swift/v1/users':host+'/v1/me',{
+            method:change?'POST':'GET', credentials:props.admin?'same-origin':'omit', cache:'no-store', redirect:'error', referrerPolicy:'no-referrer',
+            headers:{...(props.admin?{'X-Swift-Panel':'1'}:{Authorization:'Bearer '+token}),...(change?{'Content-Type':'application/json'}:{})},
             body:change?JSON.stringify(change):undefined, signal:AbortSignal.timeout(10000)
         })
         if(!res.ok){
+            if(props.admin && [401,403].includes(res.status)){expired();return}
             if(res.status===409)draft.value=null
             note.value=({401:'凭据无效',403:'凭据无效或无权访问',409:'其他会话已修改，请刷新后重试',503:'计量暂时离线，请稍后刷新'})[res.status]||'请求失败，请检查输入'
             return
         }
         const result=await res.json()
-        if(!token)return
+        if(disposed || (!props.admin && !token))return
         data.value=result
         if(change){draft.value=null;note.value='已保存，线路状态以同步结果为准'}
         timer=setTimeout(()=>{if(!draft.value)request()},result.users.some(pending)?16000:60000)
@@ -88,11 +95,18 @@ async function request(change=null){
       </div>
       <RouterLink v-if="admin || !data" :to="admin?'/account':'/help'">{{admin?'个人订阅与导入':'使用教程'}} ↗</RouterLink>
     </div>
-    <form v-if="!data" @submit.prevent="unlock">
-      <p>{{admin?'使用独立管理密钥查看成员用量、修改备注和月额度，或暂停与恢复线路。':'输入专属 HTTPS 链接即可查看用量和导入配置，无需登录。'}}</p>
+    <div v-if="admin && !data" class="line mt-4">
+      <span v-if="busy">正在加载成员和用量…</span>
+      <template v-else>
+        <button @click="request()">重试</button>
+        <RouterLink to="/login">重新登录</RouterLink>
+      </template>
+    </div>
+    <form v-else-if="!data" @submit.prevent="unlock">
+      <p>{{'输入专属 HTTPS 链接即可查看用量和导入配置，无需登录。'}}</p>
       <div class="line">
-        <input v-model="input" type="password" autocomplete="off" required :placeholder="admin?'管理密钥':'https://…'" :aria-label="admin?'管理密钥':'订阅链接'" class="flex-1">
-        <button class="primary" :disabled="busy">{{busy?'查询中…':admin?'解锁管理':'查看订阅'}}</button>
+        <input v-model="input" type="password" autocomplete="off" required placeholder="https://…" aria-label="订阅链接" class="flex-1">
+        <button class="primary" :disabled="busy">{{busy?'查询中…':'查看订阅'}}</button>
       </div>
     </form>
     <template v-else>
@@ -109,7 +123,7 @@ async function request(change=null){
       <div class="line mt-4">
         <span>同步于 {{new Date(data.updated*1000).toLocaleTimeString()}}</span>
         <button :disabled="busy||!!draft" @click="request()">刷新</button>
-        <button :disabled="busy" @click="lock">退出</button>
+        <button v-if="!admin" :disabled="busy" @click="lock">退出</button>
       </div>
       <article v-for="u in data.users" :key="u.id||'me'" class="mt-5 border-t border-gray-200 pt-5 dark:border-gray-700">
         <div class="line">
