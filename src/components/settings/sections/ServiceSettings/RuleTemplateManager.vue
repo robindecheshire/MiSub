@@ -155,7 +155,7 @@ overwrite_original_rules=true`;
                     type="button"
                     @click="saveTemplates"
                     :disabled="isSaving"
-                    class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-50"
+                    class="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-red-700 disabled:opacity-50"
                 >
                     {{
                         isSaving

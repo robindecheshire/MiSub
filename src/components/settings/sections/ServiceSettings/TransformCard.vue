@@ -185,7 +185,7 @@
 <template>
     <div class="space-y-6">
         <div
-            class="flex flex-col items-center justify-between gap-4 rounded-xl bg-indigo-600 p-5 shadow-sm dark:bg-indigo-500 sm:flex-row"
+            class="flex flex-col items-center justify-between gap-4 rounded-xl bg-red-600 p-5 shadow-sm dark:bg-red-500 sm:flex-row"
         >
             <div class="flex items-center gap-3">
                 <div
@@ -210,7 +210,7 @@
                     <h3 class="text-base font-bold text-white">
                         {{ t('settings.transformEngineTitle') }}
                     </h3>
-                    <p class="text-[10px] text-indigo-100">
+                    <p class="text-[10px] text-red-100">
                         {{ t('settings.transformEngineDesc') }}
                     </p>
                 </div>
@@ -221,7 +221,7 @@
                     @click="switchToBuiltinEngine"
                     :class="
                         isBuiltinEngine
-                            ? 'bg-white text-indigo-600 shadow-sm'
+                            ? 'bg-white text-red-600 shadow-sm'
                             : 'text-white hover:bg-white/10'
                     "
                     class="rounded-md px-5 py-1.5 text-xs font-bold transition-all duration-200"
@@ -232,7 +232,7 @@
                     @click="settings.subconverter.engineMode = 'external'"
                     :class="
                         isExternalEngine
-                            ? 'bg-white text-indigo-600 shadow-sm'
+                            ? 'bg-white text-red-600 shadow-sm'
                             : 'text-white hover:bg-white/10'
                     "
                     class="rounded-md px-5 py-1.5 text-xs font-bold transition-all duration-200"
@@ -281,7 +281,7 @@
             <SectionHeader
                 :title="t('settings.transformRulesTitle')"
                 :description="t('settings.transformRulesDesc')"
-                tone="purple"
+                tone="red"
             >
                 <template #icon>
                     <svg
@@ -311,7 +311,7 @@
                         </label>
                         <select
                             v-model="settings.transformConfigMode"
-                            class="block w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 shadow-sm transition-colors duration-200 focus:border-purple-500 focus-visible:ring-purple-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
+                            class="block w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 shadow-sm transition-colors duration-200 focus:border-red-500 focus-visible:ring-red-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
                         >
                             <option
                                 v-for="option in modeOptions"
@@ -342,18 +342,18 @@
                     <div
                         :class="
                             isBuiltinEngine
-                                ? 'border-indigo-500/30'
+                                ? 'border-red-500/30'
                                 : 'opacity-40 grayscale pointer-events-none select-none'
                         "
                         class="rounded-xl border border-gray-100 bg-white p-5 transition-all duration-300 dark:border-white/5 dark:bg-gray-900/40"
                     >
                         <div class="mb-4 flex items-center justify-between">
                             <h4
-                                class="flex items-center gap-2 text-xs font-bold text-gray-900 dark:text-indigo-200"
+                                class="flex items-center gap-2 text-xs font-bold text-gray-900 dark:text-red-200"
                             >
                                 <span
                                     v-if="isBuiltinEngine"
-                                    class="h-2 w-2 animate-pulse rounded-full bg-indigo-500"
+                                    class="h-2 w-2 animate-pulse rounded-full bg-red-500"
                                 ></span>
                                 {{ t('settings.transformBuiltinParams') }}
                             </h4>
@@ -373,7 +373,7 @@
                                 <select
                                     v-model="settings.ruleLevel"
                                     :disabled="!isBuiltinMode || isExternalEngine"
-                                    class="block w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs text-gray-900 focus:border-indigo-500 focus-visible:ring-indigo-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
+                                    class="block w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs text-gray-900 focus:border-red-500 focus-visible:ring-red-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
                                 >
                                     <option value="base">
                                         {{ t('settings.transformRuleBase') }}
@@ -419,7 +419,7 @@
                     class="transition-all"
                 >
                     <label
-                        class="mb-1.5 block text-xs font-medium uppercase tracking-wider text-purple-600 dark:text-purple-400"
+                        class="mb-1.5 block text-xs font-medium uppercase tracking-wider text-red-600 dark:text-red-400"
                     >
                         {{ t('settings.transformTemplateConfig') }}
                     </label>

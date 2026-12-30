@@ -53,7 +53,7 @@
 
                     <div class="flex items-center gap-4">
                         <div
-                            class="h-16 w-16 misub-radius-lg bg-gradient-to-br from-primary-500 to-purple-600 flex items-center justify-center shadow-lg shadow-primary-500/20 text-3xl"
+                            class="h-16 w-16 misub-radius-lg bg-gradient-to-br from-primary-500 to-red-600 flex items-center justify-center shadow-lg shadow-primary-500/20 text-3xl"
                         >
                             🚀
                         </div>

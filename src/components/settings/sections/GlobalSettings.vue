@@ -59,12 +59,12 @@
     <div class="space-y-8">
         <!-- Announcement & Info Section -->
         <div
-            class="rounded-xl border border-indigo-100 bg-indigo-50/50 p-6 shadow-sm dark:border-indigo-500/10 dark:bg-indigo-900/10"
+            class="rounded-xl border border-red-100 bg-red-50/50 p-6 shadow-sm dark:border-red-500/10 dark:bg-red-900/10"
         >
             <SectionHeader
                 :title="t('settings.globalInfoTitle')"
                 :description="t('settings.globalInfoDesc')"
-                tone="indigo"
+                tone="red"
             >
                 <template #icon>
                     <svg
@@ -236,7 +236,7 @@
                 <SectionHeader
                     :title="t('settings.regionOverridesTitle')"
                     :description="t('settings.regionOverridesDesc')"
-                    tone="purple"
+                    tone="red"
                 >
                     <template #icon>
                         <svg
@@ -258,7 +258,7 @@
                 <button
                     type="button"
                     @click="addRegionOverride"
-                    class="w-full shrink-0 whitespace-nowrap rounded-lg bg-purple-600 px-3 py-2 text-xs font-semibold leading-5 text-white transition-colors hover:bg-purple-700 sm:w-auto sm:self-start"
+                    class="w-full shrink-0 whitespace-nowrap rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold leading-5 text-white transition-colors hover:bg-red-700 sm:w-auto sm:self-start"
                 >
                     {{ t('settings.regionOverrideAdd') }}
                 </button>

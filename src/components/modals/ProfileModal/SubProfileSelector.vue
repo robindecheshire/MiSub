@@ -85,14 +85,14 @@
                 <button
                     type="button"
                     @click="handleSelectAllValid"
-                    class="text-xs text-indigo-600 hover:underline cursor-pointer"
+                    class="text-xs text-red-600 hover:underline cursor-pointer"
                 >
                     {{ t('profileModal.selectAll') }}
                 </button>
                 <button
                     type="button"
                     @click="emit('deselect-all')"
-                    class="text-xs text-indigo-600 hover:underline cursor-pointer"
+                    class="text-xs text-red-600 hover:underline cursor-pointer"
                 >
                     {{ t('profileModal.deselectAll') }}
                 </button>
@@ -104,7 +104,7 @@
                 type="text"
                 v-model="searchModel"
                 :placeholder="t('profiles.searchPlaceholder')"
-                class="w-full pl-9 pr-3 py-1.5 text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-indigo-500 focus:border-indigo-500"
+                class="w-full pl-9 pr-3 py-1.5 text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-red-500 focus:border-red-500"
                 :aria-label="t('profiles.searchPlaceholder')"
             />
             <svg
@@ -147,7 +147,7 @@
                     :checked="selectedIds.includes(item.id)"
                     :disabled="isCycleCandidate(item.id)"
                     @change="emit('toggle-selection', item.id)"
-                    class="rounded-sm border-gray-300 text-indigo-600 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700"
+                    class="rounded-sm border-gray-300 text-red-600 focus:ring-red-500 dark:border-gray-600 dark:bg-gray-700"
                 />
                 <span class="truncate flex-1 text-gray-800 dark:text-gray-200 font-medium">
                     {{ item.name }}

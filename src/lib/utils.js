@@ -269,7 +269,7 @@ export function getClientInfo(userAgent) {
     if (ua.includes('clashx'))
         return {
             name: 'ClashX',
-            className: 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300',
+            className: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
         };
     // FlyClash (必须在 Clash Verge 之前匹配，因为其 UA 包含 "clash-verge" 字样)
     if (ua.includes('flyclash') || ua.includes('flclash'))
@@ -322,7 +322,7 @@ export function getClientInfo(userAgent) {
     if (ua.includes('surge'))
         return {
             name: 'Surge',
-            className: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300',
+            className: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
         };
     if (ua.includes('loon'))
         return {
@@ -368,7 +368,7 @@ export function getClientInfo(userAgent) {
     )
         return {
             name: t('utils.browser'),
-            className: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-900/20 dark:text-indigo-300',
+            className: 'bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-300',
         };
 
     if (

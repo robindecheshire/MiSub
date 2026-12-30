@@ -244,7 +244,7 @@
                                         selectedKeys.length > 0 &&
                                         selectedKeys.length < paginatedData.length
                                     "
-                                    class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus-visible:ring-indigo-500"
+                                    class="h-4 w-4 rounded border-gray-300 text-red-600 focus-visible:ring-red-500"
                                     @change="toggleAllSelection"
                                     :aria-label="t('actions.selectAllPage')"
                                 />
@@ -354,7 +354,7 @@
                                 <input
                                     type="checkbox"
                                     :checked="isRowSelected(row)"
-                                    class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus-visible:ring-indigo-500"
+                                    class="h-4 w-4 rounded border-gray-300 text-red-600 focus-visible:ring-red-500"
                                     @click.stop
                                     @change="toggleRowSelection(row)"
                                     :aria-label="t('common.selectRow')"
@@ -423,7 +423,7 @@
                         :class="[
                             'px-3 py-2 text-sm border border-gray-300 dark:border-gray-600',
                             currentPage === page
-                                ? 'bg-indigo-50 border-indigo-500 text-indigo-600 dark:bg-indigo-900/20 dark:text-indigo-300'
+                                ? 'bg-red-50 border-red-500 text-red-600 dark:bg-red-900/20 dark:text-red-300'
                                 : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700',
                         ]"
                         @click="handlePageChange(page)"

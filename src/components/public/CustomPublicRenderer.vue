@@ -324,7 +324,7 @@
                         </svg>
                         <svg
                             v-else
-                            class="w-5 h-5 text-indigo-600"
+                            class="w-5 h-5 text-red-600"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"

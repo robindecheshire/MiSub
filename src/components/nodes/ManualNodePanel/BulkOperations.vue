@@ -37,7 +37,7 @@
             <div class="flex items-center justify-between w-full sm:w-auto gap-4">
                 <button
                     @click="emit('toggle-select-all')"
-                    class="text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 whitespace-nowrap"
+                    class="text-sm font-medium text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 whitespace-nowrap"
                 >
                     {{ isAllSelected ? t('actions.deselectAll') : t('actions.selectAllPage') }}
                 </button>
@@ -61,7 +61,7 @@
                     <div class="flex items-center gap-3 sm:gap-2 w-full sm:w-auto">
                         <button
                             @click="handleMoveToGroup"
-                            class="flex-1 sm:flex-none text-xs font-medium px-3 py-2 sm:py-1 bg-indigo-50 text-indigo-600 misub-radius-md border border-indigo-200 hover:bg-indigo-100 hover:text-indigo-800 transition-colors whitespace-nowrap"
+                            class="flex-1 sm:flex-none text-xs font-medium px-3 py-2 sm:py-1 bg-red-50 text-red-600 misub-radius-md border border-red-200 hover:bg-red-100 hover:text-red-800 transition-colors whitespace-nowrap"
                         >
                             {{ t('manualNodes.moveToGroup') }}
                         </button>

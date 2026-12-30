@@ -49,7 +49,7 @@
         </div>
         <div class="max-w-md text-center text-xs text-gray-500">{{ errorMessage }}</div>
         <button
-            class="px-4 py-2 text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg"
+            class="px-4 py-2 text-xs font-medium bg-red-600 hover:bg-red-700 text-white rounded-lg"
             @click="handleReload"
         >
             {{ t('common.reload') }}

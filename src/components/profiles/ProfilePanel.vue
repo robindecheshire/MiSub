@@ -187,7 +187,7 @@
         <div v-if="profiles.length > 0">
             <div
                 v-if="isSorting"
-                class="mb-4 rounded-xl border border-indigo-200/70 bg-indigo-50/80 px-4 py-3 text-sm text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300"
+                class="mb-4 rounded-xl border border-red-200/70 bg-red-50/80 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
             >
                 {{ t('profiles.sortingHint') }}
             </div>

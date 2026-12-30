@@ -127,7 +127,7 @@
 
         <div v-if="isLoading" class="text-center p-12">
             <svg
-                class="animate-spin h-8 w-8 text-indigo-500 mx-auto mb-4"
+                class="animate-spin h-8 w-8 text-red-500 mx-auto mb-4"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"

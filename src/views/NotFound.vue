@@ -6,10 +6,10 @@
                 class="absolute top-0 left-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150"
             ></div>
             <div
-                class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-purple-600/30 blur-[120px] animate-pulse-slow"
+                class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-red-600/30 blur-[120px] animate-pulse-slow"
             ></div>
             <div
-                class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-indigo-600/20 blur-[100px] animate-pulse-slow"
+                class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-red-600/20 blur-[100px] animate-pulse-slow"
                 style="animation-delay: -2s"
             ></div>
         </div>

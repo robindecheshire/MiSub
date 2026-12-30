@@ -84,7 +84,7 @@
         if (lowerUrl.startsWith('anytls://')) return { name: 'AnyTLS', color: 'slate' };
         if (lowerUrl.startsWith('v2rayn://')) return { name: 'v2rayN', color: 'blue' };
         if (lowerUrl.startsWith('hysteria2://') || lowerUrl.startsWith('hy2://'))
-            return { name: 'HY2', color: 'purple' };
+            return { name: 'HY2', color: 'red' };
         if (lowerUrl.startsWith('hysteria://') || lowerUrl.startsWith('hy://'))
             return { name: 'Hysteria', color: 'fuchsia' };
         if (lowerUrl.startsWith('ssr://')) return { name: 'SSR', color: 'rose' };
@@ -95,7 +95,7 @@
         if (lowerUrl.startsWith('trojan://')) return { name: 'Trojan', color: 'red' };
         if (lowerUrl.startsWith('socks5://') || lowerUrl.startsWith('socks://'))
             return { name: 'SOCKS5', color: 'lime' };
-        if (lowerUrl.startsWith('snell://')) return { name: 'Snell', color: 'indigo' };
+        if (lowerUrl.startsWith('snell://')) return { name: 'Snell', color: 'red' };
         if (lowerUrl.startsWith('naive+')) return { name: 'Naive', color: 'pink' };
         if (lowerUrl.startsWith('http')) return { name: 'HTTP', color: 'green' };
         return null;
@@ -203,7 +203,7 @@
 
     const protocolColorMap = {
         slate: 'text-slate-500 dark:text-slate-400',
-        purple: 'text-purple-500 dark:text-purple-400',
+        red: 'text-red-500 dark:text-red-400',
         fuchsia: 'text-fuchsia-500 dark:text-fuchsia-400',
         rose: 'text-rose-500 dark:text-rose-400',
         cyan: 'text-cyan-500 dark:text-cyan-400',
@@ -212,7 +212,7 @@
         blue: 'text-blue-500 dark:text-blue-400',
         red: 'text-red-500 dark:text-red-400',
         lime: 'text-lime-500 dark:text-lime-400',
-        indigo: 'text-indigo-500 dark:text-indigo-400',
+        red: 'text-red-500 dark:text-red-400',
         pink: 'text-pink-500 dark:text-pink-400',
         green: 'text-green-500 dark:text-green-400',
     };
@@ -228,10 +228,10 @@
     >
         <template #title>
             <div class="flex items-center gap-3">
-                <div class="p-2 misub-radius-lg bg-indigo-500/10">
+                <div class="p-2 misub-radius-lg bg-red-500/10">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        class="h-6 w-6 text-indigo-500"
+                        class="h-6 w-6 text-red-500"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -256,7 +256,7 @@
                     </p>
                     <p
                         v-if="isNew && isMultiLine"
-                        class="text-sm text-indigo-500 mt-0.5 font-medium flex items-center gap-1"
+                        class="text-sm text-red-500 mt-0.5 font-medium flex items-center gap-1"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -324,7 +324,7 @@
                                 }}</span>
                                 <button
                                     @click="applySuggestedName"
-                                    class="text-xs text-indigo-500 hover:text-indigo-600 font-medium flex items-center gap-1 hover:underline"
+                                    class="text-xs text-red-500 hover:text-red-600 font-medium flex items-center gap-1 hover:underline"
                                 >
                                     {{ suggestedName }}
                                     <svg
@@ -368,10 +368,10 @@
                          选中的文件会写入编辑框，复用既有的多行预览 + 批量导入流程。 -->
                     <div
                         v-if="isNew"
-                        class="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-lg border border-dashed border-indigo-300/70 dark:border-indigo-500/40 bg-indigo-50/60 dark:bg-indigo-500/10 px-3 py-2.5"
+                        class="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-lg border border-dashed border-red-300/70 dark:border-red-500/40 bg-red-50/60 dark:bg-red-500/10 px-3 py-2.5"
                     >
                         <div
-                            class="flex items-center gap-2 text-xs text-indigo-700 dark:text-indigo-300"
+                            class="flex items-center gap-2 text-xs text-red-700 dark:text-red-300"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -401,7 +401,7 @@
                             />
                             <button
                                 type="button"
-                                class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                                class="text-xs font-semibold text-red-600 dark:text-red-400 hover:underline"
                                 @click="openFilePicker"
                             >
                                 {{ t('manualNodes.fileImportPick') }}
@@ -483,7 +483,7 @@
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
-                                class="h-4 w-4 text-indigo-500"
+                                class="h-4 w-4 text-red-500"
                                 viewBox="0 0 20 20"
                                 fill="currentColor"
                             >
@@ -552,10 +552,10 @@
         width: 4px;
     }
     .max-h-48::-webkit-scrollbar-thumb {
-        background: color-mix(in srgb, var(--color-indigo-500) 30%, transparent);
+        background: color-mix(in srgb, var(--color-red-500) 30%, transparent);
         border-radius: 2px;
     }
     .max-h-48::-webkit-scrollbar-thumb:hover {
-        background: color-mix(in srgb, var(--color-indigo-500) 50%, transparent);
+        background: color-mix(in srgb, var(--color-red-500) 50%, transparent);
     }
 </style>

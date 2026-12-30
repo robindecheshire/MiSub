@@ -117,11 +117,11 @@
                         !editingSubscription.fetchProxy ||
                         !editingSubscription.url
                     "
-                    class="h-[46px] px-4 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-lg text-sm font-medium hover:bg-indigo-100 dark:hover:bg-indigo-500/20 disabled:opacity-50 transition-colors shrink-0 flex items-center justify-center whitespace-nowrap"
+                    class="h-[46px] px-4 bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 rounded-lg text-sm font-medium hover:bg-red-100 dark:hover:bg-red-500/20 disabled:opacity-50 transition-colors shrink-0 flex items-center justify-center whitespace-nowrap"
                 >
                     <svg
                         v-if="isTestingProxy"
-                        class="animate-spin -ml-1 mr-2 h-4 w-4 text-indigo-500"
+                        class="animate-spin -ml-1 mr-2 h-4 w-4 text-red-500"
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
                         viewBox="0 0 24 24"
@@ -158,7 +158,7 @@
                     {{ isTestingProxy ? t('subscriptions.testing') : t('subscriptions.testProxy') }}
                 </button>
             </div>
-            <p class="text-[11px] text-indigo-600 dark:text-indigo-400">
+            <p class="text-[11px] text-red-600 dark:text-red-400">
                 {{ t('subscriptions.fetchProxyHint') }}
             </p>
         </div>

@@ -139,7 +139,7 @@
                 v-model="searchQuery"
                 type="text"
                 :placeholder="placeholder || t('common.searchPlaceholder')"
-                class="w-full pl-10 pr-12 py-3 bg-white/90 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200 dark:border-gray-700 misub-radius-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus:border-transparent smooth-all text-gray-900 dark:text-gray-100"
+                class="w-full pl-10 pr-12 py-3 bg-white/90 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200 dark:border-gray-700 misub-radius-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/50 focus:border-transparent smooth-all text-gray-900 dark:text-gray-100"
                 @keyup.enter="addToHistory(searchQuery)"
                 :aria-label="placeholder || t('common.searchPlaceholder')"
             />
@@ -175,7 +175,7 @@
                 class="px-3 py-1.5 text-sm font-medium rounded-full smooth-all"
                 :class="
                     activeFilters.has(filter.key)
-                        ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300'
+                        ? 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300'
                         : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
                 "
             >

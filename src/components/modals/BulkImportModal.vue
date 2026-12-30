@@ -142,10 +142,10 @@
     >
         <template #title>
             <div class="flex items-center gap-3">
-                <div class="p-2 misub-radius-lg bg-indigo-500/10">
+                <div class="p-2 misub-radius-lg bg-red-500/10">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        class="h-6 w-6 text-indigo-500"
+                        class="h-6 w-6 text-red-500"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -179,7 +179,7 @@
             <button
                 v-if="activeTab === 'text'"
                 @click="handleConfirm"
-                class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm misub-radius-lg transition-colors"
+                class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold text-sm misub-radius-lg transition-colors"
             >
                 {{ t('actions.confirm') }}
             </button>

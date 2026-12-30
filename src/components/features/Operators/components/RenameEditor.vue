@@ -96,7 +96,7 @@
                 <div class="flex items-center gap-2">
                     <div class="relative group/presets">
                         <button
-                            class="text-[10px] text-gray-500 dark:text-gray-400 font-medium hover:text-indigo-600 transition-colors flex items-center gap-0.5"
+                            class="text-[10px] text-gray-500 dark:text-gray-400 font-medium hover:text-red-600 transition-colors flex items-center gap-0.5"
                         >
                             {{ t('operators.commonRegex') }}
                             <svg
@@ -130,7 +130,7 @@
                     <button
                         v-if="props.modelValue.regex?.enabled"
                         @click="addRule"
-                        class="text-[10px] text-indigo-600 font-bold ml-1"
+                        class="text-[10px] text-red-600 font-bold ml-1"
                     >
                         + {{ t('operators.addItem') }}
                     </button>
@@ -144,7 +144,7 @@
                         :class="[
                             'text-[10px] font-medium transition-colors ml-2',
                             props.modelValue.regex?.enabled
-                                ? 'text-indigo-600'
+                                ? 'text-red-600'
                                 : 'text-gray-500 dark:text-gray-400',
                         ]"
                     >
@@ -187,7 +187,7 @@
                                 "
                                 @change="normalizeRuleFlags(idx)"
                                 :placeholder="t('operators.regexFindPlaceholder')"
-                                class="w-full px-2 py-1.5 text-[11px] rounded-lg bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 outline-none focus:border-indigo-500/30"
+                                class="w-full px-2 py-1.5 text-[11px] rounded-lg bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 outline-none focus:border-red-500/30"
                                 :aria-label="t('operators.regexFindPlaceholder')"
                             />
                         </div>
@@ -202,7 +202,7 @@
                                 "
                                 @change="normalizeRuleFlags(idx)"
                                 :placeholder="t('operators.regexReplacePlaceholder')"
-                                class="w-full px-2 py-1.5 text-[11px] rounded-lg bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 outline-none focus:border-indigo-500/30"
+                                class="w-full px-2 py-1.5 text-[11px] rounded-lg bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 outline-none focus:border-red-500/30"
                                 :aria-label="t('operators.regexReplacePlaceholder')"
                             />
                         </div>

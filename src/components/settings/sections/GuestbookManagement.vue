@@ -173,7 +173,7 @@
             >
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    class="h-5 w-5 text-indigo-500"
+                    class="h-5 w-5 text-red-500"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -227,7 +227,7 @@
                 <div class="flex items-center gap-2">
                     <select
                         v-model="filterStatus"
-                        class="block w-full sm:w-auto pl-3 pr-10 py-2 text-base border-gray-300 dark:border-gray-600 focus-visible:outline-none focus-visible:ring-indigo-500 focus:border-indigo-500 sm:text-sm misub-radius-md bg-white dark:bg-gray-700 dark:text-white"
+                        class="block w-full sm:w-auto pl-3 pr-10 py-2 text-base border-gray-300 dark:border-gray-600 focus-visible:outline-none focus-visible:ring-red-500 focus:border-red-500 sm:text-sm misub-radius-md bg-white dark:bg-gray-700 dark:text-white"
                     >
                         <option value="all">{{ t('settings.guestbookAllStatus') }}</option>
                         <option value="pending">{{ t('settings.guestbookPending') }}</option>
@@ -279,7 +279,7 @@
                                     msg.type === 'bug'
                                         ? 'bg-red-50 text-red-600 border-red-100 dark:bg-red-900/20 dark:border-red-800'
                                         : msg.type === 'feature'
-                                          ? 'bg-indigo-50 text-indigo-600 border-indigo-100 dark:bg-indigo-900/20 dark:border-indigo-800'
+                                          ? 'bg-red-50 text-red-600 border-red-100 dark:bg-red-900/20 dark:border-red-800'
                                           : 'bg-gray-50 text-gray-600 border-gray-200 dark:bg-gray-700/50 dark:border-gray-600'
                                 "
                             >
@@ -304,10 +304,10 @@
                     <!-- Reply Display -->
                     <div
                         v-if="msg.reply && replyingId !== msg.id"
-                        class="mb-4 ml-4 bg-gray-50 dark:bg-gray-900/50 p-3 misub-radius-lg border-l-4 border-indigo-500"
+                        class="mb-4 ml-4 bg-gray-50 dark:bg-gray-900/50 p-3 misub-radius-lg border-l-4 border-red-500"
                     >
                         <div
-                            class="text-xs text-indigo-600 dark:text-indigo-400 font-medium mb-1 flex justify-between"
+                            class="text-xs text-red-600 dark:text-red-400 font-medium mb-1 flex justify-between"
                         >
                             <span>{{ t('settings.guestbookAdminReply') }}</span>
                             <span class="text-gray-500 dark:text-gray-400 font-normal">{{
@@ -322,7 +322,7 @@
                         <textarea
                             v-model="replyContent"
                             rows="3"
-                            class="block w-full misub-radius-lg border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus-visible:ring-indigo-500 bg-white dark:bg-gray-700 dark:text-white sm:text-sm"
+                            class="block w-full misub-radius-lg border-gray-300 dark:border-gray-600 shadow-sm focus:border-red-500 focus-visible:ring-red-500 bg-white dark:bg-gray-700 dark:text-white sm:text-sm"
                             :placeholder="t('settings.guestbookReplyPlaceholder')"
                         ></textarea>
                         <div class="mt-2 flex justify-end gap-2">
@@ -334,7 +334,7 @@
                             </button>
                             <button
                                 @click="submitReply(msg.id)"
-                                class="px-3 py-1.5 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded shadow-sm"
+                                class="px-3 py-1.5 text-xs font-medium text-white bg-red-600 hover:bg-red-700 rounded shadow-sm"
                             >
                                 {{ t('settings.guestbookSendReply') }}
                             </button>
@@ -392,7 +392,7 @@
 
                         <button
                             @click="startReply(msg)"
-                            class="text-indigo-600 hover:text-indigo-700 font-medium flex items-center gap-1"
+                            class="text-red-600 hover:text-red-700 font-medium flex items-center gap-1"
                         >
                             <svg
                                 class="w-4 h-4"

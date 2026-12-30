@@ -220,7 +220,7 @@
                 <div class="flex-1 overflow-y-auto custom-scrollbar pr-2 min-h-0">
                     <div v-if="isLoading" class="py-12 text-center text-gray-500">
                         <svg
-                            class="animate-spin h-8 w-8 mx-auto mb-2 text-indigo-500"
+                            class="animate-spin h-8 w-8 mx-auto mb-2 text-red-500"
                             xmlns="http://www.w3.org/2000/svg"
                             fill="none"
                             viewBox="0 0 24 24"
@@ -263,7 +263,7 @@
                         <li
                             v-for="log in paginatedLogs"
                             :key="log.id || log.timestamp"
-                            class="bg-gray-50 dark:bg-gray-700/30 misub-radius-md p-2.5 text-xs border border-gray-100 dark:border-gray-700 relative overflow-hidden group hover:border-indigo-200 dark:hover:border-indigo-800 transition-colors cursor-pointer"
+                            class="bg-gray-50 dark:bg-gray-700/30 misub-radius-md p-2.5 text-xs border border-gray-100 dark:border-gray-700 relative overflow-hidden group hover:border-red-200 dark:hover:border-red-800 transition-colors cursor-pointer"
                             @click="toggleExpand(log.id)"
                         >
                             <!-- Status Indicator Stripe -->

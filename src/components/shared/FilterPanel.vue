@@ -303,7 +303,7 @@
                         v-if="showApply"
                         type="button"
                         :disabled="loading"
-                        class="px-3 py-1.5 text-sm border border-transparent misub-radius-md text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50"
+                        class="px-3 py-1.5 text-sm border border-transparent misub-radius-md text-white bg-red-600 hover:bg-red-700 disabled:opacity-50"
                         @click="applyFilters"
                         :aria-label="t('common.apply')"
                     >
@@ -335,7 +335,7 @@
                             :placeholder="filter.placeholder"
                             :value="filterValue(filter)"
                             :disabled="loading || filter.disabled"
-                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 misub-radius-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus-visible:ring-2 focus-visible:ring-indigo-500 focus:border-indigo-500 disabled:opacity-50"
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 misub-radius-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus-visible:ring-2 focus-visible:ring-red-500 focus:border-red-500 disabled:opacity-50"
                             @input="handleFilterChange(filter, $event.target.value)"
                             :aria-label="filter.label || filter.placeholder"
                         />
@@ -350,7 +350,7 @@
                             :min="filter.min"
                             :max="filter.max"
                             :step="filter.step"
-                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 misub-radius-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus-visible:ring-2 focus-visible:ring-indigo-500 focus:border-indigo-500 disabled:opacity-50"
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 misub-radius-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus-visible:ring-2 focus-visible:ring-red-500 focus:border-red-500 disabled:opacity-50"
                             @input="handleFilterChange(filter, Number($event.target.value))"
                             :aria-label="filter.label || filter.placeholder"
                         />
@@ -360,7 +360,7 @@
                             v-else-if="filter.type === 'select'"
                             :value="filterValue(filter)"
                             :disabled="loading || filter.disabled"
-                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 misub-radius-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus-visible:ring-2 focus-visible:ring-indigo-500 focus:border-indigo-500 disabled:opacity-50"
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 misub-radius-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus-visible:ring-2 focus-visible:ring-red-500 focus:border-red-500 disabled:opacity-50"
                             @change="handleFilterChange(filter, $event.target.value)"
                         >
                             <option value="">{{ filter.placeholder || t('common.choose') }}</option>
@@ -379,7 +379,7 @@
                             multiple
                             :value="Array.isArray(filterValue(filter)) ? filterValue(filter) : []"
                             :disabled="loading || filter.disabled"
-                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 misub-radius-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus-visible:ring-2 focus-visible:ring-indigo-500 focus:border-indigo-500 disabled:opacity-50"
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 misub-radius-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus-visible:ring-2 focus-visible:ring-red-500 focus:border-red-500 disabled:opacity-50"
                             @change="
                                 handleFilterChange(
                                     filter,
@@ -408,7 +408,7 @@
                                 type="checkbox"
                                 :checked="Boolean(filterValue(filter))"
                                 :disabled="loading || filter.disabled"
-                                class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus-visible:ring-indigo-500"
+                                class="h-4 w-4 rounded border-gray-300 text-red-600 focus-visible:ring-red-500"
                                 @change="handleFilterChange(filter, $event.target.checked)"
                             />
                             <span class="text-sm text-gray-700 dark:text-gray-300">{{

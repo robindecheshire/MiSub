@@ -57,7 +57,7 @@
                     >
                         <div
                             v-if="selectionMode"
-                            class="col-span-1 flex justify-center text-indigo-500"
+                            class="col-span-1 flex justify-center text-red-500"
                         >
                             Pick
                         </div>
@@ -78,9 +78,9 @@
                         v-for="(node, index) in nodes"
                         :key="`${node.url}_${index}`"
                         @click="handleRowClick(node)"
-                        class="group border-b border-gray-50 last:border-b-0 dark:border-white/5 hover:bg-gray-50/80 dark:hover:bg-indigo-500/5 transition-all"
+                        class="group border-b border-gray-50 last:border-b-0 dark:border-white/5 hover:bg-gray-50/80 dark:hover:bg-red-500/5 transition-all"
                         :class="{
-                            'bg-indigo-50/30 dark:bg-indigo-500/10':
+                            'bg-red-50/30 dark:bg-red-500/10':
                                 selectionMode && selectedUrls.has(node.url),
                             'cursor-pointer': selectionMode,
                         }"
@@ -92,8 +92,8 @@
                                     class="w-5 h-5 rounded-lg border-2 flex items-center justify-center transition-all duration-300"
                                     :class="
                                         selectedUrls.has(node.url)
-                                            ? 'bg-indigo-600 border-indigo-600 shadow-lg shadow-indigo-500/30 scale-110'
-                                            : 'border-gray-200 dark:border-gray-700 group-hover:border-indigo-400'
+                                            ? 'bg-red-600 border-red-600 shadow-lg shadow-red-500/30 scale-110'
+                                            : 'border-gray-200 dark:border-gray-700 group-hover:border-red-400'
                                     "
                                 >
                                     <svg
@@ -116,7 +116,7 @@
                             <!-- 节点名称 -->
                             <div :class="selectionMode ? 'col-span-3' : 'col-span-4'">
                                 <span
-                                    class="text-sm font-bold text-gray-900 dark:text-white block overflow-hidden group-hover:text-indigo-600 transition-colors"
+                                    class="text-sm font-bold text-gray-900 dark:text-white block overflow-hidden group-hover:text-red-600 transition-colors"
                                     :title="parseNodeInfo(node).name"
                                     style="text-overflow: ellipsis; white-space: nowrap"
                                 >

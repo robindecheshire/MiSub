@@ -377,12 +377,12 @@
         const styles = {
             vmess: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
             vless: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
-            trojan: 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200',
+            trojan: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
             ss: 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200',
             ssr: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
             hysteria2: 'bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200',
             hy2: 'bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200',
-            tuic: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200',
+            tuic: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
             socks5: 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200',
             anytls: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
             unknown: 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200',
@@ -541,7 +541,7 @@
             <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between px-2">
                 <div class="min-w-0 space-y-1">
                     <div class="flex items-center gap-2">
-                        <div class="w-1.5 h-6 bg-indigo-600 rounded-full"></div>
+                        <div class="w-1.5 h-6 bg-red-600 rounded-full"></div>
                         <h3
                             class="truncate text-lg font-black text-gray-900 dark:text-white sm:text-2xl tracking-tight"
                         >
@@ -561,7 +561,7 @@
                         class="px-4 py-2 text-xs font-bold rounded-xl transition-all shadow-sm active:scale-95"
                         :class="
                             pickingMode
-                                ? 'bg-indigo-600 text-white shadow-indigo-500/20'
+                                ? 'bg-red-600 text-white shadow-red-500/20'
                                 : 'bg-gray-100 dark:bg-gray-700/50 text-gray-600 dark:text-gray-300 hover:bg-gray-200'
                         "
                     >
@@ -660,7 +660,7 @@
                     >
                         <div class="flex items-center gap-4">
                             <div
-                                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-50 text-purple-600 dark:bg-purple-500/10 dark:text-purple-400"
+                                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400"
                             >
                                 <svg
                                     class="h-6 w-6"
@@ -688,7 +688,7 @@
                             </div>
                         </div>
                         <div
-                            class="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-purple-500/10 transition-colors pointer-events-none"
+                            class="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-red-500/10 transition-colors pointer-events-none"
                         ></div>
                     </div>
 
@@ -770,24 +770,24 @@
                 <!-- 移动端统计布局 (Compact Cards) -->
                 <div class="grid grid-cols-2 gap-3 lg:hidden">
                     <div
-                        class="flex flex-col gap-1 rounded-2xl bg-indigo-50/50 p-4 dark:bg-indigo-500/10"
+                        class="flex flex-col gap-1 rounded-2xl bg-red-50/50 p-4 dark:bg-red-500/10"
                     >
                         <span
-                            class="text-[10px] font-bold text-indigo-400 uppercase tracking-wider"
+                            class="text-[10px] font-bold text-red-400 uppercase tracking-wider"
                             >{{ t('nodePreview.nodesTotal') }}</span
                         >
-                        <span class="text-2xl font-black text-indigo-600 dark:text-indigo-400">{{
+                        <span class="text-2xl font-black text-red-600 dark:text-red-400">{{
                             allNodes.length
                         }}</span>
                     </div>
                     <div
-                        class="flex flex-col gap-1 rounded-2xl bg-purple-50/50 p-4 dark:bg-purple-500/10"
+                        class="flex flex-col gap-1 rounded-2xl bg-red-50/50 p-4 dark:bg-red-500/10"
                     >
                         <span
-                            class="text-[10px] font-bold text-purple-400 uppercase tracking-wider"
+                            class="text-[10px] font-bold text-red-400 uppercase tracking-wider"
                             >{{ t('nodePreview.protocolTypes') }}</span
                         >
-                        <span class="text-2xl font-black text-purple-600 dark:text-purple-400">{{
+                        <span class="text-2xl font-black text-red-600 dark:text-red-400">{{
                             Object.keys(protocolStats).length
                         }}</span>
                     </div>
@@ -823,7 +823,7 @@
                             class="rounded-xl border border-gray-200/70 bg-white px-8 py-8 text-center shadow-sm dark:border-white/10 dark:bg-white/5"
                         >
                             <div
-                                class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"
+                                class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-red-600"
                             ></div>
                             <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
                                 {{ t('nodePreview.loadingNodes') }}
@@ -935,13 +935,13 @@
             >
                 <div class="flex items-center gap-2 text-sm">
                     <span
-                        class="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300"
+                        class="inline-flex items-center rounded-full bg-red-50 px-2.5 py-1 text-xs font-bold text-red-600 dark:bg-red-500/15 dark:text-red-300"
                     >
                         {{ t('nodePreview.pickingMode') }}
                     </span>
                     <span class="font-medium text-gray-700 dark:text-gray-200"
                         >{{ t('nodePreview.selectedNodesPrefix') }}
-                        <span class="font-black text-indigo-600 dark:text-indigo-300">{{
+                        <span class="font-black text-red-600 dark:text-red-300">{{
                             selectedUrls.size
                         }}</span>
                         {{ t('nodePreview.selectedNodesSuffix') }}</span
@@ -965,7 +965,7 @@
                     <button
                         type="button"
                         @click="handleSaveSelection"
-                        class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-indigo-700 active:scale-95"
+                        class="rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-red-700 active:scale-95"
                     >
                         {{ t('nodePreview.saveSelection') }}
                     </button>
@@ -982,7 +982,7 @@
                 <button
                     type="button"
                     @click="closeModal"
-                    class="px-4 py-2 text-white font-semibold text-sm misub-radius-lg transition-colors bg-indigo-600 hover:bg-indigo-700"
+                    class="px-4 py-2 text-white font-semibold text-sm misub-radius-lg transition-colors bg-red-600 hover:bg-red-700"
                 >
                     {{ t('actions.confirm') }}
                 </button>

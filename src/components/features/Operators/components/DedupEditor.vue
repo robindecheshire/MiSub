@@ -67,7 +67,7 @@
                 <select
                     :value="params.mode"
                     @change="updateValue({ mode: $event.target.value })"
-                    class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-indigo-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
+                    class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-red-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
                 >
                     <option value="serverPort">{{ t('operators.dedupServerPort') }}</option>
                     <option value="url">{{ t('operators.dedupFullUrl') }}</option>
@@ -93,7 +93,7 @@
                         @click="updateValue({ includeProtocol: !params.includeProtocol })"
                         :class="
                             params.includeProtocol
-                                ? 'bg-indigo-600 text-white'
+                                ? 'bg-red-600 text-white'
                                 : 'bg-gray-200 text-gray-600 dark:bg-gray-700 dark:text-gray-300'
                         "
                         class="rounded-lg px-3 py-1.5 text-xs font-medium transition-colors"
@@ -118,7 +118,7 @@
                     @click="toggleProtocol(protocol)"
                     :class="
                         (params.prefer?.protocolOrder || []).includes(protocol)
-                            ? 'bg-indigo-600 text-white shadow-sm'
+                            ? 'bg-red-600 text-white shadow-sm'
                             : 'border border-gray-200 bg-white text-gray-600 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300'
                     "
                     class="rounded-lg px-3 py-1.5 text-xs font-medium uppercase transition-colors"

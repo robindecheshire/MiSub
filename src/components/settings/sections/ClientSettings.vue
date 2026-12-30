@@ -581,7 +581,7 @@
                                                 v-model="iconInputValue"
                                                 type="text"
                                                 :placeholder="t('settings.clientIconPlaceholder')"
-                                                class="block w-full pl-10 pr-3 misub-radius-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-indigo-500 focus-visible:ring-indigo-500 sm:text-sm py-2.5"
+                                                class="block w-full pl-10 pr-3 misub-radius-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-red-500 focus-visible:ring-red-500 sm:text-sm py-2.5"
                                             />
                                         </div>
                                         <p
@@ -607,7 +607,7 @@
                                     <input
                                         v-model="editingClient.name"
                                         type="text"
-                                        class="mt-1 block w-full misub-radius-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-indigo-500 focus-visible:ring-indigo-500 sm:text-sm px-4 py-2.5 text-lg font-medium"
+                                        class="mt-1 block w-full misub-radius-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-red-500 focus-visible:ring-red-500 sm:text-sm px-4 py-2.5 text-lg font-medium"
                                         :placeholder="t('settings.clientNamePlaceholder')"
                                     />
                                 </div>
@@ -620,7 +620,7 @@
                                     <textarea
                                         v-model="editingClient.description"
                                         rows="3"
-                                        class="mt-1 block w-full misub-radius-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-indigo-500 focus-visible:ring-indigo-500 sm:text-sm px-4 py-3 resize-none"
+                                        class="mt-1 block w-full misub-radius-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-red-500 focus-visible:ring-red-500 sm:text-sm px-4 py-3 resize-none"
                                         :placeholder="t('settings.clientDescriptionPlaceholder')"
                                     ></textarea>
                                 </div>
@@ -639,7 +639,7 @@
                                         class="cursor-pointer group relative flex flex-col items-center justify-center p-3 misub-radius-lg border transition-all duration-200 select-none text-center"
                                         :class="
                                             editingClient.platforms.includes(opt.value)
-                                                ? 'bg-indigo-50 dark:bg-indigo-900/40 border-indigo-200 dark:border-indigo-500/50 text-indigo-700 dark:text-indigo-300 shadow-sm ring-1 ring-indigo-500/20'
+                                                ? 'bg-red-50 dark:bg-red-900/40 border-red-200 dark:border-red-500/50 text-red-700 dark:text-red-300 shadow-sm ring-1 ring-red-500/20'
                                                 : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700'
                                         "
                                     >
@@ -652,7 +652,7 @@
                                         <span class="text-sm font-medium">{{ opt.label }}</span>
                                         <div
                                             v-if="editingClient.platforms.includes(opt.value)"
-                                            class="absolute top-2 right-2 w-2 h-2 bg-indigo-500 rounded-full"
+                                            class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"
                                         ></div>
                                     </label>
                                 </div>
@@ -673,7 +673,7 @@
                                         <input
                                             v-model="editingClient.url"
                                             type="text"
-                                            class="flex-1 min-w-0 block w-full px-3 py-2.5 rounded-none rounded-r-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-indigo-500 focus-visible:ring-indigo-500 sm:text-sm"
+                                            class="flex-1 min-w-0 block w-full px-3 py-2.5 rounded-none rounded-r-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-red-500 focus-visible:ring-red-500 sm:text-sm"
                                             placeholder="https://..."
                                             :aria-label="t('settings.clientDownloadUrl')"
                                         />
@@ -703,7 +703,7 @@
                                         <input
                                             v-model="editingClient.repo"
                                             type="text"
-                                            class="flex-1 min-w-0 block w-full px-3 py-2.5 rounded-none rounded-r-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-indigo-500 focus-visible:ring-indigo-500 sm:text-sm"
+                                            class="flex-1 min-w-0 block w-full px-3 py-2.5 rounded-none rounded-r-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-red-500 focus-visible:ring-red-500 sm:text-sm"
                                             placeholder="owner/repo"
                                             :aria-label="t('settings.clientRepoLabel')"
                                         />
@@ -728,7 +728,7 @@
                     <button
                         @click="handleSave"
                         :disabled="saving"
-                        class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent misub-radius-md hover:bg-indigo-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500 disabled:opacity-50"
+                        class="px-4 py-2 text-sm font-medium text-white bg-red-600 border border-transparent misub-radius-md hover:bg-red-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500 disabled:opacity-50"
                     >
                         {{ saving ? t('settings.saving') : t('actions.save') }}
                     </button>

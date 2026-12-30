@@ -373,7 +373,7 @@
                                 </li>
                             </ul>
                             <ul class="list-disc list-inside space-y-1">
-                                <li class="font-bold text-indigo-700 dark:text-indigo-400">
+                                <li class="font-bold text-red-700 dark:text-red-400">
                                     {{ t('settings.customPageDataPlaceholders') }}
                                 </li>
                                 <li>

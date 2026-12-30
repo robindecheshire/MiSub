@@ -185,7 +185,7 @@
                     <button
                         ref="resetButtonRef"
                         type="button"
-                        class="cursor-pointer text-xs text-indigo-600 transition-colors hover:text-red-500 hover:underline dark:text-indigo-400"
+                        class="cursor-pointer text-xs text-red-600 transition-colors hover:text-red-500 hover:underline dark:text-red-400"
                         :title="t('profiles.regenerateWarning')"
                         @click.stop="requestRegenerate"
                     >
@@ -225,7 +225,7 @@
                     type="checkbox"
                     id="profile-is-public"
                     v-model="localProfile.isPublic"
-                    class="h-4 w-4 rounded-sm border-gray-300 text-indigo-600 focus-visible:ring-indigo-500"
+                    class="h-4 w-4 rounded-sm border-gray-300 text-red-600 focus-visible:ring-red-500"
                 />
                 <label
                     for="profile-is-public"
@@ -235,7 +235,7 @@
                 </label>
             </div>
             <span
-                class="text-xs text-indigo-500 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-0.5 rounded-full"
+                class="text-xs text-red-500 bg-red-50 dark:bg-red-900/30 px-2 py-0.5 rounded-full"
                 v-if="localProfile.isPublic"
             >
                 {{ t('profiles.publicVisible') }}
@@ -248,7 +248,7 @@
                 v-model="localProfile.description"
                 rows="2"
                 :placeholder="t('profiles.descriptionPlaceholder')"
-                class="block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:outline-hidden focus-visible:ring-indigo-500 focus:border-indigo-500 sm:text-sm dark:text-white"
+                class="block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:outline-hidden focus-visible:ring-red-500 focus:border-red-500 sm:text-sm dark:text-white"
             ></textarea>
         </div>
         <div v-else class="text-xs text-gray-500 dark:text-gray-400">
@@ -261,7 +261,7 @@
         <button
             type="button"
             @click="emit('toggle-advanced')"
-            class="flex items-center text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 focus-visible:outline-hidden"
+            class="flex items-center text-sm font-bold text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 focus-visible:outline-hidden"
         >
             <span>{{ t('profiles.advancedTitle') }}</span>
             <svg
@@ -283,7 +283,7 @@
         <div v-show="showAdvanced" class="mt-4 space-y-8 animate-fade-in-down">
             <!-- === 区块 A：渲染核心配置 (Core Logic) === -->
             <div class="space-y-4">
-                <div class="flex items-center gap-2 border-l-4 border-indigo-500 pl-3">
+                <div class="flex items-center gap-2 border-l-4 border-red-500 pl-3">
                     <h3 class="text-sm font-bold text-gray-900 dark:text-white">
                         {{ t('profileModal.coreConfig') }}
                     </h3>
@@ -302,7 +302,7 @@
                         }}</label>
                         <select
                             v-model="localProfile.subconverter.engineMode"
-                            class="block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 misub-radius-md focus-visible:ring-indigo-500 sm:text-sm dark:text-white transition-all font-medium"
+                            class="block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 misub-radius-md focus-visible:ring-red-500 sm:text-sm dark:text-white transition-all font-medium"
                         >
                             <option value="">{{ t('profileModal.followGlobalConfig') }}</option>
                             <option
@@ -317,9 +317,9 @@
                             v-if="localProfile.subconverter.engineMode === ''"
                             class="flex items-center gap-1.5 mt-1.5"
                         >
-                            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
                             <span
-                                class="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-tight"
+                                class="text-[10px] text-red-600 dark:text-red-400 font-bold uppercase tracking-tight"
                             >
                                 {{ t('profileModal.currentGlobal', { value: globalEngineLabel }) }}
                             </span>
@@ -333,7 +333,7 @@
                         }}</label>
                         <select
                             v-model="localProfile.transformConfigMode"
-                            class="block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 misub-radius-md focus-visible:ring-indigo-500 sm:text-sm dark:text-white"
+                            class="block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 misub-radius-md focus-visible:ring-red-500 sm:text-sm dark:text-white"
                         >
                             <option value="global">
                                 {{ t('profileModal.followGlobalScheme') }}
@@ -360,9 +360,9 @@
                             v-if="localProfile.transformConfigMode === 'global'"
                             class="flex items-center gap-1.5 mt-1.5"
                         >
-                            <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
                             <span
-                                class="text-[10px] text-purple-600 dark:text-purple-400 font-bold uppercase tracking-tight"
+                                class="text-[10px] text-red-600 dark:text-red-400 font-bold uppercase tracking-tight"
                             >
                                 {{ t('profileModal.currentGlobal', { value: globalConfigLabel }) }}
                             </span>
@@ -417,7 +417,7 @@
                         class="sm:col-span-2 animate-fade-in-down border-t border-gray-50 dark:border-gray-700/50 pt-3"
                     >
                         <label
-                            class="block text-xs font-medium text-indigo-600 dark:text-indigo-400 mb-1.5"
+                            class="block text-xs font-medium text-red-600 dark:text-red-400 mb-1.5"
                             >{{ t('profileModal.templateLabel') }}</label
                         >
                         <TransformSelector
@@ -521,7 +521,7 @@
                                 }}</label>
                                 <select
                                     v-model="localProfile.prefixSettings.enableManualNodes"
-                                    class="w-full px-2 py-1.5 text-xs bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:ring-1 focus-visible:ring-indigo-500"
+                                    class="w-full px-2 py-1.5 text-xs bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:ring-1 focus-visible:ring-red-500"
                                 >
                                     <option
                                         v-for="option in prefixToggleOptions"
@@ -540,7 +540,7 @@
                                 }}</label>
                                 <select
                                     v-model="localProfile.prefixSettings.enableSubscriptions"
-                                    class="w-full px-2 py-1.5 text-xs bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:ring-1 focus-visible:ring-indigo-500"
+                                    class="w-full px-2 py-1.5 text-xs bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:ring-1 focus-visible:ring-red-500"
                                 >
                                     <option
                                         v-for="option in prefixToggleOptions"
@@ -559,7 +559,7 @@
                                 }}</label>
                                 <select
                                     v-model="localProfile.prefixSettings.prependGroupName"
-                                    class="w-full px-2 py-1.5 text-xs bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:ring-1 focus-visible:ring-indigo-500"
+                                    class="w-full px-2 py-1.5 text-xs bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:ring-1 focus-visible:ring-red-500"
                                 >
                                     <option
                                         v-for="option in groupPrefixToggleOptions"
@@ -590,7 +590,7 @@
                                 </div>
                                 <select
                                     v-model="localProfile.subconverter.options[flag.key]"
-                                    class="w-full px-1.5 py-1 text-[11px] bg-white dark:bg-gray-700 border-none misub-radius-md focus-visible:ring-1 focus-visible:ring-indigo-500 dark:text-white"
+                                    class="w-full px-1.5 py-1 text-[11px] bg-white dark:bg-gray-700 border-none misub-radius-md focus-visible:ring-1 focus-visible:ring-red-500 dark:text-white"
                                 >
                                     <option :value="null">
                                         {{ t('profileModal.followGlobal') }}
@@ -606,7 +606,7 @@
 
             <!-- === 区块 C：处理管道 (Process Workflow) === -->
             <div class="space-y-4">
-                <div class="flex items-center gap-2 border-l-4 border-indigo-400 pl-3">
+                <div class="flex items-center gap-2 border-l-4 border-red-400 pl-3">
                     <h3 class="text-sm font-bold text-gray-900 dark:text-white">
                         {{ t('profileModal.pipelineTitle') }}
                     </h3>

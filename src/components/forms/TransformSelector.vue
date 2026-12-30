@@ -258,7 +258,7 @@
             <select
                 :value="selectedUrl"
                 @change="handleSelectChange"
-                class="block w-full appearance-none rounded-lg border border-gray-300 bg-white px-3 py-2 pr-8 text-sm shadow-xs focus:border-indigo-500 focus-visible:outline-hidden focus-visible:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+                class="block w-full appearance-none rounded-lg border border-gray-300 bg-white px-3 py-2 pr-8 text-sm shadow-xs focus:border-red-500 focus-visible:outline-hidden focus-visible:ring-red-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
             >
                 <option value="">
                     {{
@@ -282,7 +282,7 @@
                 <option
                     v-if="!customTemplatesOnly"
                     value="custom"
-                    class="border-t font-bold text-indigo-600 dark:text-indigo-400"
+                    class="border-t font-bold text-red-600 dark:text-red-400"
                 >
                     {{ t('transformSelector.customInputOption') }}
                 </option>
@@ -309,13 +309,13 @@
                         :value="modelValue"
                         @input="handleCustomInput"
                         :placeholder="resolvedCustomPlaceholder"
-                        class="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm shadow-xs focus:border-indigo-500 focus-visible:outline-hidden focus-visible:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+                        class="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm shadow-xs focus:border-red-500 focus-visible:outline-hidden focus-visible:ring-red-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
                         :aria-label="resolvedCustomPlaceholder"
                     />
                 </div>
                 <button
                     @click="switchToSelect"
-                    class="flex-shrink-0 rounded-lg bg-gray-100 p-2 text-gray-500 transition-colors hover:bg-gray-200 hover:text-indigo-600 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-indigo-400"
+                    class="flex-shrink-0 rounded-lg bg-gray-100 p-2 text-gray-500 transition-colors hover:bg-gray-200 hover:text-red-600 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-red-400"
                     :title="t('operators.backToList')"
                     :aria-label="t('operators.backToList')"
                 >
@@ -331,7 +331,7 @@
             </div>
             <p
                 v-if="modelValue"
-                class="mt-1 truncate text-xs text-indigo-500"
+                class="mt-1 truncate text-xs text-red-500"
                 :title="t('transformSelector.currentCustomValue')"
             >
                 {{ t('transformSelector.currentValue') }}: {{ modelValue }}
@@ -393,7 +393,7 @@
                     <p class="font-medium text-gray-700 dark:text-gray-200">{{ group.title }}</p>
                     <div class="mt-2 space-y-2">
                         <div v-for="item in group.items" :key="item.key">
-                            <code class="text-[11px] text-indigo-600 dark:text-indigo-300">{{
+                            <code class="text-[11px] text-red-600 dark:text-red-300">{{
                                 item.key
                             }}</code>
                             <p class="mt-0.5 text-[11px] text-gray-500 dark:text-gray-400">

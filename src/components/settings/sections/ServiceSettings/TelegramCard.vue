@@ -232,7 +232,7 @@
                             v-model="telegramPushConfig.bot_token"
                             type="text"
                             placeholder="123456:ABC-DEF..."
-                            class="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:outline-hidden focus-visible:ring-indigo-500 focus:border-indigo-500 sm:text-sm dark:text-white"
+                            class="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:outline-hidden focus-visible:ring-red-500 focus:border-red-500 sm:text-sm dark:text-white"
                         />
                         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                             {{ t('settings.telegramPushTokenHint') }}
@@ -247,7 +247,7 @@
                             v-model="telegramPushConfig.webhook_secret"
                             type="text"
                             placeholder="random_secret-token"
-                            class="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:outline-hidden focus-visible:ring-indigo-500 focus:border-indigo-500 sm:text-sm dark:text-white"
+                            class="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:outline-hidden focus-visible:ring-red-500 focus:border-red-500 sm:text-sm dark:text-white"
                             :aria-label="t('settings.telegramWebhookSecret')"
                         />
                         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
@@ -270,14 +270,14 @@
                         v-model="allowedUsersStr"
                         rows="2"
                         placeholder="123456789, 987654321"
-                        class="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:outline-hidden focus-visible:ring-indigo-500 focus:border-indigo-500 sm:text-sm dark:text-white"
+                        class="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:outline-hidden focus-visible:ring-red-500 focus:border-red-500 sm:text-sm dark:text-white"
                     />
                     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                         {{ t('settings.telegramAllowedUsersHint') }}
                         <a
                             href="https://t.me/userinfobot"
                             target="_blank"
-                            class="text-indigo-600 hover:text-indigo-500"
+                            class="text-red-600 hover:text-red-500"
                             >{{ t('settings.telegramGetUserId') }}</a
                         >
                     </p>

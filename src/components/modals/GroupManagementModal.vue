@@ -95,7 +95,7 @@
             <div class="flex items-center gap-2">
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    class="h-5 w-5 text-indigo-600 dark:text-indigo-400"
+                    class="h-5 w-5 text-red-600 dark:text-red-400"
                     viewBox="0 0 20 20"
                     fill="currentColor"
                 >
@@ -145,7 +145,7 @@
                             class="flex items-center gap-3 p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 transition-colors"
                             :class="
                                 editingGroupIndex === index
-                                    ? 'ring-2 ring-indigo-500'
+                                    ? 'ring-2 ring-red-500'
                                     : 'hover:border-gray-300 dark:hover:border-gray-600'
                             "
                         >
@@ -174,7 +174,7 @@
                                     v-if="editingGroupIndex === index"
                                     v-model="editingGroupName"
                                     type="text"
-                                    class="w-full px-3 py-1.5 text-sm border border-indigo-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                                    class="w-full px-3 py-1.5 text-sm border border-red-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                                     @keyup.enter="confirmEdit"
                                     @keyup.esc="cancelEdit"
                                     ref="editInput"

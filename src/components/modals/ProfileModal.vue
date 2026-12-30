@@ -370,11 +370,11 @@
     >
         <template #title>
             <div class="flex items-center gap-3">
-                <div class="p-2 misub-radius-lg bg-indigo-500/10">
+                <div class="p-2 misub-radius-lg bg-red-500/10">
                     <!-- Folder Icon for Profile -->
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        class="h-6 w-6 text-indigo-500"
+                        class="h-6 w-6 text-red-500"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -420,7 +420,7 @@
                             @click="activeResourceTab = 'subscriptions'"
                             :class="[
                                 activeResourceTab === 'subscriptions'
-                                    ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400'
+                                    ? 'border-red-500 text-red-600 dark:text-red-400'
                                     : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-200',
                                 'whitespace-nowrap pb-3 px-2 border-b-2 font-medium text-sm flex items-center gap-1.5 transition-colors cursor-pointer',
                             ]"
@@ -428,7 +428,7 @@
                             <span>📡 {{ t('profileModal.tabSubscriptions') }}</span>
                             <span
                                 v-if="localProfile.subscriptions?.length"
-                                class="ml-1 px-1.5 py-0.2 rounded-full text-xs bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 font-semibold"
+                                class="ml-1 px-1.5 py-0.2 rounded-full text-xs bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 font-semibold"
                             >
                                 {{ localProfile.subscriptions.length }}
                             </span>
@@ -439,7 +439,7 @@
                             @click="activeResourceTab = 'subProfiles'"
                             :class="[
                                 activeResourceTab === 'subProfiles'
-                                    ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400'
+                                    ? 'border-red-500 text-red-600 dark:text-red-400'
                                     : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-200',
                                 'whitespace-nowrap pb-3 px-2 border-b-2 font-medium text-sm flex items-center gap-1.5 transition-colors cursor-pointer',
                             ]"
@@ -447,7 +447,7 @@
                             <span>🧩 {{ t('profileModal.tabSubProfiles') }}</span>
                             <span
                                 v-if="localProfile.subProfiles?.length"
-                                class="ml-1 px-1.5 py-0.2 rounded-full text-xs bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 font-semibold"
+                                class="ml-1 px-1.5 py-0.2 rounded-full text-xs bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 font-semibold"
                             >
                                 {{ localProfile.subProfiles.length }}
                             </span>
@@ -458,7 +458,7 @@
                             @click="activeResourceTab = 'manualNodes'"
                             :class="[
                                 activeResourceTab === 'manualNodes'
-                                    ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400'
+                                    ? 'border-red-500 text-red-600 dark:text-red-400'
                                     : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-200',
                                 'whitespace-nowrap pb-3 px-2 border-b-2 font-medium text-sm flex items-center gap-1.5 transition-colors cursor-pointer',
                             ]"
@@ -466,7 +466,7 @@
                             <span>📌 {{ t('profileModal.tabManualNodes') }}</span>
                             <span
                                 v-if="localProfile.manualNodes?.length"
-                                class="ml-1 px-1.5 py-0.2 rounded-full text-xs bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 font-semibold"
+                                class="ml-1 px-1.5 py-0.2 rounded-full text-xs bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 font-semibold"
                             >
                                 {{ localProfile.manualNodes.length }}
                             </span>
@@ -477,7 +477,7 @@
                             @click="activeResourceTab = 'all'"
                             :class="[
                                 activeResourceTab === 'all'
-                                    ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400'
+                                    ? 'border-red-500 text-red-600 dark:text-red-400'
                                     : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-200',
                                 'whitespace-nowrap pb-3 px-2 border-b-2 font-medium text-sm flex items-center gap-1.5 transition-colors cursor-pointer',
                             ]"

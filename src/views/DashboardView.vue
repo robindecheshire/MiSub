@@ -288,7 +288,7 @@
                 class="relative overflow-hidden bg-white/85 dark:bg-gray-900/75 border border-gray-100/80 dark:border-white/10 misub-radius-lg p-4 sm:p-5 shadow-sm"
             >
                 <div
-                    class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary-500 via-sky-400 to-emerald-400 opacity-80"
+                    class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary-500 via-orange-400 to-amber-400 opacity-80"
                 ></div>
                 <div
                     class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4"
@@ -501,7 +501,7 @@
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
-                                class="h-5 w-5 mr-2 text-indigo-500"
+                                class="h-5 w-5 mr-2 text-red-500"
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 stroke="currentColor"

@@ -438,7 +438,7 @@
     }
 
     .drag-drop-item-wrapper.chosen {
-        @apply bg-indigo-50 dark:bg-indigo-900/20 border-indigo-200 dark:border-indigo-700;
+        @apply bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-700;
     }
 
     .drag-drop-item-wrapper.drag {
@@ -454,7 +454,7 @@
     }
 
     .drag-insert-indicator {
-        @apply absolute top-0 left-0 right-0 h-0.5 bg-indigo-500;
+        @apply absolute top-0 left-0 right-0 h-0.5 bg-red-500;
     }
 
     .is-dragging .drag-drop-item-wrapper {
@@ -479,7 +479,7 @@
     }
 
     .dark .drag-drop-item-wrapper.chosen {
-        @apply bg-indigo-900/20 border-indigo-700;
+        @apply bg-red-900/20 border-red-700;
     }
 
     .dark .drag-handle {

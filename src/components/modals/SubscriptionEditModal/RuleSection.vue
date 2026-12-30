@@ -167,7 +167,7 @@
                     >
                     <span
                         v-if="selectedRules.length > 0"
-                        class="px-1.5 py-0.5 text-xs font-medium rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-200"
+                        class="px-1.5 py-0.5 text-xs font-medium rounded-full bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-200"
                     >
                         {{ selectedRules.length }}
                     </span>
@@ -177,14 +177,14 @@
                 <button
                     v-if="!isAdvancedMode"
                     @click="switchToAdvanced"
-                    class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline"
+                    class="text-xs text-red-600 dark:text-red-400 hover:underline"
                 >
                     {{ t('subscriptions.advancedMode') }}
                 </button>
                 <button
                     v-else
                     @click="switchToVisual"
-                    class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline"
+                    class="text-xs text-red-600 dark:text-red-400 hover:underline"
                 >
                     {{ t('subscriptions.visualMode') }}
                 </button>
@@ -337,13 +337,13 @@
                                 v-model="customKeywordModel"
                                 @keyup.enter="addCustomKeyword"
                                 :placeholder="t('subscriptions.keywordPlaceholder')"
-                                class="w-full sm:flex-1 min-w-0 px-3 py-1.5 text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 misub-radius-md focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-indigo-500 dark:text-white"
+                                class="w-full sm:flex-1 min-w-0 px-3 py-1.5 text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 misub-radius-md focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-red-500 dark:text-white"
                                 :aria-label="t('subscriptions.keywordPlaceholder')"
                             />
                             <button
                                 type="button"
                                 @click="addCustomKeyword"
-                                class="w-full sm:w-auto flex-shrink-0 whitespace-nowrap px-3 py-1.5 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 misub-radius-md transition-colors !min-h-0 !min-w-0 cursor-pointer"
+                                class="w-full sm:w-auto flex-shrink-0 whitespace-nowrap px-3 py-1.5 text-sm font-medium text-white bg-red-600 hover:bg-red-700 misub-radius-md transition-colors !min-h-0 !min-w-0 cursor-pointer"
                             >
                                 {{ t('subscriptions.addKeyword') }}
                             </button>
@@ -471,7 +471,7 @@
                         :class="[
                             excludeRuleState.errors.length
                                 ? 'border border-red-400 focus-visible:ring-1 focus-visible:ring-red-500 focus-visible:outline-hidden'
-                                : 'border border-gray-300 dark:border-gray-600 focus-visible:ring-1 focus-visible:ring-indigo-500 focus-visible:outline-hidden',
+                                : 'border border-gray-300 dark:border-gray-600 focus-visible:ring-1 focus-visible:ring-red-500 focus-visible:outline-hidden',
                         ]"
                     ></textarea>
                     <div

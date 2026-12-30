@@ -87,7 +87,7 @@
                         class="px-2.5 py-1 text-xs font-medium misub-radius-md transition-all border shrink-0 whitespace-nowrap"
                         :class="
                             !activeGroupFilter
-                                ? 'bg-indigo-100 text-indigo-700 border-indigo-200 dark:bg-indigo-900 dark:text-indigo-300 dark:border-indigo-700'
+                                ? 'bg-red-100 text-red-700 border-red-200 dark:bg-red-900 dark:text-red-300 dark:border-red-700'
                                 : 'bg-white text-gray-600 border-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-700'
                         "
                     >
@@ -98,7 +98,7 @@
                         class="px-2.5 py-1 text-xs font-medium misub-radius-md transition-all border shrink-0 whitespace-nowrap"
                         :class="
                             activeGroupFilter === DEFAULT_GROUP_KEY
-                                ? 'bg-indigo-100 text-indigo-700 border-indigo-200 dark:bg-indigo-900 dark:text-indigo-300 dark:border-indigo-700'
+                                ? 'bg-red-100 text-red-700 border-red-200 dark:bg-red-900 dark:text-red-300 dark:border-red-700'
                                 : 'bg-white text-gray-600 border-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-700'
                         "
                     >
@@ -113,7 +113,7 @@
                         class="px-2.5 py-1 text-xs font-medium misub-radius-md transition-all border shrink-0 whitespace-nowrap"
                         :class="
                             activeGroupFilter === group
-                                ? 'bg-indigo-100 text-indigo-700 border-indigo-200 dark:bg-indigo-900 dark:text-indigo-300 dark:border-indigo-700'
+                                ? 'bg-red-100 text-red-700 border-red-200 dark:bg-red-900 dark:text-red-300 dark:border-red-700'
                                 : 'bg-white text-gray-600 border-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-700'
                         "
                     >
@@ -146,7 +146,7 @@
                         type="text"
                         v-model="searchModel"
                         :placeholder="t('manualNodes.searchPlaceholder')"
-                        class="w-full rounded-lg border border-gray-200 bg-white py-2 pl-9 pr-3 text-sm shadow-xs focus:border-indigo-500 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-indigo-500 dark:border-white/10 dark:bg-white/5"
+                        class="w-full rounded-lg border border-gray-200 bg-white py-2 pl-9 pr-3 text-sm shadow-xs focus:border-red-500 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-red-500 dark:border-white/10 dark:bg-white/5"
                         :aria-label="t('manualNodes.searchLabel')"
                     />
                     <svg
@@ -172,7 +172,7 @@
                         class="view-mode-toggle p-1.5 misub-radius-sm transition-colors flex items-center justify-center touch-target"
                         :class="
                             viewMode === 'card'
-                                ? 'bg-white dark:bg-gray-900 text-indigo-600'
+                                ? 'bg-white dark:bg-gray-900 text-red-600'
                                 : 'text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white'
                         "
                         :aria-label="t('common.cardView')"
@@ -193,7 +193,7 @@
                         class="view-mode-toggle p-1.5 misub-radius-sm transition-colors flex items-center justify-center touch-target"
                         :class="
                             viewMode === 'list'
-                                ? 'bg-white dark:bg-gray-900 text-indigo-600'
+                                ? 'bg-white dark:bg-gray-900 text-red-600'
                                 : 'text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white'
                         "
                         :aria-label="t('common.listView')"
@@ -232,7 +232,7 @@
                                 close();
                             "
                             class="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 font-medium"
-                            :class="isSelectionMode ? 'text-indigo-600 dark:text-indigo-400' : ''"
+                            :class="isSelectionMode ? 'text-red-600 dark:text-red-400' : ''"
                         >
                             {{
                                 isSelectionMode ? t('actions.exitBatch') : t('actions.bulkActions')
@@ -317,7 +317,7 @@
                 class="px-3 py-1 text-xs font-medium misub-radius-md transition-all border shrink-0"
                 :class="
                     !activeGroupFilter
-                        ? 'bg-indigo-50 border-indigo-200 text-indigo-700 dark:bg-indigo-900/30 dark:border-indigo-700/50 dark:text-indigo-300'
+                        ? 'bg-red-50 border-red-200 text-red-700 dark:bg-red-900/30 dark:border-red-700/50 dark:text-red-300'
                         : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700'
                 "
             >
@@ -328,7 +328,7 @@
                 class="px-3 py-1 text-xs font-medium misub-radius-md transition-all border shrink-0"
                 :class="
                     activeGroupFilter === DEFAULT_GROUP_KEY
-                        ? 'bg-indigo-50 border-indigo-200 text-indigo-700 dark:bg-indigo-900/30 dark:border-indigo-700/50 dark:text-indigo-300'
+                        ? 'bg-red-50 border-red-200 text-red-700 dark:bg-red-900/30 dark:border-red-700/50 dark:text-red-300'
                         : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700'
                 "
             >
@@ -341,7 +341,7 @@
                 class="px-3 py-1 text-xs font-medium misub-radius-md transition-all border shrink-0"
                 :class="
                     activeGroupFilter === group
-                        ? 'bg-indigo-50 border-indigo-200 text-indigo-700 dark:bg-indigo-900/30 dark:border-indigo-700/50 dark:text-indigo-300'
+                        ? 'bg-red-50 border-red-200 text-red-700 dark:bg-red-900/30 dark:border-red-700/50 dark:text-red-300'
                         : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700'
                 "
             >

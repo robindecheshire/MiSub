@@ -286,7 +286,7 @@
                 class="text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-tight"
                 >{{ t('operators.sortWeights') }}</label
             >
-            <button @click="addKey" class="text-[10px] text-indigo-600 font-bold">
+            <button @click="addKey" class="text-[10px] text-red-600 font-bold">
                 + {{ t('operators.addCondition') }}
             </button>
         </div>
@@ -301,7 +301,7 @@
                     <div class="flex flex-col">
                         <button
                             @click="moveKey(idx, -1)"
-                            class="text-gray-500 dark:text-gray-400 hover:text-indigo-500 disabled:opacity-20"
+                            class="text-gray-500 dark:text-gray-400 hover:text-red-500 disabled:opacity-20"
                             :disabled="idx === 0"
                             :aria-label="t('actions.moveUp')"
                         >
@@ -317,7 +317,7 @@
                         </button>
                         <button
                             @click="moveKey(idx, 1)"
-                            class="text-gray-500 dark:text-gray-400 hover:text-indigo-500 disabled:opacity-20"
+                            class="text-gray-500 dark:text-gray-400 hover:text-red-500 disabled:opacity-20"
                             :disabled="idx === params.keys.length - 1"
                             :aria-label="t('actions.moveDown')"
                         >
@@ -404,7 +404,7 @@
                             v-if="item.key === 'region' || item.key === 'protocol'"
                             type="button"
                             @click="resetToDefaultOrder(idx, item.key)"
-                            class="text-indigo-500 hover:text-indigo-600 font-bold"
+                            class="text-red-500 hover:text-red-600 font-bold"
                         >
                             {{ t('operators.resetDefault') }}
                         </button>
@@ -431,13 +431,13 @@
                                     'flex-1 px-2.5 py-1 text-[11px] rounded-md bg-gray-50 dark:bg-gray-900 border text-gray-900 dark:text-gray-100 focus:bg-white dark:focus:bg-gray-800 transition-all outline-none',
                                     regexErrors[idx]
                                         ? 'border-rose-400 dark:border-rose-500/70 focus:border-rose-500'
-                                        : 'border-gray-200/70 dark:border-gray-800 focus:border-indigo-500/40',
+                                        : 'border-gray-200/70 dark:border-gray-800 focus:border-red-500/40',
                                 ]"
                             />
                             <button
                                 type="button"
                                 @click="addCustomOrderItem(idx)"
-                                class="px-2.5 py-1 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold transition-colors shrink-0"
+                                class="px-2.5 py-1 rounded-md bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold transition-colors shrink-0"
                             >
                                 + {{ t('operators.add') }}
                             </button>
@@ -457,7 +457,7 @@
                     >
                         <template #item="{ element, index }">
                             <div
-                                class="cursor-grab active:cursor-grabbing inline-flex items-center gap-1 px-2 py-0.5 rounded bg-indigo-50/60 dark:bg-indigo-500/10 border border-indigo-100/50 dark:border-indigo-500/20 text-[10px] text-indigo-600 dark:text-indigo-400 font-bold hover:bg-indigo-100/80 dark:hover:bg-indigo-500/20 transition-colors select-none"
+                                class="cursor-grab active:cursor-grabbing inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-50/60 dark:bg-red-500/10 border border-red-100/50 dark:border-red-500/20 text-[10px] text-red-600 dark:text-red-400 font-bold hover:bg-red-100/80 dark:hover:bg-red-500/20 transition-colors select-none"
                             >
                                 <span v-if="item.key === 'regex'" class="opacity-60 font-mono"
                                     >{{ index + 1 }}.</span
@@ -467,7 +467,7 @@
                                     v-if="item.key === 'regex'"
                                     type="button"
                                     @click.stop="removeCustomOrderItem(idx, index)"
-                                    class="ml-0.5 text-indigo-400 hover:text-rose-500 transition-colors leading-none"
+                                    class="ml-0.5 text-red-400 hover:text-rose-500 transition-colors leading-none"
                                     :aria-label="t('operators.removeRule')"
                                 >
                                     ×

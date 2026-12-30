@@ -252,7 +252,7 @@
             <SectionHeader
                 :title="t('settings.subscriptionConfigTitle')"
                 :description="t('settings.subscriptionConfigDesc')"
-                tone="indigo"
+                tone="red"
             >
                 <template #icon>
                     <svg
@@ -503,7 +503,7 @@
                     </div>
                     <select
                         v-model="settings.accessLogPersistenceMode"
-                        class="block w-full px-3 py-2 bg-white/80 dark:bg-gray-900/60 border border-gray-200/80 dark:border-white/10 misub-radius-lg shadow-sm focus-visible:ring-2 focus-visible:ring-indigo-500/40 focus:border-indigo-500 sm:text-sm dark:text-white transition-colors"
+                        class="block w-full px-3 py-2 bg-white/80 dark:bg-gray-900/60 border border-gray-200/80 dark:border-white/10 misub-radius-lg shadow-sm focus-visible:ring-2 focus-visible:ring-red-500/40 focus:border-red-500 sm:text-sm dark:text-white transition-colors"
                     >
                         <option value="light">{{ t('settings.accessLogLight') }}</option>
                         <option value="full">{{ t('settings.accessLogFull') }}</option>
@@ -539,7 +539,7 @@
                     </div>
                     <select
                         v-model="settings.mergeExpireStrategy"
-                        class="block w-full px-3 py-2 bg-white/80 dark:bg-gray-900/60 border border-gray-200/80 dark:border-white/10 misub-radius-lg shadow-sm focus-visible:ring-2 focus-visible:ring-indigo-500/40 focus:border-indigo-500 sm:text-sm dark:text-white transition-colors"
+                        class="block w-full px-3 py-2 bg-white/80 dark:bg-gray-900/60 border border-gray-200/80 dark:border-white/10 misub-radius-lg shadow-sm focus-visible:ring-2 focus-visible:ring-red-500/40 focus:border-red-500 sm:text-sm dark:text-white transition-colors"
                     >
                         <option value="max">{{ t('settings.mergeExpireMax') }}</option>
                         <option value="min">{{ t('settings.mergeExpireMin') }}</option>
@@ -661,11 +661,11 @@
                                         type="radio"
                                         value="default"
                                         v-model="disguiseConfig.pageType"
-                                        class="h-4 w-4 text-indigo-600 focus-visible:ring-indigo-500 border-gray-300 dark:border-gray-600 dark:bg-gray-800"
+                                        class="h-4 w-4 text-red-600 focus-visible:ring-red-500 border-gray-300 dark:border-gray-600 dark:bg-gray-800"
                                     />
                                     <div class="ml-3">
                                         <span
-                                            class="block text-sm font-medium text-gray-900 dark:text-gray-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400"
+                                            class="block text-sm font-medium text-gray-900 dark:text-gray-300 group-hover:text-red-600 dark:group-hover:text-red-400"
                                             >{{ t('settings.disguiseDefault404') }}</span
                                         >
                                         <span class="block text-xs text-gray-500">{{
@@ -678,11 +678,11 @@
                                         type="radio"
                                         value="redirect"
                                         v-model="disguiseConfig.pageType"
-                                        class="h-4 w-4 text-indigo-600 focus-visible:ring-indigo-500 border-gray-300 dark:border-gray-600 dark:bg-gray-800"
+                                        class="h-4 w-4 text-red-600 focus-visible:ring-red-500 border-gray-300 dark:border-gray-600 dark:bg-gray-800"
                                     />
                                     <div class="ml-3">
                                         <span
-                                            class="block text-sm font-medium text-gray-900 dark:text-gray-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400"
+                                            class="block text-sm font-medium text-gray-900 dark:text-gray-300 group-hover:text-red-600 dark:group-hover:text-red-400"
                                             >{{ t('settings.disguiseRedirect') }}</span
                                         >
                                         <span class="block text-xs text-gray-500">{{

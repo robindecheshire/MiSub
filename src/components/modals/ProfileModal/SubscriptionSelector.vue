@@ -72,12 +72,12 @@
                 {{ t('profileModal.selectSubscriptions') }}
             </h4>
             <div class="space-x-2">
-                <button @click="emit('select-all')" class="text-xs text-indigo-600 hover:underline">
+                <button @click="emit('select-all')" class="text-xs text-red-600 hover:underline">
                     {{ t('profileModal.selectAll') }}
                 </button>
                 <button
                     @click="emit('deselect-all')"
-                    class="text-xs text-indigo-600 hover:underline"
+                    class="text-xs text-red-600 hover:underline"
                 >
                     {{ t('profileModal.deselectAll') }}
                 </button>
@@ -90,7 +90,7 @@
                 type="text"
                 v-model="searchModel"
                 :placeholder="t('subscriptions.searchPlaceholder')"
-                class="w-full pl-9 pr-3 py-1.5 text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-indigo-500 focus:border-indigo-500"
+                class="w-full pl-9 pr-3 py-1.5 text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 misub-radius-md shadow-xs focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-red-500 focus:border-red-500"
                 :aria-label="t('subscriptions.searchPlaceholder')"
             />
             <svg
@@ -117,7 +117,7 @@
                         type="checkbox"
                         :checked="selectedIds.includes(sub.id)"
                         @change="emit('toggle-selection', sub.id)"
-                        class="h-4 w-4 rounded-sm border-gray-300 text-indigo-600 focus-visible:ring-indigo-500"
+                        class="h-4 w-4 rounded-sm border-gray-300 text-red-600 focus-visible:ring-red-500"
                     />
                     <span
                         class="text-sm text-gray-800 dark:text-gray-200 truncate"
@@ -146,7 +146,7 @@
                 item-key="id"
                 handle=".drag-handle"
                 ghost-class="opacity-40"
-                class="space-y-1 p-2 bg-indigo-50 dark:bg-indigo-900/20 misub-radius-md border border-indigo-200 dark:border-indigo-800 h-32 lg:h-48 overflow-y-auto"
+                class="space-y-1 p-2 bg-red-50 dark:bg-red-900/20 misub-radius-md border border-red-200 dark:border-red-800 h-32 lg:h-48 overflow-y-auto"
             >
                 <template #item="{ element, index }">
                     <div
@@ -170,7 +170,7 @@
                             </svg>
                         </span>
                         <span
-                            class="text-xs font-medium text-indigo-600 dark:text-indigo-400 w-5"
+                            class="text-xs font-medium text-red-600 dark:text-red-400 w-5"
                             >{{ index + 1 }}</span
                         >
                         <span

@@ -90,11 +90,11 @@
                             v-model="searchModel"
                             type="text"
                             placeholder="Search nodes..."
-                            class="w-full rounded-1.5xl border border-gray-100 bg-white/50 px-4 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-500/10 dark:border-white/5 dark:bg-gray-800/50 dark:text-white transition-all shadow-sm"
+                            class="w-full rounded-1.5xl border border-gray-100 bg-white/50 px-4 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 focus:border-red-500 focus-visible:ring-4 focus-visible:ring-red-500/10 dark:border-white/5 dark:bg-gray-800/50 dark:text-white transition-all shadow-sm"
                             :aria-label="t('nodePreview.searchLabel')"
                         />
                         <div
-                            class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none transition-colors group-focus-within:text-indigo-500 text-gray-500 dark:text-gray-400"
+                            class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none transition-colors group-focus-within:text-red-500 text-gray-500 dark:text-gray-400"
                         >
                             <svg
                                 class="w-4 h-4"
@@ -118,7 +118,7 @@
                         @click="emit('update:showProcessed', !showProcessed)"
                         :class="
                             showProcessed
-                                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20'
+                                ? 'bg-red-600 text-white shadow-lg shadow-red-500/20'
                                 : 'bg-gray-100 dark:bg-gray-700/50 text-gray-500 dark:text-gray-400 border-transparent'
                         "
                         class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-1.5xl transition-all hover:scale-105 active:scale-95 lg:hidden"
@@ -167,7 +167,7 @@
                     </label>
                     <select
                         v-model="protocolModel"
-                        class="w-full rounded-1.5xl border border-gray-100 bg-white/50 px-4 py-2.5 text-sm text-gray-900 focus:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-500/10 dark:border-white/5 dark:bg-gray-800/50 dark:text-white transition-all shadow-sm appearance-none"
+                        class="w-full rounded-1.5xl border border-gray-100 bg-white/50 px-4 py-2.5 text-sm text-gray-900 focus:border-red-500 focus-visible:ring-4 focus-visible:ring-red-500/10 dark:border-white/5 dark:bg-gray-800/50 dark:text-white transition-all shadow-sm appearance-none"
                     >
                         <option value="all">ALL PROTOCOLS</option>
                         <option
@@ -189,7 +189,7 @@
                     </label>
                     <select
                         v-model="regionModel"
-                        class="w-full rounded-1.5xl border border-gray-100 bg-white/50 px-4 py-2.5 text-sm text-gray-900 focus:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-500/10 dark:border-white/5 dark:bg-gray-800/50 dark:text-white transition-all shadow-sm appearance-none"
+                        class="w-full rounded-1.5xl border border-gray-100 bg-white/50 px-4 py-2.5 text-sm text-gray-900 focus:border-red-500 focus-visible:ring-4 focus-visible:ring-red-500/10 dark:border-white/5 dark:bg-gray-800/50 dark:text-white transition-all shadow-sm appearance-none"
                     >
                         <option value="all">ALL REGIONS</option>
                         <option v-for="region in availableRegions" :key="region" :value="region">
@@ -213,7 +213,7 @@
                             @click="emit('update:viewMode', 'list')"
                             :class="
                                 viewMode === 'list'
-                                    ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20'
+                                    ? 'bg-red-600 text-white shadow-lg shadow-red-500/20'
                                     : 'bg-gray-100 text-gray-500 dark:bg-gray-700/50 dark:text-gray-400'
                             "
                             class="flex h-11 w-11 items-center justify-center rounded-1.5xl text-sm font-medium transition-all hover:scale-105 active:scale-95"
@@ -238,7 +238,7 @@
                             @click="emit('update:viewMode', 'card')"
                             :class="
                                 viewMode === 'card'
-                                    ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20'
+                                    ? 'bg-red-600 text-white shadow-lg shadow-red-500/20'
                                     : 'bg-gray-100 text-gray-500 dark:bg-gray-700/50 dark:text-gray-400'
                             "
                             class="flex h-11 w-11 items-center justify-center rounded-1.5xl text-sm font-medium transition-all hover:scale-105 active:scale-95"
@@ -274,7 +274,7 @@
                             @click="emit('update:showProcessed', !showProcessed)"
                             :class="
                                 showProcessed
-                                    ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20'
+                                    ? 'bg-red-600 text-white shadow-lg shadow-red-500/20'
                                     : 'bg-gray-100 text-gray-500 dark:bg-gray-700/50 dark:text-gray-400'
                             "
                             class="flex h-11 w-11 items-center justify-center rounded-1.5xl text-sm font-medium transition-all hover:scale-105 active:scale-95"

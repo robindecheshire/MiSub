@@ -100,7 +100,7 @@
                         :class="[
                             'text-[10px] font-medium transition-colors',
                             params.protocols.enabled
-                                ? 'text-indigo-600'
+                                ? 'text-red-600'
                                 : 'text-gray-500 dark:text-gray-400',
                         ]"
                     >
@@ -118,7 +118,7 @@
                         :class="[
                             'px-2 py-1 rounded-md text-[10px] font-bold uppercase transition-all',
                             params.protocols.values?.includes(p)
-                                ? 'bg-indigo-600 text-white shadow-sm'
+                                ? 'bg-red-600 text-white shadow-sm'
                                 : 'bg-white dark:bg-gray-800 text-gray-500 border border-gray-100 dark:border-gray-700',
                         ]"
                     >
@@ -144,7 +144,7 @@
                         :class="[
                             'text-[10px] font-medium transition-colors',
                             params.regions.enabled
-                                ? 'text-indigo-600'
+                                ? 'text-red-600'
                                 : 'text-gray-500 dark:text-gray-400',
                         ]"
                     >
@@ -186,7 +186,7 @@
                     <button
                         v-if="params[type].enabled"
                         @click="addRule(type)"
-                        class="text-[10px] text-indigo-600 font-bold"
+                        class="text-[10px] text-red-600 font-bold"
                     >
                         + {{ t('operators.add') }}
                     </button>
@@ -197,7 +197,7 @@
                         :class="[
                             'text-[10px] font-medium',
                             params[type].enabled
-                                ? 'text-indigo-600'
+                                ? 'text-red-600'
                                 : 'text-gray-500 dark:text-gray-400',
                         ]"
                     >
@@ -216,7 +216,7 @@
                         v-model="rule.pattern"
                         @input="normalizeRuleFlags(type, idx)"
                         :placeholder="t('operators.regexPlaceholder')"
-                        class="flex-1 px-3 py-1.5 text-[11px] rounded-lg bg-gray-50 dark:bg-gray-900 border border-transparent focus:bg-white dark:focus:bg-gray-800 focus:border-indigo-500/30 transition-all outline-none"
+                        class="flex-1 px-3 py-1.5 text-[11px] rounded-lg bg-gray-50 dark:bg-gray-900 border border-transparent focus:bg-white dark:focus:bg-gray-800 focus:border-red-500/30 transition-all outline-none"
                         :aria-label="t('operators.regexPlaceholder')"
                     />
                     <button

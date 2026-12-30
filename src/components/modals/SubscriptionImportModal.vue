@@ -278,7 +278,7 @@
                 v-if="activeTab === 'url'"
                 @click="importSubscription"
                 :disabled="isLoading || !subscriptionUrl.trim()"
-                class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm misub-radius-lg transition-colors disabled:bg-gray-400 dark:disabled:bg-gray-600 disabled:opacity-70 disabled:cursor-not-allowed"
+                class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold text-sm misub-radius-lg transition-colors disabled:bg-gray-400 dark:disabled:bg-gray-600 disabled:opacity-70 disabled:cursor-not-allowed"
             >
                 {{ t('actions.import') }}
             </button>

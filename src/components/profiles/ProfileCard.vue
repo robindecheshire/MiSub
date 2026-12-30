@@ -92,7 +92,7 @@
                     </span>
                     <span
                         v-if="subProfileCount > 0"
-                        class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300"
+                        class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300"
                     >
                         🧩 {{ t('profileModal.subProfilesCountBadge', { count: subProfileCount }) }}
                     </span>
@@ -256,7 +256,7 @@
             <div class="flex items-center gap-2 sm:gap-4">
                 <button
                     @click="emit('open-copy')"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-600 transition-colors hover:bg-indigo-100 dark:bg-indigo-900/40 dark:text-indigo-300 dark:hover:bg-indigo-800/60"
+                    class="inline-flex items-center gap-1.5 rounded-lg bg-red-50 px-4 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-100 dark:bg-red-900/40 dark:text-red-300 dark:hover:bg-red-800/60"
                     :class="compact ? 'w-full justify-center' : ''"
                 >
                     <svg

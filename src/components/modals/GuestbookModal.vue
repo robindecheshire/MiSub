@@ -163,7 +163,7 @@
                     >
                     <select
                         v-model="form.type"
-                        class="block w-full misub-radius-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus-visible:ring-indigo-500 bg-white dark:bg-gray-700 dark:text-white py-2 px-3 text-sm"
+                        class="block w-full misub-radius-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-red-500 focus-visible:ring-red-500 bg-white dark:bg-gray-700 dark:text-white py-2 px-3 text-sm"
                     >
                         <option value="general">💬 {{ t('guestbook.typeGeneral') }}</option>
                         <option value="feature">✨ {{ t('guestbook.typeFeature') }}</option>
@@ -180,7 +180,7 @@
                         type="text"
                         v-model="form.nickname"
                         :placeholder="t('guestbook.nicknamePlaceholder')"
-                        class="block w-full misub-radius-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus-visible:ring-indigo-500 bg-white dark:bg-gray-700 dark:text-white py-2 px-3 text-sm"
+                        class="block w-full misub-radius-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-red-500 focus-visible:ring-red-500 bg-white dark:bg-gray-700 dark:text-white py-2 px-3 text-sm"
                         :aria-label="t('settings.guestbookNickname')"
                     />
                 </div>
@@ -194,7 +194,7 @@
                         v-model="form.content"
                         rows="4"
                         :placeholder="t('guestbook.contentPlaceholder')"
-                        class="block w-full misub-radius-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus-visible:ring-indigo-500 bg-white dark:bg-gray-700 dark:text-white py-2 px-3 text-sm resize-none"
+                        class="block w-full misub-radius-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-red-500 focus-visible:ring-red-500 bg-white dark:bg-gray-700 dark:text-white py-2 px-3 text-sm resize-none"
                     ></textarea>
                 </div>
 
@@ -213,14 +213,14 @@
                             type="number"
                             v-model="form.captcha"
                             :placeholder="t('guestbook.captchaPlaceholder')"
-                            class="block w-24 misub-radius-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus-visible:ring-indigo-500 bg-white dark:bg-gray-700 dark:text-white py-2 px-3 text-sm"
+                            class="block w-24 misub-radius-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-red-500 focus-visible:ring-red-500 bg-white dark:bg-gray-700 dark:text-white py-2 px-3 text-sm"
                             @keydown.enter="submitMessage"
                             :aria-label="t('settings.guestbookCaptchaAnswer')"
                         />
                         <button
                             type="button"
                             @click="generateCaptcha"
-                            class="p-1 text-gray-500 dark:text-gray-400 transition-colors hover:text-indigo-500 touch-target"
+                            class="p-1 text-gray-500 dark:text-gray-400 transition-colors hover:text-red-500 touch-target"
                             :title="t('common.refreshCaptcha')"
                             :aria-label="t('common.refreshCaptcha')"
                         >
@@ -259,7 +259,7 @@
             <div class="flex w-full justify-end gap-3">
                 <button
                     @click="closeModal"
-                    class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 misub-radius-md hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-600 transition-colors"
+                    class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 misub-radius-md hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-600 transition-colors"
                 >
                     {{ showSuccess ? t('common.close') : t('actions.cancel') }}
                 </button>
@@ -267,7 +267,7 @@
                     v-if="!showSuccess"
                     @click="submitMessage"
                     :disabled="submitting || !form.content"
-                    class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent misub-radius-md hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm hover:shadow-md active:scale-95"
+                    class="px-4 py-2 text-sm font-medium text-white bg-red-600 border border-transparent misub-radius-md hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm hover:shadow-md active:scale-95"
                 >
                     {{ submitting ? t('guestbook.submitting') : t('guestbook.submitFeedback') }}
                 </button>

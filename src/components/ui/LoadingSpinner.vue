@@ -12,7 +12,7 @@
         },
         color: {
             type: String,
-            default: 'indigo', // indigo, blue, green, purple
+            default: 'red', // red, blue, green, red
         },
         message: {
             type: String,
@@ -32,10 +32,10 @@
     };
 
     const colorClasses = {
-        indigo: 'text-indigo-600 dark:text-indigo-400',
+        red: 'text-red-600 dark:text-red-400',
         blue: 'text-blue-600 dark:text-blue-400',
         green: 'text-green-600 dark:text-green-400',
-        purple: 'text-purple-600 dark:text-purple-400',
+        red: 'text-red-600 dark:text-red-400',
     };
 </script>
 

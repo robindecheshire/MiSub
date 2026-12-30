@@ -63,7 +63,7 @@
             vless: { text: 'VLESS', style: 'bg-blue-500/20 text-blue-500 dark:text-blue-400' },
             hysteria2: {
                 text: 'HY2',
-                style: 'bg-purple-500/20 text-purple-500 dark:text-purple-400',
+                style: 'bg-red-500/20 text-red-500 dark:text-red-400',
             },
             hysteria: {
                 text: 'Hysteria',
@@ -78,7 +78,7 @@
             http: { text: 'HTTP', style: 'bg-green-500/20 text-green-500 dark:text-green-400' },
             snell: {
                 text: 'SNELL',
-                style: 'bg-indigo-500/20 text-indigo-500 dark:text-indigo-400',
+                style: 'bg-red-500/20 text-red-500 dark:text-red-400',
             },
             naive: { text: 'NAIVE', style: 'bg-pink-500/20 text-pink-500 dark:text-pink-400' },
             unknown: { text: 'LINK', style: 'bg-gray-500/20 text-gray-500 dark:text-gray-400' },
@@ -93,7 +93,7 @@
         class="group flex w-full items-center gap-4 rounded-xl border border-gray-100 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary-500/5 dark:border-white/10 dark:bg-gray-900/70"
         :class="{
             'opacity-50': !node.enabled && !isSelectionMode,
-            'ring-2 ring-indigo-500': isSelectionMode && isSelected,
+            'ring-2 ring-red-500': isSelectionMode && isSelected,
             'cursor-pointer': isSelectionMode,
         }"
         @click="isSelectionMode ? emit('toggle-select') : null"
@@ -106,7 +106,7 @@
                         class="w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors"
                         :class="
                             isSelected
-                                ? 'bg-indigo-50 border-indigo-500'
+                                ? 'bg-red-50 border-red-500'
                                 : 'border-gray-300 dark:border-gray-600'
                         "
                     >
@@ -301,7 +301,7 @@
                     class="w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors"
                     :class="
                         isSelected
-                            ? 'bg-indigo-50 border-indigo-500'
+                            ? 'bg-red-50 border-red-500'
                             : 'border-gray-300 dark:border-gray-600'
                     "
                 >

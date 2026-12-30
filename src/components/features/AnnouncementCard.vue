@@ -83,10 +83,10 @@
     const typeConfig = computed(() => {
         const types = {
             info: {
-                bg: 'bg-indigo-50/50 dark:bg-indigo-900/10',
-                border: 'border-indigo-100 dark:border-indigo-800/30',
-                text: 'text-indigo-700 dark:text-indigo-300',
-                iconBg: 'bg-indigo-500',
+                bg: 'bg-red-50/50 dark:bg-red-900/10',
+                border: 'border-red-100 dark:border-red-800/30',
+                text: 'text-red-700 dark:text-red-300',
+                iconBg: 'bg-red-500',
                 glow: 'var(--glow-info)',
             },
             success: {

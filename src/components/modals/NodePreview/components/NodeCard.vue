@@ -49,7 +49,7 @@
                 @click="handleCardClick(node)"
                 class="flex items-center justify-between rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-all active:scale-[0.98] dark:border-white/5 dark:bg-white/5"
                 :class="{
-                    'bg-indigo-50/50 ring-2 ring-indigo-500/20 dark:bg-indigo-500/10':
+                    'bg-red-50/50 ring-2 ring-red-500/20 dark:bg-red-500/10':
                         selectionMode && selectedUrls.has(node.url),
                     'cursor-pointer': selectionMode,
                 }"
@@ -62,7 +62,7 @@
                             class="w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-300"
                             :class="
                                 selectedUrls.has(node.url)
-                                    ? 'bg-indigo-600 border-indigo-600 shadow-lg shadow-indigo-500/30'
+                                    ? 'bg-red-600 border-red-600 shadow-lg shadow-red-500/30'
                                     : 'border-gray-200 dark:border-gray-700'
                             "
                         >
@@ -108,7 +108,7 @@
                 <button
                     v-if="!selectionMode"
                     @click.stop="emit('copy', node, node.url)"
-                    class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gray-50 text-gray-500 dark:text-gray-400 transition-all active:bg-indigo-600 active:text-white dark:bg-white/5"
+                    class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gray-50 text-gray-500 dark:text-gray-400 transition-all active:bg-red-600 active:text-white dark:bg-white/5"
                     :class="{
                         'text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10':
                             copiedNodeId === node.url,
@@ -157,8 +157,8 @@
                 :class="[
                     selectionMode ? 'cursor-pointer' : '',
                     selectionMode && selectedUrls.has(node.url)
-                        ? 'ring-2 ring-indigo-500 border-transparent bg-indigo-50/30 dark:bg-indigo-500/10'
-                        : 'hover:shadow-2xl hover:translate-y-[-4px] hover:border-indigo-100 dark:hover:border-indigo-500/30 shadow-sm',
+                        ? 'ring-2 ring-red-500 border-transparent bg-red-50/30 dark:bg-red-500/10'
+                        : 'hover:shadow-2xl hover:translate-y-[-4px] hover:border-red-100 dark:hover:border-red-500/30 shadow-sm',
                 ]"
             >
                 <!-- Selection Badge -->
@@ -167,7 +167,7 @@
                         class="w-6 h-6 rounded-full flex items-center justify-center transition-all"
                         :class="
                             selectedUrls.has(node.url)
-                                ? 'bg-indigo-600'
+                                ? 'bg-red-600'
                                 : 'bg-gray-100 dark:bg-gray-700'
                         "
                     >
@@ -193,7 +193,7 @@
                     <div class="flex items-start justify-between gap-3 mb-4">
                         <div class="min-w-0 flex-1">
                             <h4
-                                class="text-base font-bold text-gray-900 dark:text-white truncate group-hover:text-indigo-600 transition-colors"
+                                class="text-base font-bold text-gray-900 dark:text-white truncate group-hover:text-red-600 transition-colors"
                             >
                                 {{ parseNodeInfo(node).name }}
                             </h4>
@@ -233,7 +233,7 @@
                             <button
                                 v-if="!selectionMode"
                                 @click.stop="emit('copy', node, node.url)"
-                                class="hover-reveal p-2 rounded-xl bg-gray-100 dark:bg-gray-700 hover:bg-indigo-600 hover:text-white transition-all transform scale-90 group-hover:scale-100"
+                                class="hover-reveal p-2 rounded-xl bg-gray-100 dark:bg-gray-700 hover:bg-red-600 hover:text-white transition-all transform scale-90 group-hover:scale-100"
                                 :class="{
                                     'opacity-100 bg-green-500 text-white':
                                         copiedNodeId === node.url,

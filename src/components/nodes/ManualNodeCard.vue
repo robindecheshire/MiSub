@@ -65,7 +65,7 @@
             case 'hysteria2':
                 return {
                     text: 'HY2',
-                    style: 'bg-purple-500/20 text-purple-500 dark:text-purple-400',
+                    style: 'bg-red-500/20 text-red-500 dark:text-red-400',
                 };
             case 'hysteria':
                 return {
@@ -95,7 +95,7 @@
             case 'snell':
                 return {
                     text: 'SNELL',
-                    style: 'bg-indigo-500/20 text-indigo-500 dark:text-indigo-400',
+                    style: 'bg-red-500/20 text-red-500 dark:text-red-400',
                 };
             case 'naive':
                 return { text: 'NAIVE', style: 'bg-pink-500/20 text-pink-500 dark:text-pink-400' };

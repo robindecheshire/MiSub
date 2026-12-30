@@ -182,7 +182,7 @@
                     :class="
                         hasSubscriptionWarning
                             ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'
-                            : 'bg-indigo-50 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400'
+                            : 'bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400'
                     "
                 >
                     <svg
@@ -315,7 +315,7 @@
                     :class="
                         hasProfileWarning
                             ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'
-                            : 'bg-purple-50 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400'
+                            : 'bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400'
                     "
                 >
                     <svg

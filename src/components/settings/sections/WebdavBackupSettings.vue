@@ -400,7 +400,7 @@
                     <button
                         @click="loadRemoteFiles"
                         :disabled="isLoadingRemoteFiles"
-                        class="px-4 py-2 text-sm font-medium text-white rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50"
+                        class="px-4 py-2 text-sm font-medium text-white rounded-lg bg-red-600 hover:bg-red-700 disabled:opacity-50"
                     >
                         {{
                             isLoadingRemoteFiles

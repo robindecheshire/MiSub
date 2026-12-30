@@ -389,7 +389,7 @@
                                 heroConfig.title1
                             }}</span>
                             <span
-                                class="block text-3xl sm:text-5xl lg:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-primary-600 via-purple-500 to-indigo-500 dark:from-primary-400 dark:via-purple-400 dark:to-indigo-400 bg-[length:200%_auto] animate-gradient pb-2 mt-2"
+                                class="block text-3xl sm:text-5xl lg:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-primary-600 via-red-500 to-red-500 dark:from-primary-400 dark:via-red-400 dark:to-red-400 bg-[length:200%_auto] animate-gradient pb-2 mt-2"
                             >
                                 {{ heroConfig.title2 }}
                             </span>
@@ -443,7 +443,7 @@
                 <button
                     v-if="guestbookConfig?.enabled !== false"
                     @click="handleGuestbookTrigger"
-                    class="px-6 py-2 bg-indigo-500 text-white rounded-lg"
+                    class="px-6 py-2 bg-red-500 text-white rounded-lg"
                 >
                     {{ t('publicProfiles.guestbook') }}
                 </button>
@@ -502,7 +502,7 @@
                                     {{ heroConfig.title1 }}
                                 </span>
                                 <span
-                                    class="block text-3xl sm:text-5xl lg:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-primary-600 via-purple-500 to-indigo-500 dark:from-primary-400 dark:via-purple-400 dark:to-indigo-400 bg-[length:200%_auto] animate-gradient pb-2 mt-2"
+                                    class="block text-3xl sm:text-5xl lg:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-primary-600 via-red-500 to-red-500 dark:from-primary-400 dark:via-red-400 dark:to-red-400 bg-[length:200%_auto] animate-gradient pb-2 mt-2"
                                 >
                                     {{ heroConfig.title2 }}
                                 </span>

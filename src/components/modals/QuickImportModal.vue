@@ -175,10 +175,10 @@
             </div>
             <div
                 v-if="detectedPlatform"
-                class="mt-4 flex items-center gap-2 px-3 py-2 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800 misub-radius-md"
+                class="mt-4 flex items-center gap-2 px-3 py-2 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800 misub-radius-md"
             >
                 <svg
-                    class="w-4 h-4 text-indigo-600 dark:text-indigo-400"
+                    class="w-4 h-4 text-red-600 dark:text-red-400"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -190,7 +190,7 @@
                         d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                     />
                 </svg>
-                <span class="text-sm text-indigo-700 dark:text-indigo-300">
+                <span class="text-sm text-red-700 dark:text-red-300">
                     {{ t('quickImport.detectedPrefix') }}
                     <strong>{{ getPlatformLabel(detectedPlatform) }}</strong
                     >{{ t('quickImport.detectedSuffix') }}
@@ -214,19 +214,19 @@
                     class="group relative flex flex-col items-center gap-3 p-4 misub-radius-lg border-2 transition-all duration-200 hover:scale-105 hover:shadow-lg"
                     :class="
                         isRecommended(client)
-                            ? 'bg-indigo-50 dark:bg-indigo-900/20 border-indigo-300 dark:border-indigo-600 ring-2 ring-indigo-500/20'
-                            : 'bg-white dark:bg-gray-700/50 border-gray-200 dark:border-gray-600 hover:border-indigo-200 dark:hover:border-indigo-700'
+                            ? 'bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-600 ring-2 ring-red-500/20'
+                            : 'bg-white dark:bg-gray-700/50 border-gray-200 dark:border-gray-600 hover:border-red-200 dark:hover:border-red-700'
                     "
                 >
                     <div
                         v-if="isRecommended(client)"
-                        class="absolute -top-2 -right-2 px-2 py-0.5 bg-indigo-500 text-white text-[10px] font-bold rounded-full shadow-lg"
+                        class="absolute -top-2 -right-2 px-2 py-0.5 bg-red-500 text-white text-[10px] font-bold rounded-full shadow-lg"
                     >
                         {{ t('quickImport.recommended') }}
                     </div>
                     <div
                         class="w-14 h-14 misub-radius-lg flex items-center justify-center text-3xl bg-gray-50 dark:bg-gray-800 overflow-hidden"
-                        :class="isRecommended(client) ? 'ring-2 ring-indigo-400' : ''"
+                        :class="isRecommended(client) ? 'ring-2 ring-red-400' : ''"
                     >
                         <img
                             v-if="

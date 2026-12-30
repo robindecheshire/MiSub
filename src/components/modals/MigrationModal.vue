@@ -188,9 +188,9 @@ CREATE INDEX IF NOT EXISTS idx_settings_updated_at ON settings(updated_at);`;
                 }}</span>
                 <span v-if="step === 'migrating'" class="flex h-3 w-3 relative">
                     <span
-                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"
                     ></span>
-                    <span class="relative inline-flex rounded-full h-3 w-3 bg-indigo-500"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
                 </span>
             </div>
         </template>
@@ -215,7 +215,7 @@ CREATE INDEX IF NOT EXISTS idx_settings_updated_at ON settings(updated_at);`;
                                     type="checkbox"
                                     checked
                                     disabled
-                                    class="mt-1 h-4 w-4 text-indigo-600 rounded border-gray-300"
+                                    class="mt-1 h-4 w-4 text-red-600 rounded border-gray-300"
                                     aria-hidden="true"
                                 />
                                 <span>{{ t('d1Migration.stepCreateDb') }}</span>
@@ -225,7 +225,7 @@ CREATE INDEX IF NOT EXISTS idx_settings_updated_at ON settings(updated_at);`;
                                     type="checkbox"
                                     checked
                                     disabled
-                                    class="mt-1 h-4 w-4 text-indigo-600 rounded border-gray-300"
+                                    class="mt-1 h-4 w-4 text-red-600 rounded border-gray-300"
                                     aria-hidden="true"
                                 />
                                 <span
@@ -237,7 +237,7 @@ CREATE INDEX IF NOT EXISTS idx_settings_updated_at ON settings(updated_at);`;
                             <li class="flex items-start gap-2">
                                 <input
                                     type="checkbox"
-                                    class="mt-1 h-4 w-4 text-indigo-600 rounded border-gray-300 focus-visible:ring-indigo-500"
+                                    class="mt-1 h-4 w-4 text-red-600 rounded border-gray-300 focus-visible:ring-red-500"
                                     aria-hidden="true"
                                 />
                                 <div class="flex flex-col gap-1">
@@ -247,7 +247,7 @@ CREATE INDEX IF NOT EXISTS idx_settings_updated_at ON settings(updated_at);`;
                                     >
                                     <button
                                         @click="copySchema"
-                                        class="text-xs flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 underline underline-offset-2 transition-colors w-fit"
+                                        class="text-xs flex items-center gap-1 text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 underline underline-offset-2 transition-colors w-fit"
                                     >
                                         <svg
                                             class="w-3 h-3"

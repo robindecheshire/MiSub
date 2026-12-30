@@ -101,7 +101,7 @@
                         @click="page !== '...' && goToPage(page)"
                         :class="{
                             'rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors': true,
-                            'bg-indigo-600 border-indigo-600 text-white': page === currentPage,
+                            'bg-red-600 border-red-600 text-white': page === currentPage,
                             'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600':
                                 page !== currentPage && page !== '...',
                             'opacity-50 cursor-not-allowed': page === '...',
