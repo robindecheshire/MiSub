@@ -1014,7 +1014,7 @@ async function getNodesWithMapping(userId, env) {
  */
 async function handleStartCommand(chatId, env) {
     const message =
-        '👋 <b>欢迎使用 MiSub Telegram Bot！</b>\n\n' +
+        '👋 <b>欢迎使用 Swift Cloud Telegram Bot！</b>\n\n' +
         '通过这个 Bot，你可以：\n' +
         '• 📤 快速添加代理节点\n' +
         '• 📋 管理你的节点列表\n' +
@@ -1031,7 +1031,7 @@ async function handleStartCommand(chatId, env) {
  */
 async function handleHelpCommand(chatId, env) {
     const message =
-        '📖 <b>MiSub Bot 命令帮助</b>\n\n' +
+        '📖 <b>Swift Cloud Bot 命令帮助</b>\n\n' +
         '<b>📤 添加节点</b>\n' +
         '直接发送节点链接（支持批量）\n\n' +
         '<b>📋 查看</b>\n' +

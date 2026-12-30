@@ -25,15 +25,15 @@ export const BACKUP_SCOPES = {
 };
 
 const RESTORE_SNAPSHOT_KEY = 'misub_restore_snapshot_latest';
-const BACKUP_FILENAME_PREFIX = 'misub-backup-';
+const BACKUP_FILENAME_PREFIXES = ['swift-cloud-backup-', 'misub-backup-'];
 const BACKUP_TIMEZONE_OFFSET_MS = 8 * 60 * 60 * 1000;
 const DEFAULT_WEBDAV_CONFIG = {
     enabled: false,
     endpoint: '',
     username: '',
     password: '',
-    remotePath: '/MiSub',
-    filenameTemplate: 'misub-backup-{datetime}.json',
+    remotePath: '/SwiftCloud',
+    filenameTemplate: 'swift-cloud-backup-{datetime}.json',
     backupScope: BACKUP_SCOPES.DATA_ONLY,
     autoBackup: false,
     interval: 'daily',
@@ -119,7 +119,7 @@ export async function buildBackupPayload(env, options = {}) {
 
     const payload = {
         version: BACKUP_VERSION,
-        app: 'MiSub',
+        app: 'Swift Cloud',
         type: BACKUP_TYPE,
         scope,
         exportedAt: new Date().toISOString(),
@@ -168,7 +168,7 @@ export function normalizeBackupPayload(raw) {
     if (Array.isArray(raw.subscriptions)) {
         return {
             version: BACKUP_VERSION,
-            app: 'MiSub',
+            app: 'Swift Cloud',
             type: BACKUP_TYPE,
             scope: BACKUP_SCOPES.DATA_ONLY,
             exportedAt: raw.exportedAt || new Date().toISOString(),
@@ -345,7 +345,7 @@ async function webdavFetch(config, path, init = {}) {
 }
 
 async function ensureRemoteDirectory(config) {
-    const parts = String(config.remotePath || '/MiSub')
+    const parts = String(config.remotePath || '/SwiftCloud')
         .split('/')
         .filter(Boolean);
     let current = '';
@@ -391,7 +391,7 @@ export async function performWebdavBackup(env, options = {}) {
         trigger: options.trigger || 'manual',
     });
     const filename = formatBackupFilename(config.filenameTemplate);
-    const remotePath = `${String(config.remotePath || '/MiSub').replace(/\/+$/, '')}/${filename}`;
+    const remotePath = `${String(config.remotePath || '/SwiftCloud').replace(/\/+$/, '')}/${filename}`;
     const body = JSON.stringify(payload, null, 2);
 
     try {
@@ -518,7 +518,7 @@ export async function listWebdavBackupFiles(env) {
     const { storageAdapter } = await getStorage(env);
     const settings = (await storageAdapter.get(KV_KEY_SETTINGS)) || {};
     const config = normalizeWebdavConfig(settings);
-    const remoteDir = String(config.remotePath || '/MiSub').replace(/\/+$/, '');
+    const remoteDir = String(config.remotePath || '/SwiftCloud').replace(/\/+$/, '');
     const response = await webdavFetch(config, remoteDir || '/', {
         method: 'PROPFIND',
         headers: { Depth: '1' },
@@ -530,7 +530,7 @@ export async function listWebdavBackupFiles(env) {
         .map((match) => normalizeWebdavHref(config.endpoint, match[1]))
         .filter(Boolean);
     const files = hrefs
-        .filter((href) => href.endsWith('.json') && href.includes(BACKUP_FILENAME_PREFIX))
+        .filter((href) => href.endsWith('.json') && BACKUP_FILENAME_PREFIXES.some(prefix => href.includes(prefix)))
         .map((href) => ({
             path: href,
             name: href.split('/').filter(Boolean).pop(),

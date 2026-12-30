@@ -102,7 +102,7 @@ describe('WebDAV backup payload and restore', () => {
             trigger: 'manual',
         });
 
-        expect(payload.app).toBe('MiSub');
+        expect(payload.app).toBe('Swift Cloud');
         expect(payload.type).toBe('misub-backup');
         expect(payload.scope).toBe('dataOnly');
         expect(payload.data.subscriptions).toEqual(sampleSubscriptions);

@@ -10,7 +10,7 @@ export function generateBuiltinEgernConfig(nodeList, options = {}) {
 
     return renderEgernFromIniTemplate(templateEntry.content, {
         nodeList,
-        fileName: options.fileName || 'MiSub',
+        fileName: options.fileName || 'Swift Cloud',
         targetFormat: 'egern',
         ruleLevel: options.ruleLevel || 'std',
         interval: options.interval || 86400,

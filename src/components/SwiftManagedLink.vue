@@ -11,10 +11,13 @@ const emit = defineEmits(['qrcode']);
 const { t } = useI18n();
 const formats = [
     { id: 'universal', label: 'universal', icon: '', key: '' },
-    { id: 'Clash', label: 'Clash', icon: 'clash-verge-rev-official.png', key: 'clash' },
-    { id: 'V2Ray', label: 'V2Ray', icon: 'v2rayng-official.png', key: 'base64' },
+    { id: 'Clash', label: 'Clash', icon: 'clash-original.png', key: 'clash' },
     { id: 'Shadowrocket', label: 'Shadowrocket', icon: 'shadowrocket-official.jpg', key: 'shadowrocket' },
     { id: 'Surge', label: 'Surge', icon: 'surge-official.jpg', key: 'surge' },
+    { id: 'QuantumultX', label: 'Quantumult X', icon: 'quantumultx-official.jpg', key: 'quanx' },
+    { id: 'Singbox', label: 'sing-box', icon: 'singbox-official.png', key: 'singbox' },
+    { id: 'Surfboard', label: 'Surfboard', icon: 'surfboard-official.png', key: 'surfboard' },
+    { id: 'V2Ray', label: 'V2Ray', icon: 'v2rayng-official.png', key: 'base64' },
 ];
 const selected = ref(formats[0].id);
 const current = computed(() => formats.find((format) => format.id === selected.value) || formats[0]);
@@ -96,6 +99,7 @@ function showQr() {
             {{ importLabel }}
             <span aria-hidden="true">↗</span>
         </button>
+        <p v-if="address && ['QuantumultX', 'Singbox'].includes(selected)" class="text-xs text-gray-500 dark:text-gray-400">{{ t(selected === 'QuantumultX' ? 'dashboard.linkCard.quanxCompatibility' : 'dashboard.linkCard.singboxCompatibility') }}</p>
         <p v-if="address" class="text-xs leading-relaxed text-gray-500 dark:text-gray-400" role="status">
             {{ notice ? t('dashboard.linkCard.managedFallback') : selected === 'universal' ? t('dashboard.linkCard.managedChooseClient') : t('dashboard.linkCard.managedClientHint') }}
         </p>

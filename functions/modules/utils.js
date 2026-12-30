@@ -1,3 +1,4 @@
+import { migrateSwiftBrand } from '../../src/constants/swift-brand.js';
 /**
  * 工具函数模块
  * 包含各种通用的辅助函数
@@ -518,7 +519,7 @@ export function log(level, message, data = null) {
  * @returns {Object} - 处理后的配置对象
  */
 export function migrateConfigSettings(config) {
-    const migratedConfig = { ...config };
+    const migratedConfig = migrateSwiftBrand(config);
 
     // [Fix] 强制转换为布尔值，防止 KV 中存储了字符串"false"导致判断错误
     const toBoolean = (val) => {

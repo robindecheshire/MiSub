@@ -53,6 +53,7 @@ const profile = computed(() => ({
 }));
 const matching = computed(() => !search.value.trim() || 'swift cloud 全部线路'.includes(search.value.trim().toLowerCase()));
 const syncedAt = computed(() => workspace.value?.usage?.updated ? new Date(workspace.value.usage.updated * 1000).toLocaleString() : '尚未同步');
+const regionFlags = { JP: 'jp', US: 'us', SG: 'sg' };
 const regionNames = { JP: '东京', US: '俄勒冈', SG: '新加坡' };
 const regions = computed(() => user.value?.regions && Object.keys(user.value.regions).length
     ? Object.entries(user.value.regions).map(([code, data]) => ({ key: code, name: regionNames[code] || code, ...data }))
@@ -154,7 +155,7 @@ function qrcode(url, title) {
                         </div>
                         <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">上传 {{ formatBytes(user.up) }} · 下载 {{ formatBytes(user.down) }}</p>
                         <div v-for="region in regions" :key="region.key" class="mt-4">
-                            <div class="flex flex-wrap justify-between gap-2 text-sm"><strong>{{ region.name }}</strong><span>剩余 {{ formatBytes(Math.max(0, region.total - region.up - region.down)) }} / {{ formatBytes(region.total) }}</span></div>
+                            <div class="flex flex-wrap justify-between gap-2 text-sm"><strong class="inline-flex items-center gap-2"><img v-if="regionFlags[region.key]" :src="'/icons/flags/' + regionFlags[region.key] + '.svg'" class="w-5 h-4 object-cover rounded-sm border border-black/10 shrink-0" alt="" data-testid="region-flag" />{{ region.name }}</strong><span>剩余 {{ formatBytes(Math.max(0, region.total - region.up - region.down)) }} / {{ formatBytes(region.total) }}</span></div>
                             <div v-if="region.total" class="mt-2 h-2 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" role="progressbar" :aria-label="region.name" :aria-valuenow="Math.min(100, Math.max(0, 100*(region.up+region.down)/region.total))" aria-valuemin="0" aria-valuemax="100">
                                 <div class="h-full rounded-full bg-gradient-to-r from-primary-500 to-orange-400" :style="{ width: Math.min(100,Math.max(0,100*(region.up+region.down)/region.total))+'%' }"></div>
                             </div>

@@ -469,7 +469,7 @@ export async function handleTestNotificationRequest(request, env) {
 
         const result = await debugTgNotification(
             settings,
-            '🔔 <b>通知测试</b> 🔔\n\n这是来自 MiSub 的测试消息，用于验证您的配置是否正确。'
+            '🔔 <b>通知测试</b> 🔔\n\n这是来自 Swift Cloud 的测试消息，用于验证您的配置是否正确。'
         );
 
         if (result.success) {

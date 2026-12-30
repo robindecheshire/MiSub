@@ -1,6 +1,6 @@
 # Client marks and subscription import formats
 
-SwiftCloud uses these four unmodified, locally served app icons only to identify the third-party clients supported by the subscription importer. The icons and marks remain the property of their respective owners and do not represent affiliation, sponsorship, or endorsement. These assets are not MiSub-authored MIT artwork. No external images, tracking, renderer scripts or conversion APIs are requested by the browser.
+SwiftCloud uses these unmodified, locally served app icons only to identify the third-party clients supported by the subscription importer. The icons and marks remain the property of their respective owners and do not represent affiliation, sponsorship, or endorsement. These assets are not MiSub-authored MIT artwork. No external images, tracking, renderer scripts or conversion APIs are requested by the browser.
 
 | Local file | Official upstream source | Rights / provenance | SHA-256 |
 | --- | --- | --- | --- |
@@ -19,4 +19,17 @@ Verified import schemes:
 - Shadowrocket: retains the existing standard Base64 subscription path (shadowrocket://add/sub://&lt;standard Base64 URL&gt;?remark=SC-Meter), corroborated by the existing MiSub implementation and public interoperability reports; no published vendor URL-scheme manual was found. Manual copy remains available.
 - Universal: fixed HTTPS subscription address, with copy and QR only; no generic unsupported launch URI.
 
-The importer only accepts the current, authenticated SwiftCloud subscription origin and the chosen format; no third-party conversion and no unsupported SSR or other format options have been added.
+The importer only accepts the current, authenticated SwiftCloud subscription origin and the chosen format; no third-party conversion or unsupported SSR options.
+
+Additional client assets (December 30, 2026):
+
+| Local file | Source | SHA-256 |
+| --- | --- | --- |
+| clash-original.png | [Dreamacro original artwork in archived fork](https://github.com/fossabot/clash/blob/master/docs/logo.png) | 0d48a2ea1ee05ad4579b6e6996889548fa8a61a5ff6c85a32f7622cddfcb5782 |
+| singbox-official.png | [SagerNet official desktop repository](https://github.com/SagerNet/sing-box-for-desktop/blob/main/resources/icons/512x512.png) | 11341c4daeb3362ea450b4331600c1ec8d537197cedab9c1995d51a250b5b4bd |
+| quantumultx-official.jpg | [Cross Utility official App Store listing](https://apps.apple.com/us/app/quantumult-x/id1443988620) (Apple lookup artworkUrl100) | 83f644d4634026bc2c88f3b90f9e3d087dff5f27bdfe74fcaed0518299e822b5 |
+| surfboard-official.png | [Surfboard official manual logo](https://getsurfboard.com/img/logo.png) | e574af1e4df10bd6721fc102cbb72615024415aef2b9854815debc3c8db9bbbcf |
+
+- [Quantumult X official URL scheme](https://github.com/crossutility/Quantumult-X/blob/master/url-scheme.md): add-resource with JSON server_remote. Current native export includes the three compatible Shadowsocks servers only.
+- [sing-box official remote profiles](https://sing-box.sagernet.org/en/docs/clients/general/): import-remote-profile. Current native JSON export includes SS and VLESS; HY2 is omitted because leaf certificate hashes cannot be reused as public-key hashes.
+- [Surfboard official deeplink](https://getsurfboard.com/docs/deeplink/): install-config, with the existing Surge-style configuration. [Documented profile syntax](https://getsurfboard.com/docs/ai-profile-guide/reference/) supports the existing SS, VLESS REALITY and HY2 fields (latest app versions).

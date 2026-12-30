@@ -449,7 +449,7 @@ function appendTlsParams(parts, proxy) {
 
 export function generateBuiltinSurgeConfig(nodeList, options = {}) {
     const {
-        fileName = 'MiSub',
+        fileName = 'Swift Cloud',
         managedConfigUrl = '',
         interval = 86400,
         skipCertVerify = false,

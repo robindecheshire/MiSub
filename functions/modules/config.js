@@ -17,7 +17,7 @@ export const DEFAULT_SUBCONVERTER_BACKEND = 'subapi.cmliussss.net';
 
 // Default settings
 export const DEFAULT_SETTINGS = {
-    FileName: 'MiSub',
+    FileName: 'Swift Cloud',
     mytoken: 'auto',
     profileToken: 'profiles',
     transformConfigMode: 'builtin',
@@ -143,8 +143,8 @@ export const DEFAULT_SETTINGS = {
         endpoint: '',
         username: '',
         password: '',
-        remotePath: '/MiSub',
-        filenameTemplate: 'misub-backup-{datetime}.json',
+        remotePath: '/SwiftCloud',
+        filenameTemplate: 'swift-cloud-backup-{datetime}.json',
         backupScope: 'dataOnly',
         autoBackup: false,
         interval: 'daily',

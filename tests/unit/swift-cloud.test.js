@@ -51,20 +51,20 @@ it('shows the authenticated subscription and copies the selected format in one c
     expect(workspaceView.text()).not.toContain('选择订阅内容')
     const panel=workspaceView.get('[data-testid="managed-subscription-link"]')
     expect(panel.get('textarea').element.value).toBe(link)
-    expect(panel.findAll('[data-format]')).toHaveLength(5)
-    expect(panel.findAll('[data-format] img')).toHaveLength(4)
+    expect(panel.findAll('[data-format]')).toHaveLength(8)
+    expect(panel.findAll('[data-format] img')).toHaveLength(7)
     expect(panel.find('[data-testid="managed-import"]').exists()).toBe(false)
     const copy=vi.spyOn(navigator.clipboard,'writeText').mockResolvedValue()
-    for(const [name,format] of [['Clash','clash'],['V2Ray','base64'],['Shadowrocket','shadowrocket'],['Surge','surge']]){
+    for(const [name,format] of [['Clash','clash'],['V2Ray','base64'],['Shadowrocket','shadowrocket'],['Surge','surge'],['QuantumultX','quanx'],['Singbox','singbox'],['Surfboard','surfboard']]){
         await panel.get('[data-format="'+name+'"]').trigger('click')
         expect(panel.get('textarea').element.value).toBe(link+'?format='+format)
-        expect(panel.get('[data-testid="managed-import"]').text()).toContain('一键导入 '+(name==='V2Ray'?'v2rayNG':name))
+        expect(panel.get('[data-testid="managed-import"]').text()).toContain('一键导入 '+({V2Ray:'v2rayNG',QuantumultX:'Quantumult X',Singbox:'sing-box'}[name]||name))
         expect(panel.findAll('[data-testid="managed-copy-link"]')).toHaveLength(1)
         await panel.get('[data-testid="managed-copy-link"]').trigger('click')
         await flushPromises()
         expect(copy).toHaveBeenLastCalledWith(link+'?format='+format)
     }
-    expect(copy).toHaveBeenCalledTimes(4)
+    expect(copy).toHaveBeenCalledTimes(7)
 })
 it('automatically fills all three member dashboard routes',async()=>{
     await login()
@@ -118,12 +118,13 @@ it('clears member data on session expiry',async()=>{
 it('uses the same workspace for a separately authorized administrator and a member', async()=>{
     await login(true)
     const ownerLink=link.replace(/a{43}$/, 'b'.repeat(43))
-    const owner={up:1e9,down:2e9,total:700e9}
-    fetch.mockImplementation(async(url)=>({ok:true,json:async()=>url.endsWith('/link/personal')?{url:ownerLink}:url.endsWith('/workspace')?{nodes:[{name:'Owner node',type:'ss',clash:'mock'}]}:{users:[owner],updated:1700000000}}))
+    const owner={up:1e9,down:2e9,total:700e9,regions:{JP:{up:1e9,down:2e9,total:500e9},US:{up:0,down:0,total:100e9},SG:{up:0,down:0,total:100e9}}}
+    fetch.mockImplementation(async(url)=>({ok:true,json:async()=>url.endsWith('/link/personal')?{url:ownerLink}:url.endsWith('/workspace')?{nodes:[{name:'JP-Owner node',type:'ss',clash:'mock'}]}:{users:[owner],updated:1700000000}}))
     await router.push('/dashboard')
     workspaceView=mount(SwiftWorkspace,{props:{admin:true},global:{plugins:[router,createPinia(),createI18n({initialLocale:'zh-CN'})],stubs:{StatCards:{props:['formattedTotalRemainingTraffic'],template:'<div>{{ formattedTotalRemainingTraffic }}</div>'}}}})
     await flushPromises()
     expect(workspaceView.text()).toContain('697 GB')
+    expect(workspaceView.findAll('[data-testid=region-flag]').map(x=>x.attributes('src'))).toEqual(['/icons/flags/jp.svg','/icons/flags/us.svg','/icons/flags/sg.svg'])
     expect(workspaceView.text()).toContain('管理员')
     expect(workspaceView.text()).toContain('管理成员')
     expect(adminWorkspace.value.usage.users[0].total).toBe(700e9)
@@ -132,6 +133,7 @@ it('uses the same workspace for a separately authorized administrator and a memb
     expect(memberWorkspace.value).toBeNull()
     await router.push('/dashboard/nodes')
     expect(workspaceView.text()).toContain('Owner node')
+    expect(workspaceView.get('[data-testid=node-flag]').attributes('src')).toBe('/icons/flags/jp.svg')
     expect(workspaceView.text()).not.toContain('Personal node')
     const adminCall=fetch.mock.calls.find(([url])=>url.endsWith('/link/personal'))
     expect(adminCall[1].credentials).toBe('same-origin')

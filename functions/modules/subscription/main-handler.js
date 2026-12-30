@@ -220,7 +220,7 @@ function buildUserInfoHeaderFromSubscriptions(context, subscriptions, profileExp
 // [RFC 6266 / RFC 5987] Standardized Content-Disposition
 // filename: ASCII-only fallback, filename*: UTF-8 encoded
 function buildContentDispositionHeader(subName) {
-    const safeSubName = String(subName || 'MiSub');
+    const safeSubName = String(subName || 'Swift Cloud');
     const asciiSubName = safeSubName.replace(/[^\x20-\x7E]/g, '_').replace(/"/g, '\\"');
     const encodedSubName = encodeURIComponent(safeSubName)
         .replace(/'/g, '%27')
@@ -1288,7 +1288,7 @@ export async function handleMisubRequest(context) {
                 errorMessage,
             });
         }
-        return new Response('MiSub: no nodes available, all upstream sources failed.', {
+        return new Response('Swift Cloud: no nodes available, all upstream sources failed.', {
             status: 503,
             headers: {
                 'Content-Type': 'text/plain; charset=utf-8',

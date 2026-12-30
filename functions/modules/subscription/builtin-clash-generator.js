@@ -137,7 +137,7 @@ function applyMihomoRelayDialerProxy(proxies, publicProxies, proxyGroups) {
  */
 export function generateBuiltinClashConfig(nodeList, options = {}) {
     const {
-        fileName = 'MiSub',
+        fileName = 'Swift Cloud',
         enableUdp = true,
         enableTfo = false,
         skipCertVerify = false,

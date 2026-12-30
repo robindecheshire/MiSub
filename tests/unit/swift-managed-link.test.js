@@ -15,7 +15,7 @@ const view = (props, locale = 'zh-CN') => mount(SwiftManagedLink, {
 describe('integrated managed link card', () => {
     it('renders the authentic bundled brand artwork rather than generic client placeholders', () => {
         const wrapper = view({subscription: link, active: true});
-        for (const [id, filename] of [['Clash','clash-verge-rev-official.png'], ['V2Ray','v2rayng-official.png'], ['Shadowrocket','shadowrocket-official.jpg'], ['Surge','surge-official.jpg']]) {
+        for (const [id, filename] of [['Clash','clash-original.png'], ['QuantumultX','quantumultx-official.jpg'], ['Singbox','singbox-official.png'], ['Surfboard','surfboard-official.png'], ['V2Ray','v2rayng-official.png'], ['Shadowrocket','shadowrocket-official.jpg'], ['Surge','surge-official.jpg']]) {
             expect(wrapper.get('[data-format='+id+'] img').attributes('src')).toBe('/icons/clients/'+filename);
         }
         wrapper.unmount();
@@ -29,6 +29,11 @@ describe('integrated managed link card', () => {
         expect(managedClientImport('V2Ray', link+'?format=base64')).toBe('v2rayng://install-sub?url='+encodeURIComponent(link+'?format=base64'));
         expect(managedClientImport('Shadowrocket', link+'?format=shadowrocket')).toBe('shadowrocket://add/sub://'+btoa(link+'?format=shadowrocket')+'?remark=SC-Meter');
         expect(managedClientImport('Surge', link+'?format=surge')).toBe('surge:///install-config?url='+encodeURIComponent(link+'?format=surge'));
+        const qx = new URL(managedClientImport('QuantumultX', link+'?format=quanx'));
+        expect(JSON.parse(qx.searchParams.get('remote-resource')).server_remote).toEqual([link+'?format=quanx, tag=Swift Cloud, enabled=true']);
+        expect(new URL(managedClientImport('Singbox', link+'?format=singbox')).searchParams.get('url')).toBe(link+'?format=singbox');
+        expect(new URL(managedClientImport('Surfboard', link+'?format=surfboard')).searchParams.get('url')).toBe(link+'?format=surfboard');
+        expect(managedClientImport('QuantumultX', link+'?format=clash')).toBe('');
         expect(managedClientImport('Clash', link+'?format=base64')).toBe('');
         expect(managedClientImport('universal', link)).toBe('');
         expect(managedClientImport('Clash', 'https://example.org/s/'+'a'.repeat(43)+'?format=clash')).toBe('');

@@ -32,8 +32,8 @@
                 endpoint: '',
                 username: '',
                 password: '',
-                remotePath: '/MiSub',
-                filenameTemplate: 'misub-backup-{datetime}.json',
+                remotePath: '/SwiftCloud',
+                filenameTemplate: 'swift-cloud-backup-{datetime}.json',
                 backupScope: 'dataOnly',
                 autoBackup: false,
                 interval: 'daily',
@@ -232,7 +232,7 @@
                 <Input
                     :label="t('settings.webdavRemotePath')"
                     v-model="settings.webdavBackup.remotePath"
-                    placeholder="/MiSub"
+                    placeholder="/SwiftCloud"
                 />
                 <Input
                     :label="t('settings.webdavUsername')"
@@ -248,7 +248,7 @@
                 <Input
                     :label="t('settings.webdavFilenameTemplate')"
                     v-model="settings.webdavBackup.filenameTemplate"
-                    placeholder="misub-backup-{datetime}.json"
+                    placeholder="swift-cloud-backup-{datetime}.json"
                 />
                 <Input
                     :label="t('settings.webdavRetentionCount')"

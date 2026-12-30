@@ -50,6 +50,8 @@
         return 'unknown';
     };
 
+    const regionFlag = computed(() => props.readOnly ? ({ JP: 'jp', US: 'us', SG: 'sg' })[String(props.node.name || '').split('-')[0]] : null);
+
     const protocol = computed(() => props.readOnly ? props.node.type : getProtocol(props.node.url));
 
     const protocolStyle = computed(() => {
@@ -160,6 +162,7 @@
             >
                 {{ protocolStyle.text }}
             </div>
+            <img v-if="regionFlag" :src="'/icons/flags/' + regionFlag + '.svg'" class="w-5 h-4 object-cover rounded-sm border border-black/10 shrink-0" alt="" data-testid="node-flag" />
             <p
                 class="min-w-0 flex-1 text-sm font-semibold text-gray-900 dark:text-white"
                 :class="readOnly ? 'break-words' : 'truncate'"

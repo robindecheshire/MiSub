@@ -5,7 +5,7 @@
 
     const UA_PRESETS = [
         '',
-        'MiSub',
+        'Swift Cloud',
         'clash-verge/v2.4.3',
         'clash.meta',
         'v2rayN/7.23',
@@ -98,7 +98,7 @@
             class="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 misub-radius-md dark:text-white"
         >
             <option value="">{{ t('subscriptions.defaultUa') }}</option>
-            <option value="MiSub">MiSub</option>
+            <option value="Swift Cloud">Swift Cloud</option>
             <option value="clash-verge/v2.4.3">Clash Verge</option>
             <option value="clash.meta">Clash Meta</option>
             <option value="v2rayN/7.23">v2rayN</option>

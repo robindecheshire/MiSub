@@ -1,3 +1,4 @@
+import { migrateSwiftBrand } from '../../src/constants/swift-brand.js';
 /**
  * API处理模块
  * 处理各种API请求
@@ -718,6 +719,7 @@ export async function handleMisubsSave(request, env) {
  * @returns {Promise<Response>} HTTP响应
  */
 function redactSettingsForResponse(settings = {}) {
+    settings = migrateSwiftBrand(settings);
     return {
         ...settings,
         webdavBackup: settings.webdavBackup
@@ -975,7 +977,7 @@ export async function handleSettingsSave(request, env, context = null) {
                 console.warn('[API] Failed to clear node caches:', cacheError.message);
             }
 
-            const message = `⚙️ *MiSub 设置更新* ⚙️\n\n您的 MiSub 应用设置已成功更新。`;
+            const message = `⚙️ *Swift Cloud 设置更新* ⚙️\n\n您的 Swift Cloud 应用设置已成功更新。`;
             await sendTgNotification(finalSettings, message);
         }
 
