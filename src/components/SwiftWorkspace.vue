@@ -41,7 +41,7 @@ const traffic = computed(() => ({
 const nodes = computed(() => workspace.value?.nodes ?? []);
 const healthFresh = computed(() => {
     const stamp = workspace.value?.usage?.health?.updated || 0;
-    return stamp > 0 && clock.value - stamp < 180 && clock.value >= stamp - 30;
+    return stamp > 0 && clock.value - stamp < 420 && clock.value >= stamp - 30;
 });
 const healthMap = computed(() => new Map((healthFresh.value ? workspace.value?.usage?.health?.nodes || [] : []).map(row=>[row.name,row])));
 const healthFor = name => healthMap.value.get(name) || {status:'unknown'};
@@ -96,41 +96,31 @@ const autoRefresh = () => {
     if (document.visibilityState === 'hidden') return;
     return props.admin ? refreshAdminWorkspace() : refreshMemberWorkspace({ refreshUsage: true });
 };
-// The feed probes every minute. Only accept a newer measurement, never
-// present a cached health response or browser request duration as a new RTT.
+// Normal reads reuse the shared five-minute cache. An explicit retest
+// is subject to the server's one-minute minimum across all viewers.
 const probing = ref(false), probeMessage = ref('')
-let probeTimer, generation = 0, lastProbe = 0, lastUsage = Date.now()
+let generation = 0, lastUsage = Date.now()
 function cancelProbe(){
     generation++
-    clearTimeout(probeTimer)
-    probing.value = false
-    probeMessage.value = ''
+    probing.value=false
+    probeMessage.value=''
 }
-function measure(){
+async function measure(){
     if(probing.value || loading.value)return
-    if(Date.now()-lastProbe < 15000){probeMessage.value='probeCooldown';return}
-    lastProbe=Date.now()
     const previous=healthStamp.value
+    if(previous && Date.now()/1000-previous < 60){
+        probeMessage.value='probeCooldown'
+        return
+    }
+    lastUsage=Date.now()
     const id=++generation
     probing.value=true
     probeMessage.value='probeWaiting'
-    const read=async(retry)=>{
-        if(id!==generation)return
-        if(document.hidden){cancelProbe();return}
-        lastUsage=Date.now()
-        await refreshTrafficUsage({admin:props.admin})
-        if(id!==generation)return
-        clock.value=Math.floor(Date.now()/1000)
-        if(healthStamp.value>previous){
-            probeMessage.value='probeDone'
-        }else if(retry){
-            probeTimer=setTimeout(()=>read(false),6000)
-            return
-        }else probeMessage.value='probeUnavailable'
-        probing.value=false
-    }
-    const delay=Math.min(64000,Math.max(0,(previous+64)*1000-Date.now()))
-    probeTimer=setTimeout(()=>read(true),delay)
+    const ok=await refreshTrafficUsage({admin:props.admin,probe:true})
+    if(id!==generation)return
+    clock.value=Math.floor(Date.now()/1000)
+    probeMessage.value=ok && healthStamp.value>previous ? 'probeDone' : 'probeUnavailable'
+    probing.value=false
 }
 function updateVisible(){
     if(document.hidden)return
@@ -140,7 +130,7 @@ function updateVisible(){
     if(now-(workspace.value?.lastSyncedAt||0)>=WORKSPACE_REFRESH_MS && now-lastUsage>=60000){
         lastUsage=now
         autoRefresh()
-    }else if(route.name==='Dashboard' && now-lastUsage>=120000){
+    }else if(['Dashboard','ManualNodes'].includes(route.name) && now-lastUsage>=120000){
         lastUsage=now
         refreshTrafficUsage({admin:props.admin})
     }
@@ -159,7 +149,7 @@ onUnmounted(() => {
     document.removeEventListener('visibilitychange', updateVisible)
 })
 watch(()=>workspace.value?.lastSyncedAt,()=>{lastUsage=Date.now()})
-watch(() => route.path, () => { cancelProbe(); updateVisible(); search.value = ''; manageMembers.value = false; showTrafficDetails.value = false; showQR.value = false; qrUrl.value = ''; });
+watch(() => route.path, () => { cancelProbe(); search.value = ''; manageMembers.value = false; showTrafficDetails.value = false; showQR.value = false; qrUrl.value = ''; });
 watch(showQR, (shown) => { if (!shown) qrUrl.value = ''; });
 watch([canImport, () => workspace.value?.subscription], ([ready, subscription], [wasReady, previous]) => {
     if (!ready || (wasReady && subscription !== previous)) { showQR.value = false; qrUrl.value = ''; }

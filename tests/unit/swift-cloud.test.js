@@ -257,5 +257,22 @@ it('shares dashboard reads and only confirms newer probe results',async()=>{
         await vi.advanceTimersByTimeAsync(50)
         expect(workspaceView.text()).toContain('已获取新一轮探测结果')
         expect(workspaceView.text()).toContain('42 ms')
+        expect(fetch.mock.calls.at(-1)[0]).toMatch(/me\?probe=1$/)
+        fetch.mockClear()
+        await test.trigger('click')
+        expect(workspaceView.text()).toContain('已显示最近 1 分钟')
+        await router.push('/dashboard')
+        await router.push('/dashboard/nodes')
+        await flushPromises()
+        expect(fetch).not.toHaveBeenCalled()
+        expect(workspaceView.text()).toContain('42 ms')
     } finally { vi.useRealTimers() }
+})
+
+it('reads the scheduled sample when the server lacks manual probes', async()=>{
+    await login()
+    fetch.mockClear()
+    fetch.mockResolvedValueOnce({ok:false,status:404})
+    expect(await refreshTrafficUsage({probe:true})).toBe(true)
+    expect(fetch.mock.calls.map(([url])=>new URL(url).search)).toEqual(['?probe=1',''])
 })

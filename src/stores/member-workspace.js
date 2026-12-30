@@ -199,14 +199,19 @@ export async function refreshMemberWorkspace({ refreshUsage = false, force = fal
 
 // The chart and quota cards can refresh each minute without fetching node
 // credentials again. Keep the same session/token and reject an obsolete response.
-export async function refreshTrafficUsage({ admin = false } = {}) {
+export async function refreshTrafficUsage({ admin = false, probe = false } = {}) {
     const current = admin ? adminSession : session;
     const store = admin ? adminWorkspace : memberWorkspace;
     const isCurrent = () => (admin ? adminSession : session) === current;
     if (!current?.token || current.loading || current.trafficLoading || !store.value?.credentialsReady) return;
     current.trafficLoading = true;
     try {
-        const response = await fetch(SWIFT_SUBSCRIPTION_ORIGIN + '/v1/me', workspaceOptions(current));
+        const endpoint = SWIFT_SUBSCRIPTION_ORIGIN + '/v1/me';
+        let response = await fetch(endpoint + (probe ? '?probe=1' : ''), workspaceOptions(current));
+        // Older feed servers only expose the most recent scheduled sample.
+        if (probe && response.status === 404 && isCurrent()) {
+            response = await fetch(endpoint, workspaceOptions(current));
+        }
         if (!isCurrent()) return;
         if ([401, 403].includes(response.status)) {
             if (admin) await refreshAdminWorkspace({ force: true });
@@ -220,6 +225,7 @@ export async function refreshTrafficUsage({ admin = false } = {}) {
         store.value = { ...store.value, usage };
         const identity = admin ? 'admin' : await current.identity;
         if (isCurrent()) saveSnapshot(admin ? ADMIN_CACHE : MEMBER_CACHE, store.value, identity);
+        return true;
     } catch { /* retain the last measured time and available chart, not a fake update */ }
     finally { current.trafficLoading = false; }
 }
