@@ -52,7 +52,7 @@
                             width="96"
                             height="96"
                             :src="logoUrl"
-                            alt="MiSub"
+                            alt="Swallow Cloud"
                             class="drop-shadow-2xl"
                             @error="logoFailed = true"
                         />

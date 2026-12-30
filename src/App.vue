@@ -200,8 +200,8 @@
             document.title = shouldHidePublicBranding.value
                 ? rawTitle || document.title || ''
                 : rawTitle
-                  ? `${rawTitle} - MISUB`
-                  : 'MISUB';
+                  ? `${rawTitle} - Swallow Cloud`
+                  : 'Swallow Cloud';
         },
         { immediate: true }
     );
