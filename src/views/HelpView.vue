@@ -1,4 +1,10 @@
 <script setup>
+    const stats = [
+        { label: '节点地区', value: '3 地', note: '日本 / 美国 / 新加坡', color: '#e11d2e', icon: '◎' },
+        { label: '线路数量', value: '8 条', note: '每人完整线路', color: '#22c55e', icon: '≡' },
+        { label: '月流量', value: '200 GB', note: '三地共享计量', color: '#0ea5e9', icon: '◐' },
+        { label: '支持客户端', value: '3 种', note: 'Clash / Shadowrocket / Surge', color: '#f97316', icon: '▣' },
+    ];
     const clients = [
         {
             name: 'Clash（Windows / macOS / Android）',
@@ -31,7 +37,24 @@
 
 <template>
     <main class="mx-auto max-w-3xl px-4 py-10">
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">使用教程</h1>
+        <div class="rounded-lg bg-red-600 px-4 py-3 text-sm font-medium text-white">
+            新手上路？先看下面对应客户端的导入步骤，轻松上手！
+        </div>
+        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div v-for="stat in stats" :key="stat.label" class="rounded-lg bg-white p-4 shadow-sm dark:bg-gray-800">
+                <div class="flex items-center gap-3">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-xl text-white" :style="{ background: stat.color }">
+                        {{ stat.icon }}
+                    </div>
+                    <div>
+                        <div class="text-xs text-gray-500 dark:text-gray-400">{{ stat.label }}</div>
+                        <div class="text-xl font-bold text-gray-900 dark:text-white">{{ stat.value }}</div>
+                    </div>
+                </div>
+                <div class="mt-3 rounded bg-gray-50 px-2 py-1 text-xs text-gray-500 dark:bg-white/5 dark:text-gray-400">{{ stat.note }}</div>
+            </div>
+        </div>
+        <h1 class="mt-8 text-2xl font-bold text-gray-900 dark:text-white">使用教程</h1>
         <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
             Swift Cloud 仅供朋友同事使用。订阅链接每人独立，请勿转发；链接泄露或失效请直接联系管理员重置。
         </p>
