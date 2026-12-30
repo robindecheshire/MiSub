@@ -52,7 +52,7 @@ function showQr() {
 </script>
 
 <template>
-    <section class="managed-subscription-layout space-y-3 min-w-0 list-item-animation" data-testid="managed-subscription-link" style="--delay-index: 3">
+    <section class="managed-subscription-layout space-y-5 min-w-0 list-item-animation" data-testid="managed-subscription-link" style="--delay-index: 3">
         <div v-if="base" class="flex items-center gap-1.5 min-w-0 rounded-xl border border-gray-200/80 dark:border-white/10 bg-gray-50/90 dark:bg-gray-800/60 p-2">
             <label for="swift-managed-url" class="sr-only">{{ t('dashboard.linkCard.linkField') }}</label>
             <textarea id="swift-managed-url" :value="base" readonly rows="2" spellcheck="false" autocomplete="off" autocapitalize="off"
@@ -63,14 +63,14 @@ function showQr() {
         <div v-else role="status" data-testid="managed-unavailable" class="min-h-12 flex items-center text-sm leading-relaxed text-red-500 bg-gray-100/80 dark:bg-gray-800/60 misub-radius-lg px-3 py-3 border border-gray-200/70 dark:border-white/10">
             {{ t(loading ? 'dashboard.linkCard.managedVerifying' : 'dashboard.linkCard.managedUnavailable') }}
         </div>
-        <div v-if="base" class="managed-client-layout grid gap-2 items-center">
+        <div v-if="base" class="managed-client-layout grid gap-4 items-center">
             <div class="min-w-0">
-                <div class="managed-format-grid flex flex-wrap items-start gap-1.5 w-full" data-testid="managed-format-grid" role="group" :aria-label="t('dashboard.linkCard.managedSelectFormat')">
+                <div class="managed-format-grid flex flex-wrap items-start gap-x-2 gap-y-2.5 w-full" data-testid="managed-format-grid" role="group" :aria-label="t('dashboard.linkCard.managedSelectFormat')">
                     <a
                         v-for="format in formats" :key="format.id"
                         :data-format="format.id" :href="hrefFor(format)"
                         :aria-label="t('dashboard.linkCard.managedImport', { app: format.label })"
-                        class="inline-flex flex-none max-w-full min-w-0 items-center justify-center gap-1.5 px-2 py-1.5 min-h-10 text-sm font-medium misub-radius-pill border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/40 bg-gray-50/90 dark:bg-gray-800/60 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-white/10 hover:bg-primary-50 hover:border-primary-300 hover:text-primary-700 dark:hover:bg-gray-800"
+                        class="inline-flex flex-none max-w-full min-w-0 items-center justify-center gap-2 px-2.5 py-1.5 min-h-10 text-sm font-medium misub-radius-pill border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/40 bg-gray-50/90 dark:bg-gray-800/60 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-white/10 hover:bg-primary-50 hover:border-primary-300 hover:text-primary-700 dark:hover:bg-gray-800"
                         @click="selected = format.id"
                     >
                         <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center bg-white rounded-full p-1">
@@ -82,7 +82,7 @@ function showQr() {
             </div>
             <div class="flex items-center justify-center min-w-0">
                 <button type="button" data-testid="managed-base-qr" @click="showBaseQr"
-                    class="block w-full max-w-[136px] aspect-square rounded-xl border border-gray-200 bg-white p-1 hover:border-primary-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/40"
+                    class="block w-full max-w-[124px] aspect-square rounded-xl border border-gray-200 bg-white p-1 hover:border-primary-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/40"
                     :title="t('dashboard.linkCard.showQrCode')" :aria-label="t('dashboard.linkCard.showQrCode')">
                     <img v-if="qrImage" data-testid="managed-inline-qr" :src="qrImage" alt="" class="block w-full h-full object-contain" />
                     <span v-else class="text-xs text-gray-500">{{ t('dashboard.linkCard.showQrCode') }}</span>
@@ -109,9 +109,9 @@ function showQr() {
 
 <style scoped>
 .managed-subscription-layout { container-type: inline-size; }
-@container (min-width: 400px) {
-    .managed-client-layout { grid-template-columns: minmax(0, 1fr) 136px; }
-    /* Grow by remaining row space from each natural-size basis, not equal widths. */
-    .managed-format-grid > a { flex: 1 0 auto; }
+@container (min-width: 440px) {
+    .managed-client-layout { grid-template-columns: minmax(0, 1fr) 124px; column-gap: 20px; }
+    /* Keep intrinsic button widths; leave breathing room between the two groups. */
+    .managed-format-grid > a { flex: 0 0 auto; }
 }
 </style>

@@ -133,7 +133,7 @@ function qrcode(url, title) {
                 :total-nodes-count="nodes.length" nodes-path="/dashboard/nodes"
                 :active-profiles-count="1" @navigate="(path, query) => router.push({ path, query })"
             />
-            <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-6 items-stretch" data-testid="managed-dashboard-columns">
+            <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1.05fr)] gap-6 items-stretch" data-testid="managed-dashboard-columns">
                 <div class="min-w-0 space-y-6" data-testid="managed-dashboard-left">
                     <section :class="card">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
