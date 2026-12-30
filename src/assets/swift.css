@@ -147,3 +147,17 @@
 
 .sc-month-toggle{cursor:pointer;min-height:40px;margin-block:-6px}
 .sc-month-toggle:hover span:first-child,.sc-month-toggle:focus-visible span:first-child{color:var(--color-primary-600,#2779b6)}
+
+.sc-balance{
+ display:inline-grid;grid-template-columns:auto 10.5ch 8ch;align-items:baseline;gap:6px;margin-left:auto;
+ padding:4px 10px;border-radius:99px;background:var(--sc-sky);color:var(--sc-muted);
+ font-size:12px;line-height:1.45;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right
+}
+.sc-balance b{font-size:13px;font-weight:650;color:var(--sc-ink)}
+.sc-limit{text-align:right}
+@media(max-width:480px){
+ .sc-region{gap:5px;font-size:13px}
+ .sc-region>strong{gap:5px}
+ .sc-balance{gap:4px;padding:4px 7px;font-size:11px}
+ .sc-balance b{font-size:12px}
+}
