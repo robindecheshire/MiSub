@@ -1,7 +1,8 @@
 import yaml from 'js-yaml';
 
 const feedOrigin = 'https://x8v3kn7q2mf9wr6j4t.294815.xyz:9446';
-const maxFeedBytes = 256 * 1024;
+// A full Clash export with regional rules currently takes about 300 KiB.
+const maxFeedBytes = 512 * 1024;
 
 function reply(status, body = {}) {
     return Response.json(body, {

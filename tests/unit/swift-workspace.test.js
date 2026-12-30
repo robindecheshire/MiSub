@@ -38,3 +38,15 @@ it('loads only the authenticated subscription and never caches or accepts a targ
     expect(one + two).not.toContain(second);
     expect((await swiftWorkspace(request('z'.repeat(43)))).status).toBe(403);
 });
+
+it('allows the full rule set but rejects oversized feeds', async () => {
+    const config = 'proxies: [{name: Tokyo, type: ss}]\nrules:\n' +
+        '  - DOMAIN-SUFFIX,sample.example.org,Proxy\n'.repeat(7627);
+    vi.stubGlobal('fetch', vi.fn()
+        .mockResolvedValueOnce(new Response(config))
+        .mockResolvedValueOnce(new Response(config + ' '.repeat(512 * 1024))));
+    const result = await swiftWorkspace(request(first));
+    expect(result.status).toBe(200);
+    expect(await result.text()).not.toContain('sample.example.org');
+    expect((await swiftWorkspace(request(first))).status).toBe(502);
+});
