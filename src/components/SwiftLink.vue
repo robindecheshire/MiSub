@@ -33,7 +33,7 @@ async function action(mode){
     clearTimeout(timer)
     timer=setTimeout(hide,60000)
   }catch{
-    if(id===generation)message.value=mode==='copy'?'复制失败，请查看链接后手动复制。':'暂时无法获取链接，请检查管理密钥和订阅状态。'
+    if(id===generation)message.value=mode==='copy'?'复制失败，请查看链接后手动复制。':'暂时无法获取链接，请检查登录和订阅状态。'
   }finally{if(id===generation)loading.value=false}
 }
 </script>

@@ -1,10 +1,11 @@
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import { createPinia } from 'pinia';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import StatCards from '../../src/components/features/Dashboard/StatCards.vue';
 import RightPanel from '../../src/components/profiles/RightPanel.vue';
 import CopyButton from '../../src/components/ui/CopyButton.vue';
 import { createI18n } from '../../src/i18n/index.js';
+import { SWIFT_SUBSCRIPTION_ORIGIN } from '../../src/lib/adminLink.js';
 
 const routerLinkStub = {
     props: ['to'],
@@ -24,6 +25,31 @@ function mountRightPanel(props, locale = 'zh-CN') {
 }
 
 describe('dashboard UI components', () => {
+    it('reveals the personal subscription on demand in the generated-link panel', async () => {
+        const url = SWIFT_SUBSCRIPTION_ORIGIN + '/s/' + 'a'.repeat(43);
+        const request = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ url }) });
+        vi.stubGlobal('fetch', request);
+        const wrapper = mountRightPanel({ config: { mytoken: 'stable-token' }, profiles: [] });
+        try {
+            const select = wrapper.get('select');
+            select.element.selectedIndex = 1;
+            await select.trigger('change');
+            expect(request).not.toHaveBeenCalled();
+            await wrapper.findAll('button').find((button) => button.text() === '查看链接').trigger('click');
+            await flushPromises();
+            expect(request).toHaveBeenCalledWith('/api/swift/v1/link/personal', expect.objectContaining({
+                credentials: 'same-origin',
+                cache: 'no-store',
+            }));
+            expect(wrapper.get('input').element.value).toBe(url);
+            await select.setValue('default');
+            expect(wrapper.find('[aria-label="专属订阅链接"]').exists()).toBe(false);
+        } finally {
+            wrapper.unmount();
+            vi.unstubAllGlobals();
+        }
+    });
+
     it('emits navigation intent from clickable stat cards and marks zero-node state as warning', async () => {
         const wrapper = mount(StatCards, {
             props: {

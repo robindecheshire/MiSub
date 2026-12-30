@@ -4,6 +4,8 @@
     import { useI18n } from '../../i18n/index.js';
     import { getProfileShareIdentifier } from '../../utils/profile-link.js';
     import CopyButton from '../ui/CopyButton.vue';
+    import SwiftLink from '../SwiftLink.vue';
+    import { loadAdminLink, SWIFT_SUBSCRIPTION_ORIGIN } from '../../lib/adminLink.js';
 
     const props = defineProps({
         config: Object,
@@ -22,6 +24,8 @@
     const formats = ['universal', 'Clash', 'Shadowrocket', 'Surge'];
     const selectedFormat = ref('universal');
     const selectedId = ref('default');
+    const personalSubscription = Symbol('personal subscription');
+    const loadPersonalLink = (account) => loadAdminLink(SWIFT_SUBSCRIPTION_ORIGIN, account);
     const openImport = ref('');
     const copyImportLink = async (url) => { await navigator.clipboard.writeText(url); openImport.value = ''; };
 
@@ -192,7 +196,7 @@
             </h3>
 
             <div
-                v-if="hasSetupTasks"
+                v-if="selectedId !== personalSubscription && hasSetupTasks"
                 class="mb-4 rounded-[var(--misub-radius-md)] border border-amber-200/80 bg-amber-50/80 p-3 text-amber-800 dark:border-amber-400/20 dark:bg-amber-500/10 dark:text-amber-200 list-item-animation"
                 style="--delay-index: 1"
             >
@@ -221,6 +225,7 @@
                     <option value="default">
                         {{ t('dashboard.linkCard.defaultSubscription') }}
                     </option>
+                    <option :value="personalSubscription">SC-Meter · 个人订阅</option>
                     <option
                         v-for="profile in profiles"
                         :key="profile.id"
@@ -231,7 +236,12 @@
                 </select>
             </div>
 
-            <div class="mb-5 list-item-animation" style="--delay-index: 3">
+            <SwiftLink
+                v-if="selectedId === personalSubscription"
+                account="personal"
+                :load-link="loadPersonalLink"
+            />
+            <div v-else class="mb-5 list-item-animation" style="--delay-index: 3">
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{{
                     t('dashboard.linkCard.selectFormat')
                 }}</label>
@@ -254,7 +264,7 @@
                 </div>
             </div>
 
-            <div class="relative list-item-animation" style="--delay-index: 4">
+            <div v-if="selectedId !== personalSubscription" class="relative list-item-animation" style="--delay-index: 4">
                 <!-- 链接不可用时用可换行的文本块展示原因，避免单行 input 把文案截断 -->
                 <div
                     v-if="!isLinkValid"
@@ -317,7 +327,7 @@
             </div>
 
             <p
-                v-if="!isLinkValid || requiredToken.value === 'auto'"
+                v-if="selectedId !== personalSubscription && (!isLinkValid || requiredToken.value === 'auto')"
                 class="text-xs text-yellow-600 dark:text-yellow-500 mt-2 list-item-animation"
                 style="--delay-index: 5"
             >

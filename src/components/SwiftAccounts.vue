@@ -1,6 +1,6 @@
 <script setup>
 import SwiftLink from './SwiftLink.vue'
-import {loadAdminLink} from '../lib/adminLink.js'
+import {loadAdminLink, SWIFT_SUBSCRIPTION_ORIGIN as host} from '../lib/adminLink.js'
 const resolveLink = account => loadAdminLink(host,account,expired)
 import SwiftImport from './SwiftImport.vue'
 import SwiftDownloads from './SwiftDownloads.vue'
@@ -8,7 +8,6 @@ const remaining = u => Math.max(0,u.total-u.up-u.down)
 const pct = u => u.total ? 100*remaining(u)/u.total : 0
 import { ref, onBeforeUnmount, onMounted } from 'vue'
 const props = defineProps({admin:Boolean})
-const host = 'https://x8v3kn7q2mf9wr6j4t.294815.xyz:9446'
 const input = ref(''), data = ref(null), busy = ref(false), note = ref(''), draft = ref(null)
 let token = '', timer
 const size = n => n === 0 ? '0 B' : n < 1e6 ? Math.ceil(n/1000)+' KB' : n < 1e9 ? (n/1e6).toFixed(2)+' MB' : Math.floor(n/1e7)/100+' GB'
