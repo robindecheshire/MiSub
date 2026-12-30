@@ -20,7 +20,8 @@ export async function swiftWorkspace(request) {
     try {
         const res = await fetch(feedOrigin + '/s/' + match[1] + '?format=clash', {
             redirect: 'manual',
-            cache: 'no-store',
+            headers: { 'Cache-Control': 'no-store', Origin: 'https://294815.xyz' },
+            cf: { cacheTtl: -1 },
             signal: AbortSignal.timeout(8500),
         });
         if (res.status === 404) return reply(403);
