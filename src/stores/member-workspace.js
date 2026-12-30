@@ -196,3 +196,30 @@ export async function refreshMemberWorkspace({ refreshUsage = false, force = fal
         update({ loading: false });
     }
 }
+
+// The chart and quota cards can refresh each minute without fetching node
+// credentials again. Keep the same session/token and reject an obsolete response.
+export async function refreshTrafficUsage({ admin = false } = {}) {
+    const current = admin ? adminSession : session;
+    const store = admin ? adminWorkspace : memberWorkspace;
+    const isCurrent = () => (admin ? adminSession : session) === current;
+    if (!current?.token || current.loading || current.trafficLoading || !store.value?.credentialsReady) return;
+    current.trafficLoading = true;
+    try {
+        const response = await fetch(SWIFT_SUBSCRIPTION_ORIGIN + '/v1/me', workspaceOptions(current));
+        if (!isCurrent()) return;
+        if ([401, 403].includes(response.status)) {
+            if (admin) await refreshAdminWorkspace({ force: true });
+            else endMemberWorkspace();
+            return;
+        }
+        if (!response.ok) return;
+        const usage = validateUsage(await response.json());
+        if (!isCurrent() || current.loading || !store.value?.credentialsReady ||
+            (store.value.usage?.updated ?? 0) > (usage.updated ?? 0)) return;
+        store.value = { ...store.value, usage };
+        const identity = admin ? 'admin' : await current.identity;
+        if (isCurrent()) saveSnapshot(admin ? ADMIN_CACHE : MEMBER_CACHE, store.value, identity);
+    } catch { /* retain the last measured time and available chart, not a fake update */ }
+    finally { current.trafficLoading = false; }
+}

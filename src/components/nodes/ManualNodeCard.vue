@@ -16,7 +16,7 @@
     });
 
     const emit = defineEmits(['delete', 'edit', 'toggle-select', 'filter-group', 'ping']);
-    const { t } = useI18n();
+    const { t, locale } = useI18n();
 
     const getProtocol = (url) => {
         // ... (protocol logic unchanged)
@@ -52,7 +52,7 @@
     };
 
     const regionFlag = computed(() => props.readOnly ? managedNodeFlag(props.node.name) : null);
-    const displayName = computed(() => props.readOnly ? managedNodeName(props.node.name) : props.node.name);
+    const displayName = computed(() => props.readOnly ? managedNodeName(props.node.name, locale.value) : props.node.name);
 
     const protocol = computed(() => props.readOnly ? props.node.type : getProtocol(props.node.url));
 

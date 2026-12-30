@@ -7,7 +7,7 @@ import SwiftAccounts from '../../src/components/SwiftAccounts.vue'
 import { managedClientImport } from '../../src/lib/managedClientImport.js'
 import SwiftWorkspace from '../../src/components/SwiftWorkspace.vue'
 import { MAIN_NAV_ITEMS, MEMBER_NAV_ITEMS, isMemberDashboardPath } from '../../src/constants/navigation.js'
-import { endAdminWorkspace, endMemberWorkspace, adminWorkspace, memberWorkspace, refreshAdminWorkspace } from '../../src/stores/member-workspace.js'
+import { endAdminWorkspace, endMemberWorkspace, adminWorkspace, memberWorkspace, refreshAdminWorkspace, refreshTrafficUsage } from '../../src/stores/member-workspace.js'
 const link='https://x8v3kn7q2mf9wr6j4t.294815.xyz:9446/s/'+'a'.repeat(43)
 let view, workspaceView, router
 async function login(admin=false,total=200e9){
@@ -51,7 +51,9 @@ it('shows the authenticated subscription and copies the selected format in one c
     expect(workspaceView.text()).not.toContain('活跃订阅')
     expect(workspaceView.text()).not.toContain('组合订阅')
     await workspaceView.get('[data-testid=remaining-traffic]').trigger('click')
-    expect(workspaceView.get('[data-testid=swift-traffic-details]').text()).toContain('197 GB')
+    expect(workspaceView.get('[data-testid=monthly-usage-card]').get('[data-testid=swift-traffic-details]').text()).toContain('197 GB')
+    expect(workspaceView.find('[data-testid=node-health-card]').exists()).toBe(true)
+    expect(workspaceView.find('[data-testid=recent-activity-card]').exists()).toBe(true)
     expect(workspaceView.text()).not.toContain('订阅健康')
     expect(workspaceView.text()).toContain('订阅中心')
     expect(workspaceView.text()).not.toContain('生成订阅链接')
@@ -149,9 +151,9 @@ it('uses the same workspace for a separately authorized administrator and a memb
     expect(workspaceView.text()).toContain('管理成员')
     expect(adminWorkspace.value.usage.users[0].total).toBe(700e9)
     expect(workspaceView.get('[data-format=Clash]').attributes('href')).toBe(managedClientImport('Clash', ownerLink+'?format=clash'))
-    expect(workspaceView.text()).toContain('Tokyo')
-    expect(workspaceView.text()).toContain('Oregon')
-    expect(workspaceView.text()).toContain('Singapore')
+    expect(workspaceView.text()).toContain('东京')
+    expect(workspaceView.text()).toContain('俄勒冈')
+    expect(workspaceView.text()).toContain('新加坡')
     expect(workspaceView.html()).not.toContain(link)
     expect(memberWorkspace.value).toBeNull()
     await router.push('/dashboard/nodes')
@@ -211,4 +213,17 @@ it('shows only allocated members and excludes a dormant unallocated colleague',a
     expect(view.text()).toContain('朋友一')
     expect(view.text()).toContain('朋友二')
     expect(view.text()).not.toContain('未分配同事')
+})
+
+it('refreshes measured usage without re-fetching node credentials',async()=>{
+    await login()
+    const initial=memberWorkspace.value.nodes
+    const before=fetch.mock.calls.length
+    fetch.mockResolvedValueOnce({ok:true,json:async()=>({updated:1700000060,users:[{up:2e9,down:3e9,total:200e9}],history:{intervals:[]}})})
+    await refreshTrafficUsage()
+    expect(fetch.mock.calls.length).toBe(before+1)
+    expect(fetch.mock.calls.at(-1)[0]).toMatch(/\/v1\/me$/)
+    expect(memberWorkspace.value.usage.users[0].up).toBe(2e9)
+    expect(memberWorkspace.value.nodes).toBe(initial)
+    expect(memberWorkspace.value.credentialsReady).toBe(true)
 })
