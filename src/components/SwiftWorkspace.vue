@@ -20,7 +20,12 @@ const tr = (key, params) => t('swiftDashboard.' + key, params);
 const search = ref('');
 const viewMode = ref('list');
 const manageMembers = ref(false);
-const showTrafficDetails = ref(false);
+const expandedRegions = ref(new Set(['shared']));
+function toggleRegion(key) {
+    const open = expandedRegions.value;
+    if (open.has(key)) open.delete(key);
+    else open.add(key);
+}
 const monthlyCard = ref(null);
 const clock = ref(Math.floor(Date.now()/1000));
 const showQR = ref(false);
@@ -73,7 +78,6 @@ const recentActivity = computed(() => {
 });
 const displayTime = time => time ? new Date(time*1000).toLocaleString(locale.value,{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Shanghai'}) : tr('notSynced');
 async function revealQuota() {
-    showTrafficDetails.value = true;
     await nextTick();
     monthlyCard.value?.scrollIntoView?.({behavior:'smooth',block:'start'});
 }
@@ -149,7 +153,7 @@ onUnmounted(() => {
     document.removeEventListener('visibilitychange', updateVisible)
 })
 watch(()=>workspace.value?.lastSyncedAt,()=>{lastUsage=Date.now()})
-watch(() => route.path, () => { cancelProbe(); search.value = ''; manageMembers.value = false; showTrafficDetails.value = false; showQR.value = false; qrUrl.value = ''; });
+watch(() => route.path, () => { cancelProbe(); search.value = ''; manageMembers.value = false; showQR.value = false; qrUrl.value = ''; });
 watch(showQR, (shown) => { if (!shown) qrUrl.value = ''; });
 watch([canImport, () => workspace.value?.subscription], ([ready, subscription], [wasReady, previous]) => {
     if (!ready || (wasReady && subscription !== previous)) { showQR.value = false; qrUrl.value = ''; }
@@ -191,7 +195,7 @@ function qrcode(url, title) {
             </section>
             <Transition name="sc-open"><div v-if="admin && manageMembers"><SwiftAccounts admin data-testid="managed-member-panel" /></div></Transition>
             <div class="sc-metrics grid grid-cols-2 lg:grid-cols-4" data-testid="swift-traffic-metrics">
-                <button type="button" :class="card" class="text-left min-w-0 hover:border-primary-300 transition-colors" @click="revealQuota" :aria-expanded="showTrafficDetails" aria-controls="traffic-details" data-testid="remaining-traffic">
+                <button type="button" :class="card" class="text-left min-w-0 hover:border-primary-300 transition-colors" @click="revealQuota" aria-controls="traffic-details" data-testid="remaining-traffic">
                     <div class="flex items-center justify-between gap-2 text-sm text-gray-500">{{ tr('remainingTraffic') }} <span class="text-primary-600" aria-hidden="true">↗</span></div>
                     <strong class="block mt-3 text-xl sm:text-2xl tabular-nums">{{ formatBytes(Math.max(0,total-used)) }}</strong>
                     <div class="h-1.5 mt-3 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden" role="progressbar" :aria-label="tr('monthlyUsed')" :aria-valuenow="traffic.percentage" aria-valuemin="0" aria-valuemax="100"><div class="h-full rounded-full bg-primary-500" :style="{width:traffic.percentage+'%'}"></div></div>
@@ -220,18 +224,18 @@ function qrcode(url, title) {
                 </div>
             </div>
             <SwiftTrafficChart :history="workspace.usage?.history" :updated="workspace.usage?.updated" />
-            <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1.05fr)] gap-6 items-stretch" data-testid="managed-dashboard-columns">
+            <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1.05fr)] gap-6 items-start" :class="{ 'sc-shared-layout': regions[0]?.key === 'shared' }" data-testid="managed-dashboard-columns">
                 <div class="min-w-0 space-y-6" data-testid="managed-dashboard-left">
-                    <section :class="card" class="h-full scroll-mt-28" ref="monthlyCard" data-testid="monthly-usage-card">
-                        <h2>
-                            <button type="button" class="sc-month-toggle flex w-full flex-wrap items-center justify-between gap-2 rounded-lg text-left" :aria-expanded="showTrafficDetails" aria-controls="traffic-details" @click="showTrafficDetails=!showTrafficDetails">
-                                <span class="text-lg font-semibold text-gray-900 dark:text-white">{{ tr('monthly') }}</span>
-                                <span class="text-xs text-gray-500">{{ tr('reset') }}</span>
-                            </button>
-                        </h2>
-                        <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">{{ tr('upload') }} {{ formatBytes(user.up) }} · {{ tr('download') }} {{ formatBytes(user.down) }}</p>
-                        <div id="traffic-details" :data-testid="showTrafficDetails ? 'swift-traffic-details' : undefined">
+                    <section :class="card" class="scroll-mt-28" ref="monthlyCard" data-testid="monthly-usage-card">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{{ tr('monthly') }}</h2>
+                            <span class="text-xs text-gray-500">{{ tr('reset') }}</span>
+                        </div>
+                        <p v-if="regions[0]?.key !== 'shared'" class="mt-3 text-sm text-gray-600 dark:text-gray-400">{{ tr('upload') }} {{ formatBytes(user.up) }} · {{ tr('download') }} {{ formatBytes(user.down) }}</p>
+                        <div id="traffic-details">
                         <div v-for="region in regions" :key="region.key" class="mt-4">
+                            <div class="sc-quota-row">
+                            <button type="button" class="sc-region-toggle" :aria-label="region.name+' · '+tr('details')" :aria-expanded="expandedRegions.has(region.key)" :aria-controls="'quota-'+region.key" @click="toggleRegion(region.key)"></button>
                             <div class="sc-region flex items-center flex-wrap justify-between gap-2 text-sm"><strong class="inline-flex items-center gap-2"><img v-if="regionFlags[region.key]" :src="'/icons/flags/' + regionFlags[region.key] + '.svg'" class="w-5 h-4 object-cover rounded-sm border border-black/10 shrink-0" alt="" data-testid="region-flag" />{{ region.name }}</strong>
                                 <span class="sc-balance">
                                     <span>{{ tr('remaining') }}</span>
@@ -242,15 +246,16 @@ function qrcode(url, title) {
                             <div v-if="region.total" class="mt-2 h-2 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" role="progressbar" :aria-label="region.name" :aria-valuenow="Math.min(100, Math.max(0, 100*(region.up+region.down)/region.total))" aria-valuemin="0" aria-valuemax="100">
                                 <div class="h-full rounded-full bg-primary-500" :style="{ width: Math.min(100,Math.max(0,100*(region.up+region.down)/region.total))+'%' }"></div>
                             </div>
-                            <dl v-if="showTrafficDetails" data-expand class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 rounded-lg border border-gray-100 bg-gray-50/80 p-3 text-xs dark:border-white/10 dark:bg-white/5">
+                            </div>
+                            <dl v-if="expandedRegions.has(region.key)" :id="'quota-'+region.key" data-testid="swift-traffic-details" data-expand class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 rounded-lg border border-gray-100 bg-gray-50/80 p-3 text-xs dark:border-white/10 dark:bg-white/5">
+                                <div class="flex flex-wrap justify-between gap-1"><dt class="text-gray-500">{{ tr('monthlyUsed') }}</dt><dd class="font-medium tabular-nums">{{ formatBytes(region.up+region.down) }}</dd></div>
                                 <div class="flex flex-wrap justify-between gap-1"><dt class="text-gray-500">{{ tr('quota') }}</dt><dd class="font-medium tabular-nums">{{ formatBytes(region.total) }}</dd></div>
-                                <div class="flex flex-wrap justify-between gap-1"><dt class="text-gray-500">{{ tr('remaining') }}</dt><dd class="font-semibold tabular-nums">{{ formatBytes(Math.max(0,region.total-region.up-region.down)) }}</dd></div>
                                 <div class="flex flex-wrap justify-between gap-1"><dt class="text-gray-500">{{ tr('upload') }}</dt><dd class="font-medium tabular-nums">{{ formatBytes(region.up) }}</dd></div>
                                 <div class="flex flex-wrap justify-between gap-1"><dt class="text-gray-500">{{ tr('download') }}</dt><dd class="font-medium tabular-nums">{{ formatBytes(region.down) }}</dd></div>
                             </dl>
                         </div>
                         </div>
-                        <p v-if="showTrafficDetails" class="text-xs text-gray-500 mt-4">{{ user.regions ? tr('independent') : tr('shared') }}</p>
+                        <p class="sc-quota-note">{{ regions[0]?.key === 'shared' ? tr('shared') : tr('independent') }}</p>
                     </section>
                 </div>
                 <div class="min-w-0 h-full" data-testid="managed-dashboard-right">

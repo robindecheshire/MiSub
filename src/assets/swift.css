@@ -145,9 +145,15 @@
  .swift-desk [data-testid=managed-node-list],.swift-desk .sc-view-grid{animation:sc-in .22s ease-out}
 }
 
-.sc-month-toggle{cursor:pointer;min-height:40px;margin-block:-6px}
-.sc-month-toggle:hover span:first-child,.sc-month-toggle:focus-visible span:first-child{color:var(--color-primary-600,#2779b6)}
-
+ .sc-quota-row{position:relative;isolation:isolate}
+.sc-region-toggle{position:absolute;inset:-6px;z-index:1;border-radius:12px;cursor:pointer;transition:background .16s}
+.sc-region-toggle:hover,.sc-region-toggle:focus-visible{background:#6ab0ea14}
+.sc-region-toggle:focus-visible{outline:2px solid #6ab0ea}
+.sc-region-toggle[aria-expanded=true]~.sc-region .sc-balance{box-shadow:inset 0 0 0 1px #6ab0ea80}
+.sc-quota-note{font-size:12px;color:var(--sc-muted);margin-top:18px;padding-top:13px;line-height:1.5;border-top:1px solid var(--sc-edge)}
+@media(min-width:1024px){
+ .swift-desk .sc-shared-layout{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+}
 .sc-balance{
  display:inline-grid;grid-template-columns:auto 10.5ch 8ch;align-items:baseline;gap:6px;margin-left:auto;
  padding:4px 10px;border-radius:99px;background:var(--sc-sky);color:var(--sc-muted);

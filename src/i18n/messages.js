@@ -70,7 +70,7 @@ export const messages = {
             "collapse": "收起",
             "quota": "总额度",
             "independent": "三个区域各自独立计量，不共享额度。",
-            "shared": "三个区域共享当前账户额度。",
+            "shared": "东京、俄勒冈、新加坡共用本月额度，各地用量合并计算。",
             "reset": "每月 1 日 08:00 重置",
             "monthly": "本月用量",
             "sharedTraffic": "共享流量",
