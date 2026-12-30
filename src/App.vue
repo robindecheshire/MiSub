@@ -105,7 +105,8 @@
     );
     const showAdminDashboard = computed(() => isLoggedIn.value && !memberWorkspace.value && isMemberDashboardPath(route.path));
     const showSwiftDashboard = computed(() => showMemberDashboard.value || showAdminDashboard.value);
-    const showModernNavBar = computed(() => showSwiftDashboard.value || (isLoggedIn.value && layoutMode.value === 'modern'));
+    const showMemberNav = computed(() => !!memberWorkspace.value && (showMemberDashboard.value || route.name === 'Help'));
+    const showModernNavBar = computed(() => showSwiftDashboard.value || showMemberNav.value || (isLoggedIn.value && (layoutMode.value === 'modern' || route.name === 'Help' || route.name === 'Settings')));
     watch(sessionState, (state) => { if (state !== 'loggedIn') endAdminWorkspace(); });
     const shouldHidePublicBranding = computed(() => {
         if (isLoggedIn.value || !isPublicRoute.value) return false;
@@ -283,7 +284,7 @@
     };
 
     watch(memberWorkspace, (current, previous) => {
-        if (!current && previous && isMemberDashboardPath(route.path)) {
+        if (!current && previous && (isMemberDashboardPath(route.path) || route.name === 'Help')) {
             router.replace({ name: 'SwiftAccount' }).catch(() => {});
         }
     });
@@ -314,7 +315,7 @@
         <RouteProgress :active="navPending" />
 
         <!-- Navigation -->
-        <NavBar v-if="showModernNavBar" :is-logged-in="true" :member="showMemberDashboard" :managed="showSwiftDashboard" @logout="showMemberDashboard ? endMemberWorkspace() : logout()" />
+        <NavBar v-if="showModernNavBar" :is-logged-in="true" :member="showMemberNav" :managed="showSwiftDashboard || showMemberNav || route.name === 'Help'" @logout="showMemberNav ? endMemberWorkspace() : logout()" />
         <Header
             v-else-if="showLegacyHeader"
             :is-logged-in="isLoggedIn"
@@ -430,7 +431,7 @@
                     @discard="handleDiscard"
                 />
 
-                <router-view v-if="layoutMode === 'modern' || isPublicRoute" v-slot="{ Component }">
+                <router-view v-if="layoutMode === 'modern' || isPublicRoute || route.name === 'Settings'" v-slot="{ Component }">
                     <transition name="fade" mode="out-in">
                         <RouteErrorBoundary :reset-key="route.fullPath">
                             <component :is="Component" />

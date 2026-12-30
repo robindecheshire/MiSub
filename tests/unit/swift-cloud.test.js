@@ -6,6 +6,7 @@ import { createI18n } from '../../src/i18n/index.js'
 import SwiftAccounts from '../../src/components/SwiftAccounts.vue'
 import { managedClientImport } from '../../src/lib/managedClientImport.js'
 import SwiftWorkspace from '../../src/components/SwiftWorkspace.vue'
+import { MAIN_NAV_ITEMS, MEMBER_NAV_ITEMS, isMemberDashboardPath } from '../../src/constants/navigation.js'
 import { endAdminWorkspace, endMemberWorkspace, adminWorkspace, memberWorkspace, refreshAdminWorkspace } from '../../src/stores/member-workspace.js'
 const link='https://x8v3kn7q2mf9wr6j4t.294815.xyz:9446/s/'+'a'.repeat(43)
 let view, workspaceView, router
@@ -17,7 +18,7 @@ async function login(admin=false,total=200e9){
     router=createRouter({history:createMemoryHistory(),routes:[
         {path:'/account',name:'SwiftAccount',component:SwiftAccounts},
         {path:'/dashboard',name:'Dashboard',component:SwiftWorkspace},
-        {path:'/dashboard/groups',name:'SubscriptionGroups',component:SwiftWorkspace},
+        {path:'/dashboard/groups',name:'SubscriptionGroups',redirect:'/dashboard/subscriptions'},
         {path:'/dashboard/nodes',name:'ManualNodes',component:SwiftWorkspace},
         {path:'/dashboard/subscriptions',name:'MySubscriptions',component:SwiftWorkspace},
     ]})
@@ -77,12 +78,16 @@ it('shows the authenticated subscription and copies the selected format in one c
     }
     expect(copy).toHaveBeenCalledTimes(8)
 })
-it('automatically fills all three member dashboard routes',async()=>{
+it('merges subscription source and group, preserves old route and node list',async()=>{
     await login()
     await router.push('/dashboard/groups')
     expect(workspaceView.text()).toContain('Swift Cloud')
     expect(workspaceView.text()).toContain('200 GB')
-    expect(workspaceView.html()).not.toContain(link)
+    expect(router.currentRoute.value.path).toBe('/dashboard/subscriptions')
+    expect(workspaceView.get('[data-testid=managed-subscription-summary]').text()).toContain('仅本人')
+    expect(workspaceView.get('[data-testid=managed-link-value]').element.value).toBe(link)
+    expect(workspaceView.findAll('[data-testid=managed-subscription-link]')).toHaveLength(1)
+    expect(workspaceView.findAll('[data-format]')).toHaveLength(7)
     await router.push('/dashboard/nodes')
     expect(workspaceView.text()).toContain('Personal node')
     await router.push('/dashboard/subscriptions')
@@ -149,6 +154,10 @@ it('uses the same workspace for a separately authorized administrator and a memb
     expect(workspaceView.text()).toContain('Owner node')
     expect(workspaceView.get('[data-testid=node-flag]').attributes('src')).toBe('/icons/flags/jp.svg')
     expect(workspaceView.text()).not.toContain('Personal node')
+    await router.push('/dashboard/subscriptions')
+    expect(workspaceView.get('[data-testid=managed-subscription-summary]').text()).toContain('697 GB')
+    expect(workspaceView.get('[data-testid=managed-link-value]').element.value).toBe(ownerLink)
+    expect(workspaceView.html()).not.toContain(link)
     const adminCall=fetch.mock.calls.find(([url])=>url.endsWith('/link/personal'))
     expect(adminCall[1].credentials).toBe('same-origin')
     expect(adminCall[1].headers.Authorization).toBeUndefined()
@@ -175,4 +184,12 @@ it('uses the actual CopyButton for each personal node', async()=>{
     await copyBtn.trigger('click')
     await flushPromises()
     expect(copy).toHaveBeenCalledWith('proxies: []')
+})
+
+it('allocates the freed navigation slot to help without treating the public guide as a member dashboard', () => {
+    expect(MAIN_NAV_ITEMS.map(item => item.path)).toEqual(['/dashboard','/dashboard/subscriptions','/dashboard/nodes','/help','/dashboard/settings'])
+    expect(MEMBER_NAV_ITEMS.map(item => item.path)).toEqual(['/dashboard','/dashboard/subscriptions','/dashboard/nodes','/help'])
+    expect(isMemberDashboardPath('/help')).toBe(false)
+    expect(isMemberDashboardPath('/dashboard/settings')).toBe(false)
+    expect(isMemberDashboardPath('/dashboard/subscriptions')).toBe(true)
 })

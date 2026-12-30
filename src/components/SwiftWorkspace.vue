@@ -3,9 +3,7 @@ import { computed, onMounted, onUnmounted, ref, watch, defineAsyncComponent } fr
 import { useRoute, useRouter } from 'vue-router';
 import StatCards from './features/Dashboard/StatCards.vue';
 import RightPanel from './profiles/RightPanel.vue';
-import SubscriptionCard from './ui/Card.vue';
 import ManualNodeCard from './nodes/ManualNodeCard.vue';
-import ProfileCard from './profiles/ProfileCard.vue';
 import EmptyState from './ui/EmptyState.vue';
 import BaseIcon from './ui/BaseIcon.vue';
 import CopyButton from './ui/CopyButton.vue';
@@ -17,7 +15,6 @@ const SwiftAccounts = defineAsyncComponent(() => import('./SwiftAccounts.vue'));
 const props = defineProps({ admin: Boolean });
 const route = useRoute();
 const router = useRouter();
-const notice = ref('');
 const search = ref('');
 const viewMode = ref('card');
 const manageMembers = ref(false);
@@ -42,16 +39,6 @@ const filteredNodes = computed(() => {
     const query = search.value.trim().toLowerCase();
     return nodeCards.value.filter(({ name, type }) => (name + ' ' + type).toLowerCase().includes(query));
 });
-const source = computed(() => ({
-    id: 'managed-subscription', name: 'Swift Cloud', url: workspace.value?.subscription || '',
-    enabled: active.value, nodeCount: nodes.value.length, isUpdating: loading.value,
-    userInfo: { upload: user.value?.up || 0, download: user.value?.down || 0, total: total.value, expire: user.value?.expire || 0 },
-}));
-const profile = computed(() => ({
-    id: 'managed-all', name: 'Swift Cloud · 全部线路', enabled: active.value, isPublic: false,
-    subscriptions: ['managed-subscription'], manualNodes: nodeCards.value.map(n => n.id),
-}));
-const matching = computed(() => !search.value.trim() || 'swift cloud 全部线路'.includes(search.value.trim().toLowerCase()));
 const syncedAt = computed(() => workspace.value?.usage?.updated ? new Date(workspace.value.usage.updated * 1000).toLocaleString() : '尚未同步');
 const regionFlags = { JP: 'jp', US: 'us', SG: 'sg' };
 const regionNames = { JP: '日本·东京', US: '美国·俄勒冈', SG: '新加坡' };
@@ -79,17 +66,12 @@ onUnmounted(() => {
     clearInterval(refreshTimer);
     document.removeEventListener('visibilitychange', autoRefresh);
 });
-watch(() => route.path, () => { notice.value = ''; search.value = ''; manageMembers.value = false; showQR.value = false; qrUrl.value = ''; });
+watch(() => route.path, () => { search.value = ''; manageMembers.value = false; showQR.value = false; qrUrl.value = ''; });
 watch(showQR, (shown) => { if (!shown) qrUrl.value = ''; });
 watch([canImport, () => workspace.value?.subscription], ([ready, subscription], [wasReady, previous]) => {
     if (!ready || (wasReady && subscription !== previous)) { showQR.value = false; qrUrl.value = ''; }
 }, { flush: 'sync' });
 
-async function copy(value) {
-    if (!canImport.value || !value) return;
-    try { await navigator.clipboard.writeText(value); notice.value = '已添加到剪贴板'; }
-    catch { notice.value = '复制失败，请检查浏览器剪贴板权限。'; }
-}
 function qrcode(url, title) {
     if (!canImport.value || !url) return;
     qrUrl.value = url; qrTitle.value = title; showQR.value = true;
@@ -145,7 +127,7 @@ function qrcode(url, title) {
                                 <p class="font-semibold text-gray-900 dark:text-white">{{ active ? '个人订阅已自动配置' : '订阅额度已用完或暂停' }}</p>
                                 <p class="mt-1 text-sm text-gray-500">{{ active ? '1 个订阅源、' + nodes.length + ' 条节点、1 个组合订阅。' : '请联系管理员核实状态。' }}</p>
                             </div>
-                            <RouterLink to="/dashboard/groups" class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-primary-600 dark:border-white/10 dark:bg-white/5">查看订阅</RouterLink>
+                            <RouterLink to="/dashboard/subscriptions" class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-primary-600 dark:border-white/10 dark:bg-white/5">查看订阅</RouterLink>
                         </div>
                     </section>
                     <section :class="card">
@@ -167,21 +149,6 @@ function qrcode(url, title) {
                 </div>
             </div>
             <SwiftAccounts v-if="admin && manageMembers" admin />
-        </template>
-        <template v-else-if="route.name === 'SubscriptionGroups'">
-            <section :class="header">
-                <div class="flex flex-wrap items-start justify-between gap-3">
-                    <div><div class="flex items-center gap-3"><h2 class="text-xl font-bold">机场订阅</h2><span class="rounded-full bg-gray-100 px-2.5 py-0.5 text-sm font-semibold dark:bg-white/10">{{ active ? 1 : 0 }}/1</span></div><p class="mt-1 text-sm text-gray-500">自动同步个人订阅源，在卡片中查看节点、流量与到期信息。</p></div>
-                    <button :class="button" :disabled="loading" @click="refresh">刷新列表</button>
-                </div>
-                <div class="relative mt-4"><BaseIcon path="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" className="absolute top-3.5 left-3 h-4 w-4 text-gray-500" /><input v-model="search" aria-label="搜索订阅" placeholder="搜索名称、备注或链接" class="w-full pl-10 pr-3 py-2.5 rounded-lg border border-gray-200 bg-transparent text-sm dark:border-white/10"></div>
-            </section>
-            <div v-if="matching" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                <SubscriptionCard :misub="source" read-only>
-                    <template #managed-actions><div class="mt-3 flex flex-wrap gap-2"><CopyButton variant="outline" :value="canImport ? workspace.subscription : ''" :disabled="!canImport" label="复制订阅链接" /><button :class="button" :disabled="!canImport" @click="qrcode(workspace.subscription, '个人订阅')">二维码</button></div></template>
-                </SubscriptionCard>
-            </div>
-            <EmptyState v-else :total-count="1" :filtered-count="0" @reset="search = ''" />
         </template>
         <template v-else-if="route.name === 'ManualNodes'">
             <section :class="header">
@@ -207,21 +174,41 @@ function qrcode(url, title) {
         </template>
         <template v-else>
             <section :class="header">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex items-center gap-3"><h2 class="text-xl font-bold">我的订阅组</h2><span class="rounded-full bg-gray-100 px-2.5 py-0.5 text-sm font-semibold dark:bg-white/10">1</span></div>
+                <div class="flex items-center justify-between gap-3">
+                    <h1 class="text-xl font-bold">我的订阅</h1>
                     <button :class="button" :disabled="loading" @click="refresh">刷新列表</button>
                 </div>
-                <input v-model="search" aria-label="搜索订阅组" placeholder="搜索名称、备注或 ID" class="mt-4 w-full rounded-lg border border-gray-200 bg-transparent px-3 py-2.5 text-sm dark:border-white/10">
             </section>
-            <div v-if="matching" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                <ProfileCard :profile="profile" :can-copy="canImport" read-only @open-copy="copy(workspace.subscription)" @preview="router.push('/dashboard/nodes')" @qrcode="qrcode(workspace.subscription, profile.name)" />
-                <RightPanel managed-mode :managed-subscription="workspace.subscription" :managed-active="canImport" :managed-loading="loading" @qrcode="qrcode" />
+            <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] gap-6 items-stretch" data-testid="managed-merged-subscriptions">
+                <section :class="card" class="min-w-0 space-y-5" data-testid="managed-subscription-summary">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Swift Cloud · 全部线路</h2>
+                        <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium" :class="active ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' : 'bg-gray-100 text-gray-600 dark:bg-white/10 dark:text-gray-300'"><span class="h-1.5 w-1.5 rounded-full bg-current"></span>{{ active ? '正常运行' : '暂停' }}</span>
+                    </div>
+                    <div class="rounded-xl border border-gray-100 bg-gray-50/80 p-4 dark:border-white/10 dark:bg-white/5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                            <span class="text-gray-600 dark:text-gray-400">本月已用 <strong class="text-gray-900 dark:text-white">{{ traffic.used }}</strong></span>
+                            <span class="text-gray-500">{{ traffic.total }}</span>
+                        </div>
+                        <div class="mt-3 h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden" role="progressbar" aria-label="本月用量" :aria-valuenow="traffic.percentage" aria-valuemin="0" aria-valuemax="100">
+                            <div class="h-full rounded-full bg-gradient-to-r from-primary-500 to-orange-400" :style="{ width: traffic.percentage + '%' }"></div>
+                        </div>
+                        <p class="mt-3 text-sm text-gray-500">剩余 {{ formatBytes(Math.max(0, total - used)) }}</p>
+                    </div>
+                    <dl class="grid grid-cols-2 gap-x-3 gap-y-4 text-sm">
+                        <div><dt class="text-gray-500">订阅源</dt><dd class="mt-1 font-semibold">1 个</dd></div>
+                        <div><dt class="text-gray-500">节点数量</dt><dd class="mt-1 font-semibold"><RouterLink to="/dashboard/nodes" class="text-primary-600 hover:underline">{{ nodes.length }} 个节点 ↗</RouterLink></dd></div>
+                        <div><dt class="text-gray-500">访问权限</dt><dd class="mt-1 font-semibold">仅本人</dd></div>
+                        <div><dt class="text-gray-500">到期时间</dt><dd class="mt-1 font-semibold">{{ user.expire ? new Date(user.expire * 1000).toLocaleDateString() : '长期有效' }}</dd></div>
+                    </dl>
+                </section>
+                <div class="min-w-0" data-testid="managed-subscription-center">
+                    <RightPanel managed-mode :managed-subscription="workspace.subscription" :managed-active="canImport" :managed-loading="loading" @qrcode="qrcode" />
+                </div>
             </div>
-            <EmptyState v-else :total-count="1" :filtered-count="0" @reset="search = ''" />
         </template>
         <p v-if="loading && user" role="status" class="text-sm text-gray-500">正在后台更新；当前显示最近一次同步结果。</p>
         <p v-if="workspace?.error && user" role="alert" class="text-sm text-red-600">{{ workspace.error }} <button class="underline" @click="refresh">重试</button></p>
-        <p v-if="notice" class="text-sm text-gray-500" role="status">{{ notice }}</p>
         <QRCodeModal v-if="showQR" v-model:show="showQR" :url="qrUrl" :title="qrTitle" />
     </div>
 </template>

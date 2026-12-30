@@ -19,6 +19,7 @@ export const messages = {
         },
         nav: {
             dashboard: '仪表盘',
+            help: '使用教程',
             groups: '机场订阅',
             nodes: '手动节点',
             subscriptions: '我的订阅',
@@ -1914,6 +1915,7 @@ export const messages = {
         },
         nav: {
             dashboard: 'Dashboard',
+            help: 'Guide',
             groups: 'Sources',
             nodes: 'Nodes',
             subscriptions: 'Subscriptions',

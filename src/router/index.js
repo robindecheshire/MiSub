@@ -20,7 +20,6 @@ export function translateRouteTitle(route, t) {
 
 // Lazy load views for better performance
 const DashboardView = () => import('../views/DashboardView.vue');
-const SubscriptionGroupsView = () => import('../views/SubscriptionGroupsView.vue');
 const ManualNodesView = () => import('../views/ManualNodesView.vue');
 const MySubscriptionsView = () => import('../views/MySubscriptionsView.vue');
 const SettingsView = () => import('../views/SettingsView.vue');
@@ -57,7 +56,7 @@ const routes = [
         path: '/help',
         name: 'Help',
         component: HelpView,
-        meta: { title: 'Swift Cloud', isPublic: true },
+        meta: { titleKey: 'nav.help', isPublic: true },
     },
     {
         path: '/dashboard',
@@ -68,8 +67,7 @@ const routes = [
     {
         path: '/dashboard/groups',
         name: 'SubscriptionGroups',
-        component: SubscriptionGroupsView,
-        meta: { titleKey: 'pageTitles.groups', requiresAuth: true },
+        redirect: { name: 'MySubscriptions' },
     },
     {
         path: '/dashboard/nodes',

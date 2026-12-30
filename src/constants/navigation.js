@@ -8,6 +8,7 @@ export const NAV_ICONS = {
     nodes: 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z',
     subscriptions:
         'M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10',
+    help: 'M12 7v14M12 7C9 4 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7 0-10 3z',
     settings:
         'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z',
     layout: 'M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12',
@@ -16,14 +17,14 @@ export const NAV_ICONS = {
 
 export const MAIN_NAV_ITEMS = [
     { key: 'nav.dashboard', name: '仪表盘', path: '/dashboard', iconPath: NAV_ICONS.dashboard },
-    { key: 'nav.groups', name: '机场订阅', path: '/dashboard/groups', iconPath: NAV_ICONS.groups },
-    { key: 'nav.nodes', name: '手动节点', path: '/dashboard/nodes', iconPath: NAV_ICONS.nodes },
     {
         key: 'nav.subscriptions',
         name: '我的订阅',
         path: '/dashboard/subscriptions',
         iconPath: NAV_ICONS.subscriptions,
     },
+    { key: 'nav.nodes', name: '手动节点', path: '/dashboard/nodes', iconPath: NAV_ICONS.nodes },
+    { key: 'nav.help', name: '使用教程', path: '/help', iconPath: NAV_ICONS.help },
     {
         key: 'nav.settings',
         name: '设置',
@@ -33,4 +34,4 @@ export const MAIN_NAV_ITEMS = [
 ];
 
 export const MEMBER_NAV_ITEMS = MAIN_NAV_ITEMS.filter((item) => item.path !== '/dashboard/settings');
-export const isMemberDashboardPath = (path) => MEMBER_NAV_ITEMS.some((item) => item.path === path);
+export const isMemberDashboardPath = (path) => MEMBER_NAV_ITEMS.some((item) => item.path.startsWith('/dashboard') && item.path === path);
