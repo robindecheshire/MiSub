@@ -22,6 +22,10 @@
             type: Boolean,
             default: false,
         },
+        showLayout: {
+            type: Boolean,
+            default: true,
+        },
         showLoginButton: {
             type: Boolean,
             default: true,
@@ -128,6 +132,7 @@
             </button>
 
             <button
+                v-if="showLayout"
                 @click="emit('toggleLayout')"
                 :class="buildBtnClass('neutral')"
                 :title="t('actions.toggleLayout')"

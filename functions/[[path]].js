@@ -27,6 +27,7 @@ import {
     securityHeadersMiddleware,
 } from './middleware/cors.js';
 import { handleDisguiseRequest } from './modules/handlers/disguise-handler.js';
+import { isMemberDashboardPath } from '../src/constants/navigation.js';
 import { createDisguiseResponse } from './modules/disguise-page.js';
 
 // 静态导入核心依赖以优化冷加载
@@ -301,8 +302,12 @@ export async function onRequest(context) {
                     );
                 }
 
+                // These routes can serve the SPA shell to subscription-link users.
+                // The administrator and member APIs still authenticate independently.
+                const isMemberPage = isMemberDashboardPath(url.pathname) || url.pathname === '/account';
                 const isProtectedSpaRoute =
                     isSpaRoute &&
+                    !isMemberPage &&
                     url.pathname !== '/' &&
                     url.pathname !== '/login' &&
                     url.pathname !== customLoginPath &&
@@ -327,7 +332,7 @@ export async function onRequest(context) {
 
                 // [Smart Disguise] Check if we need to disguise the SPA/Root
                 // Only applies to non-static assets
-                if ((url.pathname === '/' || isSpaRoute) && !isStaticAsset) {
+                if ((url.pathname === '/' || isSpaRoute) && !isStaticAsset && !isMemberPage) {
                     // Pass settings to avoid double fetch
                     const disguiseResponse = await handleDisguiseRequest(context, settings);
                     if (disguiseResponse) {

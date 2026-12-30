@@ -1,44 +1,43 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import StatCards from './features/Dashboard/StatCards.vue';
 import SwiftImport from './SwiftImport.vue';
+import { formatSwiftBytes as formatBytes, memberWorkspace, refreshMemberWorkspace } from '../stores/member-workspace.js';
 
-const props = defineProps({
-    token: { type: String, required: true },
-    subscription: { type: String, required: true },
-});
-
-const sections = ['机场订阅', '手动节点', '我的订阅'];
-const section = ref(sections[0]);
-const nodes = ref(null);
-const loading = ref(false);
-const error = ref('');
+const route = useRoute();
+const router = useRouter();
 const notice = ref('');
-const lifetime = new AbortController();
+const search = ref('');
+const workspace = memberWorkspace;
+const user = computed(() => workspace.value?.usage.users[0]);
+const used = computed(() => (user.value?.up ?? 0) + (user.value?.down ?? 0));
+const total = computed(() => user.value?.total ?? 0);
+const active = computed(() => used.value < total.value);
+const traffic = computed(() => ({
+    used: formatBytes(used.value),
+    total: formatBytes(total.value),
+    percentage: total.value ? Math.min(100, 100 * used.value / total.value) : 0,
+}));
+const nodes = computed(() => workspace.value?.nodes ?? []);
+const filteredNodes = computed(() => {
+    const query = search.value.trim().toLowerCase();
+    return nodes.value.filter(({ name, type }) => (name + ' ' + type).toLowerCase().includes(query));
+});
+const syncedAt = computed(() => new Date(workspace.value.usage.updated * 1000).toLocaleTimeString());
+const regionNames = { JP: '东京', US: '俄勒冈', SG: '新加坡' };
+const card = 'misub-radius-lg border border-gray-100/80 bg-white/90 p-5 shadow-sm dark:border-white/10 dark:bg-gray-900/75';
+let refreshTimer;
 
-onMounted(load);
-onUnmounted(() => lifetime.abort());
-
-async function load() {
-    loading.value = true;
-    error.value = '';
-    try {
-        const response = await fetch('/api/swift/v1/workspace', {
-            headers: { Authorization: 'Bearer ' + props.token },
-            credentials: 'omit',
-            cache: 'no-store',
-            redirect: 'error',
-            signal: AbortSignal.any([lifetime.signal, AbortSignal.timeout(12000)]),
-        });
-        if (!response.ok) throw new Error('Workspace unavailable');
-        const workspace = await response.json();
-        if (!Array.isArray(workspace.nodes)) throw new Error('Invalid workspace');
-        if (!lifetime.signal.aborted) nodes.value = workspace.nodes;
-    } catch {
-        if (!lifetime.signal.aborted) error.value = '暂时无法载入订阅节点，请重试。';
-    } finally {
-        loading.value = false;
-    }
-}
+onMounted(() => {
+    if (!workspace.value?.nodes) refreshMemberWorkspace();
+    refreshTimer = setInterval(() => refreshMemberWorkspace({ refreshUsage: true }), 60000);
+});
+onUnmounted(() => clearInterval(refreshTimer));
+watch(() => route.path, () => {
+    notice.value = '';
+    search.value = '';
+});
 
 async function copy(value) {
     try {
@@ -51,43 +50,96 @@ async function copy(value) {
 </script>
 
 <template>
-    <section class="misub-radius-lg border border-gray-100/80 bg-white/85 p-4 shadow-sm sm:p-5 dark:border-white/10 dark:bg-gray-900/75">
-        <div role="group" aria-label="个人订阅资料" class="mb-4 flex flex-wrap gap-2">
-            <button
-                v-for="item in sections"
-                :key="item"
-                type="button"
-                :aria-pressed="section === item"
-                class="misub-radius-md px-3 py-2 text-sm font-medium"
-                :class="section === item ? 'bg-primary-600 text-white' : 'bg-gray-100 dark:bg-gray-800'"
-                @click="section = item; notice = ''"
-            >
-                {{ item }}
-            </button>
-        </div>
-        <div v-if="section === '机场订阅'" class="flex flex-wrap items-center gap-3">
-            <strong>Swift Cloud</strong>
-            <span v-if="nodes" class="text-sm text-gray-500 dark:text-gray-400">{{ nodes.length }} 条线路</span>
-            <button type="button" class="text-sm text-primary-600 dark:text-primary-400" @click="copy(subscription)">复制订阅链接</button>
-        </div>
-        <template v-else-if="section === '手动节点'">
-            <ul v-if="nodes" class="divide-y divide-gray-200 dark:divide-gray-700">
-                <li v-for="(node, index) in nodes" :key="index" class="flex flex-wrap items-center gap-3 py-3 text-sm">
+    <div v-if="workspace" class="space-y-6">
+        <template v-if="route.name === 'Dashboard'">
+            <section :class="card" class="relative overflow-hidden">
+                <div aria-hidden="true" class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary-500 via-orange-400 to-amber-400"></div>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h1 class="text-2xl font-bold">仪表盘</h1>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                            {{ active ? '订阅正常' : '订阅暂停或额度已用完' }} · 同步于 {{ syncedAt }}
+                        </p>
+                    </div>
+                    <button type="button" class="misub-radius-md border border-gray-200 px-4 py-2 text-sm dark:border-gray-700" :disabled="workspace.loading" @click="refreshMemberWorkspace({ refreshUsage: true })">刷新</button>
+                </div>
+            </section>
+
+            <StatCards
+                :formatted-total-remaining-traffic="formatBytes(Math.max(0, total - used))"
+                :traffic-stats="traffic"
+                :active-subscriptions-count="active ? 1 : 0"
+                :subscriptions-count="1"
+                :total-nodes-count="nodes.length"
+                nodes-path="/dashboard/nodes"
+                :active-profiles-count="1"
+                @navigate="(path) => router.push(path)"
+            />
+
+            <div class="grid gap-6 lg:grid-cols-[2fr_1fr] lg:items-start">
+                <section :class="card">
+                    <h2 class="text-lg font-bold">本月用量</h2>
+                    <p class="mt-3 text-sm">上传 {{ formatBytes(user?.up ?? 0) }} · 下载 {{ formatBytes(user?.down ?? 0) }}</p>
+                    <div v-for="(region, code) in user?.regions" :key="code" class="mt-4">
+                        <div class="flex flex-wrap justify-between gap-2 text-sm">
+                            <strong>{{ regionNames[code] ?? code }}</strong>
+                            <span>剩余 {{ formatBytes(Math.max(0, region.total - region.up - region.down)) }} / {{ formatBytes(region.total) }}</span>
+                        </div>
+                        <progress v-if="region.total" class="mt-2 block h-2 w-full accent-primary-500" :aria-label="regionNames[code] ?? code" :value="region.up + region.down" :max="region.total"></progress>
+                    </div>
+                </section>
+                <section :class="card">
+                    <h2 class="text-lg font-bold">生成订阅链接</h2>
+                    <p class="mt-2 text-sm font-medium">Swift Cloud · 全部线路</p>
+                    <SwiftImport v-if="active" :url="workspace.subscription" />
+                </section>
+            </div>
+        </template>
+
+        <template v-else-if="route.name === 'SubscriptionGroups'">
+            <section :class="card">
+                <h1 class="text-2xl font-bold">机场订阅 <span class="text-sm font-medium text-gray-500">{{ active ? 1 : 0 }}/1</span></h1>
+            </section>
+            <section :class="card" class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="font-semibold">Swift Cloud</h2>
+                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ nodes.length }} 条线路 · {{ traffic.used }} / {{ traffic.total }}</p>
+                </div>
+                <button type="button" class="text-sm text-primary-600 dark:text-primary-400" @click="copy(workspace.subscription)">复制订阅链接</button>
+            </section>
+        </template>
+
+        <template v-else-if="route.name === 'ManualNodes'">
+            <section :class="card" class="flex flex-wrap items-center justify-between gap-3">
+                <h1 class="text-2xl font-bold">手动节点 <span class="text-sm font-medium text-gray-500">{{ nodes.length }}</span></h1>
+                <input v-model="search" type="search" aria-label="搜索节点" placeholder="搜索节点…" class="misub-radius-md border border-gray-200 bg-transparent px-3 py-2 text-sm dark:border-gray-700">
+            </section>
+            <ul v-if="filteredNodes.length" :class="card" class="divide-y divide-gray-200 dark:divide-gray-700">
+                <li v-for="(node, index) in filteredNodes" :key="index" class="flex flex-wrap items-center gap-3 py-3 text-sm">
                     <strong>{{ node.name }}</strong>
                     <span class="text-gray-500 dark:text-gray-400">{{ node.type }}</span>
                     <button type="button" class="ml-auto text-primary-600 dark:text-primary-400" @click="copy(node.clash)">复制 Clash 节点配置</button>
                 </li>
             </ul>
+            <p v-else-if="workspace.nodes && !workspace.loading" :class="card">{{ search ? '没有找到符合条件的节点。' : '当前没有可用的节点。' }}</p>
         </template>
+
         <template v-else>
-            <h2 class="font-semibold">Swift Cloud · 全部线路</h2>
-            <SwiftImport :url="subscription" />
+            <section :class="card">
+                <h1 class="text-2xl font-bold">我的订阅组 <span class="text-sm font-medium text-gray-500">1</span></h1>
+            </section>
+            <section :class="card">
+                <h2 class="font-semibold">Swift Cloud · 全部线路</h2>
+                <SwiftImport v-if="active" :url="workspace.subscription" />
+                <p v-else class="mt-2 text-sm text-gray-500">订阅暂不可导入。</p>
+            </section>
         </template>
-        <p v-if="loading" role="status" class="mt-3 text-sm">正在读取个人订阅节点…</p>
-        <p v-if="error" role="alert" class="mt-3 text-sm">
-            {{ error }}
-            <button type="button" class="text-primary-600 dark:text-primary-400" @click="load">重试</button>
+
+        <p v-if="workspace.loading" role="status" class="text-sm">正在读取个人订阅节点…</p>
+        <p v-if="workspace.error" role="alert" class="text-sm">
+            {{ workspace.error }}
+            <button type="button" class="text-primary-600 dark:text-primary-400" @click="refreshMemberWorkspace({ refreshUsage: true })">重试</button>
         </p>
-        <p v-if="notice" role="status" class="mt-3 text-sm">{{ notice }}</p>
-    </section>
+        <p v-if="notice" role="status" class="text-sm">{{ notice }}</p>
+    </div>
 </template>

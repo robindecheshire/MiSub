@@ -4,14 +4,15 @@ import {loadAdminLink, SWIFT_SUBSCRIPTION_ORIGIN as host} from '../lib/adminLink
 const resolveLink = account => loadAdminLink(host,account,expired)
 import SwiftImport from './SwiftImport.vue'
 import SwiftDownloads from './SwiftDownloads.vue'
-import SwiftWorkspace from './SwiftWorkspace.vue'
+import { useRouter } from 'vue-router'
+import { endMemberWorkspace, formatSwiftBytes as size, startMemberWorkspace } from '../stores/member-workspace.js'
 const remaining = u => Math.max(0,u.total-u.up-u.down)
 const pct = u => u.total ? 100*remaining(u)/u.total : 0
 import { ref, onBeforeUnmount, onMounted } from 'vue'
 const props = defineProps({admin:Boolean})
+const router = useRouter()
 const input = ref(''), data = ref(null), busy = ref(false), note = ref(''), draft = ref(null)
 let token = '', timer
-const size = n => n === 0 ? '0 B' : n < 1e6 ? Math.ceil(n/1000)+' KB' : n < 1e9 ? (n/1e6).toFixed(2)+' MB' : Math.floor(n/1e7)/100+' GB'
 const status = u => !u.total ? '已暂停' : u.up+u.down>=u.total ? '已用完' : '正常'
 const pending = u => props.admin && (u.enabled ? u.gb*1e9 : 0)!==u.total
 let disposed=false
@@ -60,6 +61,18 @@ async function request(change=null){
         }
         const result=await res.json()
         if(disposed || (!props.admin && !token))return
+        if(!props.admin){
+            if(!Array.isArray(result.users) || result.users.length!==1)throw new Error('Invalid account')
+            startMemberWorkspace(token,result)
+            try {
+                const failure = await router.replace({name:'Dashboard'})
+                if(failure)throw failure
+            } catch (error) {
+                endMemberWorkspace()
+                throw error
+            }
+            return
+        }
         data.value=result
         if(change){draft.value=null;note.value='已保存，线路状态以同步结果为准'}
         timer=setTimeout(()=>{if(!draft.value)request()},result.users.some(pending)?16000:60000)
@@ -163,12 +176,6 @@ async function request(change=null){
     <div role="status" class="mt-3">{{note}}</div>
   </section>
   </div>
-  <SwiftWorkspace
-    v-if="!admin && data?.users.some(u => status(u) === '正常')"
-    :key="token"
-    :token="token"
-    :subscription="host+'/s/'+token"
-  />
   <SwiftDownloads v-if="!admin" />
   </div>
 </template>

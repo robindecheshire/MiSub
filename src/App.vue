@@ -17,6 +17,8 @@
     import RouteProgress from './components/ui/RouteProgress.vue';
     import { installRoutePrefetch, prefetchAllRoutes } from './utils/route-prefetch.js';
     import { readSessionPreference } from './utils/session-preference.js';
+    import { isMemberDashboardPath } from './constants/navigation.js';
+    import { endMemberWorkspace, memberWorkspace } from './stores/member-workspace.js';
 
     // Lazy components
     const Login = defineAsyncComponent(() => import('./components/modals/Login.vue'));
@@ -27,6 +29,7 @@
         () => import('./components/features/Dashboard/Dashboard.vue')
     );
     const Header = defineAsyncComponent(() => import('./components/layout/Header.vue'));
+    const SwiftWorkspace = defineAsyncComponent(() => import('./components/SwiftWorkspace.vue'));
     const SavePrompt = defineAsyncComponent(() => import('./components/ui/SavePrompt.vue'));
     const ScrollToTop = defineAsyncComponent(() => import('./components/ui/ScrollToTop.vue'));
     const LegacyD1MigrationModal = defineAsyncComponent(
@@ -97,7 +100,10 @@
         loginPath: loginPath.value,
     }));
 
-    const showModernNavBar = computed(() => isLoggedIn.value && layoutMode.value === 'modern');
+    const showMemberDashboard = computed(
+        () => !!memberWorkspace.value && isMemberDashboardPath(route.path)
+    );
+    const showModernNavBar = computed(() => showMemberDashboard.value || (isLoggedIn.value && layoutMode.value === 'modern'));
     const shouldHidePublicBranding = computed(() => {
         if (isLoggedIn.value || !isPublicRoute.value) return false;
         return (
@@ -264,12 +270,20 @@
     };
 
     const redirectUnauthenticatedRoute = () => {
-        if (sessionState.value !== 'loggedOut' || !route.meta?.requiresAuth) return;
+        if (showMemberDashboard.value || sessionState.value !== 'loggedOut' || !route.meta?.requiresAuth) return;
         if (route.path === loginPath.value) return;
         router
-            .replace({ path: loginPath.value, query: { redirect: route.fullPath } })
+            .replace(isMemberDashboardPath(route.path)
+                ? { name: 'SwiftAccount' }
+                : { path: loginPath.value, query: { redirect: route.fullPath } })
             .catch(() => {});
     };
+
+    watch(memberWorkspace, (current, previous) => {
+        if (!current && previous && isMemberDashboardPath(route.path)) {
+            router.replace({ name: 'SwiftAccount' }).catch(() => {});
+        }
+    });
 
     const handleUnauthorized = async () => {
         const changed = await sessionStore.handleUnauthorized();
@@ -297,7 +311,7 @@
         <RouteProgress :active="navPending" />
 
         <!-- Navigation -->
-        <NavBar v-if="showModernNavBar" :is-logged-in="true" @logout="logout" />
+        <NavBar v-if="showModernNavBar" :is-logged-in="true" :member="showMemberDashboard" @logout="showMemberDashboard ? endMemberWorkspace() : logout()" />
         <Header
             v-else-if="showLegacyHeader"
             :is-logged-in="isLoggedIn"
@@ -311,13 +325,14 @@
                     ? 'grow w-full min-h-[100dvh]'
                     : 'grow w-full py-6 pb-24 md:pb-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8',
                 {
-                    'flex items-center justify-center': shouldCenterMain,
+                    'flex items-center justify-center': shouldCenterMain && !showMemberDashboard,
                     'ios-header-padding': showLegacyHeader,
                 },
             ]"
         >
+            <SwiftWorkspace v-if="showMemberDashboard" />
             <div
-                v-if="sessionState === 'loading'"
+                v-else-if="sessionState === 'loading'"
                 class="flex flex-col items-center justify-center p-8 min-h-[60vh]"
                 role="status"
                 aria-live="polite"

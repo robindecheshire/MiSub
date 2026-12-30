@@ -7,7 +7,7 @@
     import BaseIcon from '../ui/BaseIcon.vue';
     import BrandLogo from './BrandLogo.vue';
     import NavActionGroup from './NavActionGroup.vue';
-    import { MAIN_NAV_ITEMS } from '../../constants/navigation.js';
+    import { MAIN_NAV_ITEMS, MEMBER_NAV_ITEMS } from '../../constants/navigation.js';
     import { useI18n } from '../../i18n/index.js';
 
     const route = useRoute();
@@ -22,13 +22,14 @@
     );
     const { t } = useI18n();
 
-    defineProps({
+    const props = defineProps({
         isLoggedIn: Boolean,
+        member: Boolean,
     });
 
     const emit = defineEmits(['logout']);
 
-    const navItems = MAIN_NAV_ITEMS;
+    const navItems = computed(() => props.member ? MEMBER_NAV_ITEMS : MAIN_NAV_ITEMS);
 
     function isActive(path) {
         if (path === '/') return route.path === '/';
@@ -46,7 +47,8 @@
 
         <NavActionGroup
             :is-logged-in="isLoggedIn"
-            :show-explore="isPublicEnabled"
+            :show-explore="!member && isPublicEnabled"
+            :show-layout="!member"
             :hide-external-repo="hideBranding"
             :with-focus-ring="true"
             rounded-class="rounded-full"
@@ -90,7 +92,8 @@
             <div class="flex items-center pl-5 ml-3 gap-2">
                 <NavActionGroup
                     :is-logged-in="isLoggedIn"
-                    :show-explore="isPublicEnabled"
+                    :show-explore="!member && isPublicEnabled"
+                    :show-layout="!member"
                     :hide-external-repo="hideBranding"
                     :with-focus-ring="true"
                     :show-divider="true"

@@ -25,6 +25,10 @@
             type: Number,
             default: 0,
         },
+        nodesPath: {
+            type: String,
+            default: '/dashboard/subscriptions',
+        },
         activeProfilesCount: {
             type: Number,
             default: 0,
@@ -241,7 +245,7 @@
             ]"
             style="--delay: 200ms"
             @click="
-                navigate('/dashboard/subscriptions', hasNodeWarning ? { status: 'zero-nodes' } : {})
+                navigate(nodesPath, hasNodeWarning ? { status: 'zero-nodes' } : {})
             "
         >
             <div class="flex items-center justify-between mb-2">

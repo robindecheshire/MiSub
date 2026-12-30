@@ -1,6 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { isChunkLoadError, shouldReloadForChunkError } from '../utils/chunk-reload.js';
 import { t } from '../i18n/index.js';
+import { memberWorkspace } from '../stores/member-workspace.js';
+import { isMemberDashboardPath } from '../constants/navigation.js';
 
 /**
  * 解析路由页标题。
@@ -132,11 +134,18 @@ router.beforeEach((to) => {
         document.title = title ? `${title} - Swift Cloud` : 'Swift Cloud';
     }
 
+    if (memberWorkspace.value) {
+        if (to.name === 'SwiftAccount') return { name: 'Dashboard' };
+        if (to.meta.requiresAuth) {
+            return isMemberDashboardPath(to.path) ? true : { name: 'Dashboard' };
+        }
+    }
     if (!to.meta.requiresAuth) return true;
 
     const context = authContextResolver() || {};
     if (context.state === 'loading') return true;
     if (context.state === 'loggedIn') return true;
+    if (isMemberDashboardPath(to.path)) return { name: 'SwiftAccount' };
 
     return {
         path: context.loginPath || '/login',

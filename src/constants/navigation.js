@@ -31,3 +31,6 @@ export const MAIN_NAV_ITEMS = [
         iconPath: NAV_ICONS.settings,
     },
 ];
+
+export const MEMBER_NAV_ITEMS = MAIN_NAV_ITEMS.filter((item) => item.path !== '/dashboard/settings');
+export const isMemberDashboardPath = (path) => MEMBER_NAV_ITEMS.some((item) => item.path === path);
