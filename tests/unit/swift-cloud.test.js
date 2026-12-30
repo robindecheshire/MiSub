@@ -134,3 +134,16 @@ it('does not reauthorize admin workspace while logged in as a member',async()=>{
     expect(adminWorkspace.value).toBeNull()
     expect(workspaceView.text()).not.toContain('管理成员')
 })
+
+it('uses the actual CopyButton for each personal node', async()=>{
+    await login()
+    await router.push('/dashboard/nodes')
+    await flushPromises()
+    const copyBtn=workspaceView.get('button[aria-label="复制 Clash 节点配置"]')
+    expect(copyBtn.find('svg').exists()).toBe(true)
+    expect(copyBtn.text()).toContain('复制配置')
+    const copy=vi.spyOn(navigator.clipboard,'writeText').mockResolvedValue()
+    await copyBtn.trigger('click')
+    await flushPromises()
+    expect(copy).toHaveBeenCalledWith('proxies: []')
+})

@@ -161,7 +161,8 @@
                 {{ protocolStyle.text }}
             </div>
             <p
-                class="min-w-0 flex-1 truncate text-sm font-semibold text-gray-900 dark:text-white"
+                class="min-w-0 flex-1 text-sm font-semibold text-gray-900 dark:text-white"
+                :class="readOnly ? 'break-words' : 'truncate'"
                 :title="node.name"
             >
                 {{ node.name || t('manualNodes.unnamed') }}

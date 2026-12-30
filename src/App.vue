@@ -106,7 +106,6 @@
     const showAdminDashboard = computed(() => isLoggedIn.value && !memberWorkspace.value && isMemberDashboardPath(route.path));
     const showSwiftDashboard = computed(() => showMemberDashboard.value || showAdminDashboard.value);
     const showModernNavBar = computed(() => showSwiftDashboard.value || (isLoggedIn.value && layoutMode.value === 'modern'));
-    watch(showAdminDashboard, (active) => { if (!active) endAdminWorkspace(); });
     watch(sessionState, (state) => { if (state !== 'loggedIn') endAdminWorkspace(); });
     const shouldHidePublicBranding = computed(() => {
         if (isLoggedIn.value || !isPublicRoute.value) return false;

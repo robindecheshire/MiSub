@@ -9,6 +9,8 @@
     import { loadAdminLink, SWIFT_SUBSCRIPTION_ORIGIN } from '../../lib/adminLink.js';
 
     const props = defineProps({
+        managedMode: Boolean,
+        managedLoading: Boolean,
         managedSubscription: String,
         managedActive: Boolean,
         config: Object,
@@ -24,10 +26,10 @@
     const uiStore = useUIStore();
     const { t } = useI18n();
 
-    const formats = computed(() => props.managedSubscription ? ['universal', 'Clash', 'V2Ray', 'Shadowrocket', 'Surge'] : ['universal', 'Clash', 'Shadowrocket', 'Surge']);
+    const formats = computed(() => (props.managedMode || props.managedSubscription) ? ['universal', 'Clash', 'V2Ray', 'Shadowrocket', 'Surge'] : ['universal', 'Clash', 'Shadowrocket', 'Surge']);
     const selectedFormat = ref('universal');
     const selectedId = ref('default');
-    const managed = computed(() => !!props.managedSubscription);
+    const managed = computed(() => props.managedMode || !!props.managedSubscription);
     const effectiveProfiles = computed(() => managed.value ? [] : (props.profiles || []));
     const personalSubscription = Symbol('personal subscription');
     const loadPersonalLink = (account) => loadAdminLink(SWIFT_SUBSCRIPTION_ORIGIN, account);
@@ -103,7 +105,7 @@
               };
     });
 
-    const isLinkValid = computed(() => managed.value ? props.managedActive : isStableToken(requiredToken.value.value));
+    const isLinkValid = computed(() => managed.value ? (props.managedActive && !!props.managedSubscription) : isStableToken(requiredToken.value.value));
 
     const subLink = computed(() => {
         if (managed.value) {
@@ -281,7 +283,7 @@
                     v-if="!isLinkValid"
                     class="w-full min-h-12 flex items-center text-sm leading-relaxed text-red-500 dark:text-red-500 bg-gray-100/80 dark:bg-gray-800/60 misub-radius-lg px-3 py-3 border border-gray-200/70 dark:border-white/10"
                 >
-                    {{ managed ? '订阅暂不可导入' : t('dashboard.linkCard.configureTokenFirst', { name: requiredToken.name }) }}
+                    {{ managed ? (managedLoading ? '正在后台验证订阅链接…' : '订阅暂不可导入，刷新后重试') : t('dashboard.linkCard.configureTokenFirst', { name: requiredToken.name }) }}
                 </div>
                 <input
                     v-else

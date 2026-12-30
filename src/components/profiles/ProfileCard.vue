@@ -11,6 +11,7 @@
             required: true,
         },
         readOnly: Boolean,
+        canCopy: {type: Boolean, default: true},
         isSorting: {
             type: Boolean,
             default: false,
@@ -261,7 +262,7 @@
             <div class="flex items-center gap-2 sm:gap-4">
                 <button
                     @click="emit('open-copy')"
-                    :disabled="readOnly && !isEnabled"
+                    :disabled="readOnly && (!isEnabled || !canCopy)"
                     class="inline-flex items-center gap-1.5 rounded-lg bg-red-50 px-4 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-100 dark:bg-red-900/40 dark:text-red-300 dark:hover:bg-red-800/60"
                     :class="compact ? 'w-full justify-center' : ''"
                 >

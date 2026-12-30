@@ -8,8 +8,9 @@ import ManualNodeCard from './nodes/ManualNodeCard.vue';
 import ProfileCard from './profiles/ProfileCard.vue';
 import EmptyState from './ui/EmptyState.vue';
 import BaseIcon from './ui/BaseIcon.vue';
+import CopyButton from './ui/CopyButton.vue';
 import { NAV_ICONS } from '../constants/navigation.js';
-import { formatSwiftBytes as formatBytes, memberWorkspace, adminWorkspace, refreshMemberWorkspace, refreshAdminWorkspace } from '../stores/member-workspace.js';
+import { formatSwiftBytes as formatBytes, memberWorkspace, adminWorkspace, refreshMemberWorkspace, refreshAdminWorkspace, WORKSPACE_REFRESH_MS } from '../stores/member-workspace.js';
 
 const QRCodeModal = defineAsyncComponent(() => import('./modals/QRCodeModal.vue'));
 const SwiftAccounts = defineAsyncComponent(() => import('./SwiftAccounts.vue'));
@@ -27,7 +28,8 @@ const workspace = computed(() => props.admin ? adminWorkspace.value : memberWork
 const user = computed(() => workspace.value?.usage?.users?.[0]);
 const used = computed(() => (user.value?.up ?? 0) + (user.value?.down ?? 0));
 const total = computed(() => user.value?.total ?? 0);
-const active = computed(() => !!user.value && used.value < total.value);
+const active = computed(() => !!user.value && used.value < total.value && (!user.value.expire || user.value.expire * 1000 > Date.now()));
+const canImport = computed(() => active.value && workspace.value?.credentialsReady === true && !!workspace.value.subscription);
 const loading = computed(() => !workspace.value || workspace.value.loading);
 const traffic = computed(() => ({
     used: formatBytes(used.value),
@@ -59,24 +61,33 @@ const card = 'bg-white/90 dark:bg-gray-900/80 misub-radius-lg border border-gray
 const header = 'rounded-xl border border-gray-100/80 bg-white/85 shadow-sm dark:border-white/10 dark:bg-gray-900/70 p-4';
 const button = 'min-h-11 px-4 py-2.5 text-sm font-medium bg-white/80 text-gray-700 hover:bg-white dark:bg-white/[0.04] dark:text-gray-300 dark:hover:bg-white/[0.07] misub-radius-lg transition-colors border border-gray-200/80 dark:border-white/10 disabled:opacity-50';
 const primary = 'min-h-11 px-4 py-2.5 text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 misub-radius-lg shadow-sm disabled:opacity-50';
-const refresh = () => props.admin ? refreshAdminWorkspace() : refreshMemberWorkspace({ refreshUsage: true });
+const refresh = () => props.admin ? refreshAdminWorkspace({ force: true }) : refreshMemberWorkspace({ refreshUsage: true, force: true });
+const autoRefresh = () => {
+    if (document.visibilityState === 'hidden') return;
+    return props.admin ? refreshAdminWorkspace() : refreshMemberWorkspace({ refreshUsage: true });
+};
 let refreshTimer;
 onMounted(() => {
     if (props.admin) refreshAdminWorkspace();
-    else if (!workspace.value?.nodes) refreshMemberWorkspace();
-    refreshTimer = setInterval(refresh, 60000);
+    else if (!workspace.value?.nodes || !workspace.value.credentialsReady) refreshMemberWorkspace();
+    else autoRefresh();
+    refreshTimer = setInterval(autoRefresh, WORKSPACE_REFRESH_MS);
+    document.addEventListener('visibilitychange', autoRefresh);
 });
-onUnmounted(() => clearInterval(refreshTimer));
+onUnmounted(() => {
+    clearInterval(refreshTimer);
+    document.removeEventListener('visibilitychange', autoRefresh);
+});
 watch(() => route.path, () => { notice.value = ''; search.value = ''; manageMembers.value = false; showQR.value = false; qrUrl.value = ''; });
 watch(showQR, (shown) => { if (!shown) qrUrl.value = ''; });
 
 async function copy(value) {
-    if (!active.value || !value) return;
+    if (!canImport.value || !value) return;
     try { await navigator.clipboard.writeText(value); notice.value = '已添加到剪贴板'; }
     catch { notice.value = '复制失败，请检查浏览器剪贴板权限。'; }
 }
 function qrcode(url, title) {
-    if (!active.value || !url) return;
+    if (!canImport.value || !url) return;
     qrUrl.value = url; qrTitle.value = title; showQR.value = true;
 }
 </script>
@@ -99,7 +110,7 @@ function qrcode(url, title) {
                         <div class="flex flex-wrap items-center gap-2">
                             <h1 class="text-2xl font-bold text-gray-900 dark:text-white">仪表盘</h1>
                             <span class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold" :class="active && !workspace.error ? 'bg-red-50 text-red-700 border-red-200/80 dark:bg-red-500/10 dark:text-red-300' : 'bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-500/10 dark:text-amber-300'">
-                                <span class="h-1.5 w-1.5 rounded-full bg-current"></span>{{ workspace.error ? '同步异常' : active ? '订阅正常' : '订阅暂停' }}
+                                <span class="h-1.5 w-1.5 rounded-full bg-current"></span>{{ workspace.error ? '离线快照' : loading ? '后台同步中' : active ? '订阅正常' : '订阅暂停' }}
                             </span>
                             <span v-if="admin" data-testid="admin-role-badge" class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600 dark:bg-white/10 dark:text-gray-300">管理员</span>
                         </div>
@@ -152,7 +163,7 @@ function qrcode(url, title) {
                     </section>
                 </div>
                 <div class="lg:col-span-1 space-y-6">
-                    <RightPanel :managed-subscription="workspace.subscription" :managed-active="active" @qrcode="qrcode" />
+                    <RightPanel managed-mode :managed-subscription="workspace.subscription" :managed-active="canImport" :managed-loading="loading" @qrcode="qrcode" />
                 </div>
             </div>
             <SwiftAccounts v-if="admin && manageMembers" admin />
@@ -167,7 +178,7 @@ function qrcode(url, title) {
             </section>
             <div v-if="matching" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 <SubscriptionCard :misub="source" read-only>
-                    <template #managed-actions><div class="mt-3 flex flex-wrap gap-2"><button :class="button" :disabled="!active" @click="copy(workspace.subscription)">复制订阅链接</button><button :class="button" :disabled="!active" @click="qrcode(workspace.subscription, '个人订阅')">二维码</button></div></template>
+                    <template #managed-actions><div class="mt-3 flex flex-wrap gap-2"><CopyButton variant="outline" :value="canImport ? workspace.subscription : ''" :disabled="!canImport" label="复制订阅链接" /><button :class="button" :disabled="!canImport" @click="qrcode(workspace.subscription, '个人订阅')">二维码</button></div></template>
                 </SubscriptionCard>
             </div>
             <EmptyState v-else :total-count="1" :filtered-count="0" @reset="search = ''" />
@@ -189,7 +200,7 @@ function qrcode(url, title) {
             </section>
             <div v-if="filteredNodes.length" class="grid gap-4" :class="viewMode === 'card' ? 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3' : 'grid-cols-1'">
                 <ManualNodeCard v-for="node in filteredNodes" :key="node.id" :node="node" read-only>
-                    <template #managed-actions><button class="shrink-0 rounded-lg px-2 py-2 text-xs font-medium text-primary-600 hover:bg-red-50 dark:hover:bg-red-500/10" :disabled="!active" @click="copy(node.clash)">复制 Clash 节点配置</button></template>
+                    <template #managed-actions><CopyButton variant="soft" size="sm" label="复制配置" title="复制 Clash 节点配置" :value="canImport ? node.clash : ''" :disabled="!canImport" /></template>
                 </ManualNodeCard>
             </div>
             <EmptyState v-else-if="!loading && !workspace.error" :total-count="nodes.length" :filtered-count="0" @reset="search = ''" @refresh="refresh" />
@@ -203,12 +214,12 @@ function qrcode(url, title) {
                 <input v-model="search" aria-label="搜索订阅组" placeholder="搜索名称、备注或 ID" class="mt-4 w-full rounded-lg border border-gray-200 bg-transparent px-3 py-2.5 text-sm dark:border-white/10">
             </section>
             <div v-if="matching" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                <ProfileCard :profile="profile" read-only @open-copy="copy(workspace.subscription)" @preview="router.push('/dashboard/nodes')" @qrcode="qrcode(workspace.subscription, profile.name)" />
-                <RightPanel :managed-subscription="workspace.subscription" :managed-active="active" @qrcode="qrcode" />
+                <ProfileCard :profile="profile" :can-copy="canImport" read-only @open-copy="copy(workspace.subscription)" @preview="router.push('/dashboard/nodes')" @qrcode="qrcode(workspace.subscription, profile.name)" />
+                <RightPanel managed-mode :managed-subscription="workspace.subscription" :managed-active="canImport" :managed-loading="loading" @qrcode="qrcode" />
             </div>
             <EmptyState v-else :total-count="1" :filtered-count="0" @reset="search = ''" />
         </template>
-        <p v-if="loading && user" role="status" class="text-sm text-gray-500">正在同步个人订阅节点…</p>
+        <p v-if="loading && user" role="status" class="text-sm text-gray-500">正在后台更新；当前显示最近一次同步结果。</p>
         <p v-if="workspace?.error && user" role="alert" class="text-sm text-red-600">{{ workspace.error }} <button class="underline" @click="refresh">重试</button></p>
         <p v-if="notice" class="text-sm text-gray-500" role="status">{{ notice }}</p>
         <QRCodeModal v-if="showQR" v-model:show="showQR" :url="qrUrl" :title="qrTitle" />

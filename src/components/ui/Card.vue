@@ -48,7 +48,7 @@
         return 'unknown';
     };
 
-    const protocol = computed(() => getProtocol(props.misub.url));
+    const protocol = computed(() => props.readOnly ? 'https' : getProtocol(props.misub.url));
 
     // 暂停自动刷新：只在节点持久化开启时才有意义——
     // 未启用持久化时没有 D1 快照，徽标会误导用户。
