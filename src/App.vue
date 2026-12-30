@@ -200,8 +200,8 @@
             document.title = shouldHidePublicBranding.value
                 ? rawTitle || document.title || ''
                 : rawTitle
-                  ? `${rawTitle} - Swallow Cloud`
-                  : 'Swallow Cloud';
+                  ? `${rawTitle} - Swift Cloud`
+                  : 'Swift Cloud';
         },
         { immediate: true }
     );

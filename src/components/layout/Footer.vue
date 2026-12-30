@@ -29,7 +29,7 @@
                         rel="noopener noreferrer"
                         class="font-semibold text-indigo-600/80 dark:text-indigo-400/80 hover:underline"
                     >
-                        Swallow Cloud </a
+                        Swift Cloud </a
                     >. All Rights Reserved.
                 </template>
                 <template v-else> Copyright © {{ currentYear }}. All Rights Reserved. </template>

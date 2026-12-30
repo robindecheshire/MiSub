@@ -6,7 +6,7 @@
 import { DEFAULT_SUBCONVERTER_BACKEND } from './subconverter-backends.js';
 
 export const DEFAULT_SETTINGS = {
-    FileName: 'Swallow Cloud',
+    FileName: 'Swift Cloud',
     mytoken: 'auto',
     profileToken: 'profiles',
     defaultLocale: 'zh-CN',

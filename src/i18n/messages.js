@@ -1,7 +1,7 @@
 export const messages = {
     'zh-CN': {
         app: {
-            name: 'Swallow Cloud',
+            name: 'Swift Cloud',
             home: '首页',
             language: '语言',
         },
@@ -1884,7 +1884,7 @@ export const messages = {
     },
     'en-US': {
         app: {
-            name: 'Swallow Cloud',
+            name: 'Swift Cloud',
             home: 'Home',
             language: 'Language',
         },

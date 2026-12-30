@@ -35,7 +35,7 @@
                 :width="iconSize"
                 :height="iconSize"
                 :src="logoUrl"
-                alt="Swallow Cloud"
+                alt="Swift Cloud"
                 @error="logoFailed = true"
             />
             <svg
@@ -54,6 +54,6 @@
                 <path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
             </svg>
         </div>
-        <span class="nav-brand-text" :class="textSizeClass">Swallow Cloud</span>
+        <span class="nav-brand-text" :class="textSizeClass">Swift Cloud</span>
     </router-link>
 </template>
