@@ -116,7 +116,7 @@ router.onError((error) => {
 router.beforeEach((to) => {
     if (typeof document !== 'undefined') {
         const title = translateRouteTitle(to, t);
-        document.title = title ? `${title} - MISUB` : 'MISUB';
+        document.title = title ? `${title} - Swallow Cloud` : 'Swallow Cloud';
     }
 
     if (!to.meta.requiresAuth) return true;
