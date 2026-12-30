@@ -68,13 +68,9 @@ async function request(change=null){
 </script>
 
 <template>
-  <div>
-  <div class="portal" :class="{personal:!admin}">
-  <section v-if="!admin" class="info bg-white dark:bg-gray-900">
-    <div class="flex items-center gap-2 font-semibold text-red-600 dark:text-red-400">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9h6l11-5v16L9 15H3zM9 9v6M5 15l2 6h4l-2-6"/></svg>
-      使用公告
-    </div>
+  <div class="space-y-6">
+  <details v-if="!admin" class="info misub-radius-lg border border-gray-100/80 bg-white/85 p-4 shadow-sm sm:p-5 dark:border-white/10 dark:bg-gray-900/75">
+    <summary class="cursor-pointer font-semibold text-primary-600 dark:text-primary-400">使用公告</summary>
     <h1>欢迎使用 Swift Cloud</h1>
     <p>首次使用时，粘贴收到的个人订阅链接，再选择已安装的客户端。已有订阅的设备只需刷新配置。</p>
     <h3>线路与流量</h3>
@@ -86,12 +82,11 @@ async function request(change=null){
       <li>请勿用于扫描、群发或其他滥用行为。大文件同步前，请留意剩余额度。</li>
       <li>若连接异常，先刷新订阅并检查设备时间，再尝试同地区的其他线路。</li>
     </ul>
-  </section>
-  <section class="sc rounded-3xl border border-gray-200 bg-white p-5 text-gray-900 shadow-sm sm:p-7 dark:border-gray-700 dark:bg-gray-900 dark:text-white" :class="admin?'':'w-full'">
+  </details>
+  <section class="sc misub-radius-lg border border-gray-100/80 bg-white/85 p-4 text-gray-900 shadow-sm sm:p-5 dark:border-white/10 dark:bg-gray-900/75 dark:text-white">
     <div class="line">
       <div>
-        <small class="font-bold tracking-widest text-red-500">SWIFT CLOUD</small>
-        <h2 class="mt-1 text-xl font-bold">{{admin?'共享用户管理':'我的订阅'}}</h2>
+        <h2 class="text-xl font-bold">{{admin?'共享用户管理':'我的订阅'}}</h2>
       </div>
       <RouterLink v-if="admin || !data" :to="admin?'/account':'/help'">{{admin?'个人订阅与导入':'使用教程'}} ↗</RouterLink>
     </div>
@@ -162,28 +157,25 @@ async function request(change=null){
     </template>
     <div role="status" class="mt-3">{{note}}</div>
   </section>
-  </div>
   <SwiftDownloads v-if="!admin" />
   </div>
 </template>
 
 <style scoped>
-.personal{display:grid;grid-template-columns:1.23fr 1fr;gap:24px;align-items:start}
-.info{font-size:15px;border:1px solid #8191ac30;border-radius:24px;padding:28px;line-height:1.8}
+.info{font-size:15px;line-height:1.8}
 .info h1{font-size:clamp(23px,3vw,31px);line-height:1.25;margin-top:26px;font-weight:750}
 .info h3{font-size:18px;font-weight:700;margin:22px 0 10px}
 .info ul{padding-left:1.2em;list-style:disc}
 .info li{margin-bottom:8px;opacity:.85}
-.info li::marker{color:#db2841}
+.info li::marker{color:var(--color-primary)}
 .regions,.summary{display:flex;flex-wrap:wrap;gap:8px}
 .regions span,.summary div{border-radius:12px;padding:7px 12px;background:#8191ac14}
 .summary{margin-top:20px}
 .summary div{flex:1;padding:16px;min-width:138px}
 .summary strong{display:block;font-size:21px;margin-top:6px}
-.ring{width:165px;aspect-ratio:1;margin:18px auto;padding:14px;border-radius:50%;background:conic-gradient(#db2841 var(--balance),#aab4ce42 0)}
+.ring{width:165px;aspect-ratio:1;margin:18px auto;padding:14px;border-radius:50%;background:conic-gradient(var(--color-primary) var(--balance),#aab4ce42 0)}
 .ring>div{height:100%;display:grid;place-content:center;text-align:center;border-radius:50%}
 .ring strong{font-size:22px;font-variant-numeric:tabular-nums}
-@media(max-width:880px){.personal{display:flex;flex-direction:column-reverse;gap:16px}.info{padding:20px;width:100%}}
 
 .sc{font-size:14px;overflow-wrap:anywhere}
 .line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -193,6 +185,11 @@ input,button{max-width:100%;min-width:0;border:1px solid #9398a659;padding:10px 
 button{cursor:pointer;transition:background .18s}
 button:hover{background:#8882}
 button:disabled{opacity:.55;cursor:default}
-button.primary{background:#d61c35;color:white;border-color:transparent}
-button.primary:hover{background:#b91128}
+progress{appearance:none;border:0;border-radius:999px;overflow:hidden;color:var(--color-primary);background:var(--color-gray-200)}
+:global(.dark) progress{background:var(--color-gray-700)}
+progress::-webkit-progress-bar{background:transparent}
+progress::-webkit-progress-value{background:var(--color-primary)}
+progress::-moz-progress-bar{background:var(--color-primary)}
+button.primary{background:var(--color-primary);color:white;border-color:transparent}
+button.primary:hover{background:var(--color-primary-700)}
 </style>

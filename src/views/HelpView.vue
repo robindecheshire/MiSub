@@ -2,8 +2,8 @@
     import SwiftDownloads from '../components/SwiftDownloads.vue';
     const stats = [
         { label: '节点地区', value: '3 地', note: '日本 / 美国 / 新加坡', color: '#e11d2e', icon: '◎' },
-        { label: '线路数量', value: '8 条', note: '每人完整线路', color: '#22c55e', icon: '≡' },
-        { label: '月流量', value: '按账户', note: '三地共享计量', color: '#0ea5e9', icon: '◐' },
+        { label: '线路数量', value: '8 条', note: '每人完整线路', color: 'var(--color-orange-700)', icon: '≡' },
+        { label: '月流量', value: '按账户', note: '三地共享计量', color: 'var(--color-amber-700)', icon: '◐' },
         { label: '导入格式', value: '4 种', note: 'Clash / V2Ray / Shadowrocket / Surge', color: '#f97316', icon: '▣' },
     ];
     const clients = [

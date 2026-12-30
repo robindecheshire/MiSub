@@ -1,7 +1,10 @@
 <script setup>
+    import { computed } from 'vue';
+    import { useRoute } from 'vue-router';
     import BaseIcon from '../ui/BaseIcon.vue';
     import ThemeToggle from '../features/ThemeToggle.vue';
     import LoginEntryButton from './LoginEntryButton.vue';
+    import ExternalRepoButton from './ExternalRepoButton.vue';
     import LanguageSwitcher from './LanguageSwitcher.vue';
     import { NAV_ICONS } from '../../constants/navigation.js';
     import { useI18n } from '../../i18n/index.js';
@@ -42,7 +45,34 @@
     });
 
     const emit = defineEmits(['openSettings', 'toggleLayout', 'logout']);
+    const route = useRoute();
     const { t } = useI18n();
+    const showPublicFeedback = computed(
+        () => !props.isLoggedIn && (route.name === 'Home' || route.name === 'Explore')
+    );
+    const canShowExplore = computed(() => props.showExplore);
+    const isExploreActive = computed(() => route.path === '/explore');
+    const exploreBtnClass = computed(() => {
+        const classes = buildBtnClass('neutral');
+        if (isExploreActive.value) {
+            classes.push(
+                'bg-primary-50',
+                'text-primary-600',
+                'dark:bg-primary-900/20',
+                'dark:text-primary-400',
+                'ring-1',
+                'ring-primary-400/40'
+            );
+        }
+        return classes;
+    });
+
+    function handlePublicFeedback() {
+        if (typeof window !== 'undefined') {
+            window.dispatchEvent(new CustomEvent('open-guestbook'));
+        }
+    }
+
     function buildBtnClass(type) {
         const base = ['nav-action-btn', props.roundedClass];
 
@@ -60,6 +90,26 @@
 
 <template>
     <div class="flex items-center gap-2">
+        <router-link
+            v-if="canShowExplore"
+            to="/explore"
+            :class="exploreBtnClass"
+            :title="t('nav.explore')"
+            :aria-label="t('nav.explore')"
+        >
+            <BaseIcon :path="NAV_ICONS.explore" className="h-5 w-5" />
+        </router-link>
+
+        <button
+            v-if="showPublicFeedback"
+            @click="handlePublicFeedback"
+            :class="buildBtnClass('neutral')"
+            :title="t('nav.feedback')"
+            :aria-label="t('nav.feedback')"
+        >
+            <BaseIcon :path="NAV_ICONS.feedback" className="h-5 w-5" />
+        </button>
+
         <LanguageSwitcher />
 
         <ThemeToggle />
@@ -78,6 +128,15 @@
             </button>
 
             <button
+                @click="emit('toggleLayout')"
+                :class="buildBtnClass('neutral')"
+                :title="t('actions.toggleLayout')"
+                :aria-label="t('actions.toggleLayout')"
+            >
+                <BaseIcon :path="NAV_ICONS.layout" className="h-5 w-5" />
+            </button>
+
+            <button
                 @click="emit('logout')"
                 :class="buildBtnClass('danger')"
                 :title="t('actions.logout')"
@@ -88,7 +147,7 @@
         </template>
 
         <template v-else>
-
+            <ExternalRepoButton v-if="!hideExternalRepo" :class-name="buildBtnClass('neutral')" />
 
             <LoginEntryButton v-if="showLoginButton" />
         </template>

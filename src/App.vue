@@ -23,6 +23,10 @@
     const NotFound = defineAsyncComponent(() => import('./views/NotFound.vue'));
     const Toast = defineAsyncComponent(() => import('./components/ui/Toast.vue'));
     const Footer = defineAsyncComponent(() => import('./components/layout/Footer.vue'));
+    const Dashboard = defineAsyncComponent(
+        () => import('./components/features/Dashboard/Dashboard.vue')
+    );
+    const SwiftAccounts = defineAsyncComponent(() => import('./components/SwiftAccounts.vue'));
     const Header = defineAsyncComponent(() => import('./components/layout/Header.vue'));
     const SavePrompt = defineAsyncComponent(() => import('./components/ui/SavePrompt.vue'));
     const ScrollToTop = defineAsyncComponent(() => import('./components/ui/ScrollToTop.vue'));
@@ -94,7 +98,7 @@
         loginPath: loginPath.value,
     }));
 
-    const showModernNavBar = computed(() => isLoggedIn.value);
+    const showModernNavBar = computed(() => isLoggedIn.value && layoutMode.value === 'modern');
     const shouldHidePublicBranding = computed(() => {
         if (isLoggedIn.value || !isPublicRoute.value) return false;
         return (
@@ -409,7 +413,7 @@
                     @discard="handleDiscard"
                 />
 
-                <router-view v-slot="{ Component }">
+                <router-view v-if="layoutMode === 'modern' || isPublicRoute" v-slot="{ Component }">
                     <transition name="fade" mode="out-in">
                         <RouteErrorBoundary :reset-key="route.fullPath">
                             <component :is="Component" />
@@ -417,7 +421,8 @@
                     </transition>
                 </router-view>
 
-
+                <Dashboard v-else />
+                <SwiftAccounts v-if="route.path === '/dashboard'" class="mt-6" admin />
             </template>
 
             <!-- PUBLIC ROUTE VIEW (Not logged in, but isPublic) -->
