@@ -316,12 +316,12 @@ export async function handleDataRequest(env, context = null) {
                 console.error('[Migration] Failed to persist migrated profile IDs:', err)
             );
         }
-        const config = {
+        const config = migrateSwiftBrand({
             ...defaultSettings,
             ...settings,
             storageType,
             isDefaultPassword: await isUsingDefaultPassword(env),
-        };
+        });
 
         // D1 节点持久化：订阅列表的 nodeCount/userInfo 以快照为准，
         // 同时借这次管理端访问做一次到期检查（免费版 Worker 没有可靠定时）。
