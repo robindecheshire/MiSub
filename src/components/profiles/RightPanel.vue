@@ -22,6 +22,8 @@
     const formats = ['universal', 'Clash', 'Shadowrocket', 'Surge'];
     const selectedFormat = ref('universal');
     const selectedId = ref('default');
+    const openImport = ref('');
+    const copyImportLink = async (url) => { await navigator.clipboard.writeText(url); openImport.value = ''; };
 
     const formatLabel = (format) => {
         if (format === 'universal') return t('dashboard.linkCard.universalFormat');
@@ -133,15 +135,15 @@
         const surgeUrl = `${base}?surge`;
         return [
             {
-                name: '一键导入 Clash',
+                name: 'Clash 订阅链接', copyLabel: '复制 Clash 订阅链接', copyUrl: clashUrl,
                 href: `clash://install-config?url=${encodeURIComponent(clashUrl)}&name=${encodeURIComponent('Swift Cloud')}`,
             },
             {
-                name: '一键导入 Shadowrocket',
+                name: 'Shadowrocket 订阅链接', copyLabel: '复制 Shadowrocket 订阅链接', copyUrl: srUrl,
                 href: `shadowrocket://add/sub://${btoa(srUrl)}?remark=${encodeURIComponent('Swift Cloud')}`,
             },
             {
-                name: '一键导入 Surge',
+                name: 'Surge 订阅链接', copyLabel: '复制 Surge 订阅链接', copyUrl: surgeUrl,
                 href: `surge:///install-config?url=${encodeURIComponent(surgeUrl)}`,
             },
         ];
@@ -314,15 +316,28 @@
                 </div>
             </div>
 
-            <div v-if="isLinkValid" class="mt-3 grid grid-cols-1 gap-2 list-item-animation" style="--delay-index: 5">
-                <a
-                    v-for="item in importLinks"
-                    :key="item.name"
-                    :href="item.href"
-                    class="flex min-h-11 items-center justify-center rounded-full bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-primary-500/30 transition-colors hover:bg-primary-700"
-                >
-                    {{ item.name }}
-                </a>
+            <div v-if="isLinkValid" class="mt-3 list-item-animation" style="--delay-index: 5">
+                <div class="mb-2 flex items-center justify-between">
+                    <span class="text-sm font-semibold text-red-600">⚡ 便捷导入</span>
+                    <a href="/help" class="text-xs text-red-600 hover:underline">点我前往教程</a>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div v-for="item in importLinks" :key="item.name" class="relative">
+                        <button
+                            @click="openImport = openImport === item.name ? '' : item.name"
+                            class="flex min-h-11 w-full items-center justify-center gap-1 rounded-full bg-gradient-to-r from-red-500 to-orange-500 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-90"
+                        >
+                            {{ item.name }} ▾
+                        </button>
+                        <div
+                            v-if="openImport === item.name"
+                            class="absolute left-0 top-full z-20 mt-1 w-56 rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-white/10 dark:bg-gray-800"
+                        >
+                            <a :href="item.href" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-200 dark:hover:bg-white/5">一键导入 {{ item.name.replace(' 订阅链接', '') }} 配置</a>
+                            <button @click="copyImportLink(item.copyUrl)" class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-200 dark:hover:bg-white/5">{{ item.copyLabel }}</button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <p
