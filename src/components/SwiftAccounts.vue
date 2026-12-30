@@ -1,4 +1,7 @@
 <script setup>
+import SwiftLink from './SwiftLink.vue'
+import {loadAdminLink} from '../lib/adminLink.js'
+const resolveLink = account => loadAdminLink(host,token,account)
 import SwiftImport from './SwiftImport.vue'
 import SwiftDownloads from './SwiftDownloads.vue'
 const remaining = u => Math.max(0,u.total-u.up-u.down)
@@ -93,6 +96,11 @@ async function request(change=null){
       </div>
     </form>
     <template v-else>
+      <section v-if="admin" class="mt-5 rounded-2xl border border-gray-200 p-4 dark:border-gray-700">
+        <strong>SC-Meter · 个人订阅</strong>
+        <p>手机和电脑共用额度。东京 500 GB，俄勒冈和新加坡各 100 GB。</p>
+        <SwiftLink account="personal" :load-link="resolveLink" />
+      </section>
       <div v-if="admin" class="summary">
         <div>共享用户<strong>{{data.users.length}} 人</strong></div>
         <div>本月合计使用<strong>{{size(data.users.reduce((n,u)=>n+u.up+u.down,0))}}</strong></div>
@@ -131,6 +139,7 @@ async function request(change=null){
             <button type="button" :disabled="busy" @click="draft=null;request()">取消</button>
           </form>
           <button v-else :disabled="busy||!!draft" @click="draft={...u}">管理 · {{u.gb}} GB/月</button>
+          <SwiftLink v-if="u.enabled && u.total" :account="u.id" :load-link="resolveLink" />
         </template>
         <SwiftImport v-else-if="status(u)==='正常'" :url="host+'/s/'+token" />
         <p v-else>{{u.total?'本月额度已用完，重置后可继续使用。':'订阅已暂停，暂时无法导入。'}}</p>
