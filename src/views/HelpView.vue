@@ -1,9 +1,10 @@
 <script setup>
+    import SwiftDownloads from '../components/SwiftDownloads.vue';
     const stats = [
         { label: '节点地区', value: '3 地', note: '日本 / 美国 / 新加坡', color: '#e11d2e', icon: '◎' },
         { label: '线路数量', value: '8 条', note: '每人完整线路', color: '#22c55e', icon: '≡' },
         { label: '月流量', value: '按账户', note: '三地共享计量', color: '#0ea5e9', icon: '◐' },
-        { label: '支持客户端', value: '3 种', note: 'Clash / Shadowrocket / Surge', color: '#f97316', icon: '▣' },
+        { label: '导入格式', value: '4 种', note: 'Clash / V2Ray / Shadowrocket / Surge', color: '#f97316', icon: '▣' },
     ];
     const clients = [
         {
@@ -13,6 +14,14 @@
                 'Clash Verge：左侧「订阅」→ 粘贴链接 → 导入',
                 '在「代理」里选一个节点，开启系统代理即可',
                 '更新订阅：订阅卡片上点刷新按钮',
+            ],
+        },
+        {
+            name: 'V2Ray（v2rayN / v2rayNG）',
+            steps: [
+                '在便捷导入中选择 V2Ray。Android 可选择一键导入 v2rayNG。',
+                '使用 v2rayN 时，复制 V2Ray 链接，在「订阅分组」中新增分组并粘贴地址。',
+                '保存后更新订阅，选择线路。如客户端无法识别某种协议，请使用支持该协议的版本。',
             ],
         },
         {
@@ -57,7 +66,7 @@
         </div>
         <h1 class="mt-8 text-2xl font-bold text-gray-900 dark:text-white">使用教程</h1>
         <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-            Swift Cloud 仅供朋友同事使用。订阅链接每人独立，请勿转发；链接泄露或失效请直接联系管理员重置。
+            订阅仅限本人使用，请妥善保管链接。更换设备时可以使用原链接重新导入。
         </p>
 
         <section
@@ -69,6 +78,7 @@
             </p>
         </section>
 
+        <SwiftDownloads />
         <section v-for="client in clients" :key="client.name" class="mt-8">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{{ client.name }}</h2>
             <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">

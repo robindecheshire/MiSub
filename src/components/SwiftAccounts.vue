@@ -1,5 +1,6 @@
 <script setup>
 import SwiftImport from './SwiftImport.vue'
+import SwiftDownloads from './SwiftDownloads.vue'
 const remaining = u => Math.max(0,u.total-u.up-u.down)
 const pct = u => u.total ? 100*remaining(u)/u.total : 0
 import { ref, onBeforeUnmount } from 'vue'
@@ -57,6 +58,7 @@ async function request(change=null){
 </script>
 
 <template>
+  <div>
   <div class="portal" :class="{personal:!admin}">
   <section v-if="!admin" class="info bg-white dark:bg-gray-900">
     <div class="flex items-center gap-2 font-semibold text-red-600 dark:text-red-400">
@@ -70,7 +72,7 @@ async function request(change=null){
     <p>所有地区和设备共用你的月额度，上传和下载都计入用量。每月 1 日北京时间 08:00 重置，用完后暂停至下次重置。</p>
     <h3>注意事项</h3>
     <ul>
-      <li>仅供受邀的朋友和同事本人使用。请勿转发、转售或公开订阅链接，也不要把链接粘贴到第三方转换网站。</li>
+      <li>订阅仅限本人使用。请勿转发、转售或公开订阅链接，也不要把链接粘贴到第三方转换网站。</li>
       <li>请勿用于扫描、群发或其他滥用行为。大文件同步前，请留意剩余额度。</li>
       <li>若连接异常，先刷新订阅并检查设备时间，再尝试同地区的其他线路。</li>
     </ul>
@@ -129,6 +131,8 @@ async function request(change=null){
     </template>
     <div role="status" class="mt-3">{{note}}</div>
   </section>
+  </div>
+  <SwiftDownloads v-if="!admin" />
   </div>
 </template>
 

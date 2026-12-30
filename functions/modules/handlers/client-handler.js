@@ -113,56 +113,6 @@ const DEFAULT_CLIENTS = [
         version: null,
     },
     {
-        id: 'hiddify',
-        name: 'Hiddify',
-        icon: '/icons/clients/hiddify.svg',
-        description: '新一代通用客户端，支持 Sing-box 核心，全平台兼容。',
-        platforms: ['windows', 'macos', 'linux', 'android', 'ios'],
-        url: 'https://github.com/hiddify/hiddify-next/releases',
-        repo: 'hiddify/hiddify-next',
-        version: null,
-    },
-    {
-        id: 'nekobox',
-        name: 'NekoBox',
-        icon: '/icons/clients/nekobox.svg',
-        description: '功能丰富的全能代理客户端，支持 Sing-box 和 Xray 核心。',
-        platforms: ['android', 'windows'],
-        url: 'https://github.com/MatsuriDayo/NekoBoxForAndroid/releases',
-        repo: 'MatsuriDayo/NekoBoxForAndroid',
-        version: null,
-    },
-    {
-        id: 'stash',
-        name: 'Stash',
-        icon: '/icons/clients/stash.svg',
-        description: 'iOS 平台上强大的基于规则的代理实用工具，支持多种协议。',
-        platforms: ['ios', 'macos'],
-        url: 'https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349',
-        repo: null,
-        version: null,
-    },
-    {
-        id: 'loon',
-        name: 'Loon',
-        icon: '/icons/clients/loon.svg',
-        description: 'iOS 平台功能强大的网络工具，界面简洁优雅，支持插件扩展。',
-        platforms: ['ios', 'macos'],
-        url: 'https://apps.apple.com/us/app/loon/id1373567447',
-        repo: null,
-        version: null,
-    },
-    {
-        id: 'egern',
-        name: 'Egern',
-        icon: '/icons/clients/egern.svg',
-        description: 'iOS 平台的规则代理客户端，支持通过订阅链接快速导入配置。',
-        platforms: ['ios'],
-        url: 'https://apps.apple.com/us/app/egern/id1616105820',
-        repo: null,
-        version: null,
-    },
-    {
         id: 'surge',
         name: 'Surge',
         icon: '/icons/clients/surge.svg',
@@ -178,8 +128,8 @@ const DEFAULT_CLIENTS = [
         icon: '/icons/clients/flclash.svg',
         description: '基于 Flutter 开发的多平台 Clash 客户端，界面美观流畅。',
         platforms: ['windows', 'linux', 'android'],
-        url: 'https://github.com/chen08209/FlClash/releases',
-        repo: 'chen08209/FlClash',
+        url: 'https://github.com/concord-net/FlClash/releases',
+        repo: 'concord-net/FlClash',
         version: null,
     },
     {
@@ -190,36 +140,6 @@ const DEFAULT_CLIENTS = [
         platforms: ['windows', 'macos', 'linux', 'android', 'ios'],
         url: 'https://github.com/KaringX/clashmi/releases',
         repo: 'KaringX/clashmi',
-        version: null,
-    },
-    {
-        id: 'flyclash',
-        name: 'FlyClash',
-        icon: '/icons/clients/flyclash.svg',
-        description: '基于 ClashMeta 内核的轻量级客户端，专注于速度和稳定性。',
-        platforms: ['windows', 'android'],
-        url: 'https://github.com/GtxFury/FlyClash/releases',
-        repo: 'GtxFury/FlyClash',
-        version: null,
-    },
-    {
-        id: 'karing',
-        name: 'Karing',
-        icon: '/icons/clients/karing.svg',
-        description: '简单的兼容 Clash/V2ray/Sing-box 的全平台客户端。',
-        platforms: ['windows', 'macos', 'linux', 'android', 'ios'],
-        url: 'https://github.com/KaringX/karing/releases',
-        repo: 'KaringX/karing',
-        version: null,
-    },
-    {
-        id: 'quantumultx',
-        name: 'Quantumult X',
-        icon: '/icons/clients/quantumultx.svg',
-        description: 'iOS 平台功能强大的网络工具，界面精美，支持脚本。',
-        platforms: ['ios'],
-        url: 'https://apps.apple.com/us/app/quantumult-x/id1443988620',
-        repo: null,
         version: null,
     },
     {
@@ -350,7 +270,7 @@ export async function handleClientRequest(request, env) {
             }
 
             let clients =
-                (await kv.get(KV_KEY_CLIENTS).then((r) => (r ? JSON.parse(r) : null))) || [];
+                (await kv.get(KV_KEY_CLIENTS).then((r) => (r ? JSON.parse(r) : null))) || DEFAULT_CLIENTS.slice();
 
             if (Array.isArray(body)) {
                 clients = body;
@@ -383,7 +303,7 @@ export async function handleClientRequest(request, env) {
             }
 
             let clients =
-                (await kv.get(KV_KEY_CLIENTS).then((r) => (r ? JSON.parse(r) : null))) || [];
+                (await kv.get(KV_KEY_CLIENTS).then((r) => (r ? JSON.parse(r) : null))) || DEFAULT_CLIENTS.slice();
             const originalLength = clients.length;
             clients = clients.filter((c) => c.id !== id);
 
