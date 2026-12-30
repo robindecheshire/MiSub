@@ -2,14 +2,14 @@
     const stats = [
         { label: '节点地区', value: '3 地', note: '日本 / 美国 / 新加坡', color: '#e11d2e', icon: '◎' },
         { label: '线路数量', value: '8 条', note: '每人完整线路', color: '#22c55e', icon: '≡' },
-        { label: '月流量', value: '200 GB', note: '三地共享计量', color: '#0ea5e9', icon: '◐' },
+        { label: '月流量', value: '按账户', note: '三地共享计量', color: '#0ea5e9', icon: '◐' },
         { label: '支持客户端', value: '3 种', note: 'Clash / Shadowrocket / Surge', color: '#f97316', icon: '▣' },
     ];
     const clients = [
         {
             name: 'Clash（Windows / macOS / Android）',
             steps: [
-                '复制管理员发给你的订阅链接，或在面板里点「一键导入 Clash」',
+                '复制管理员发给你的订阅链接，或在面板里点「Clash → 一键导入 Clash」',
                 'Clash Verge：左侧「订阅」→ 粘贴链接 → 导入',
                 '在「代理」里选一个节点，开启系统代理即可',
                 '更新订阅：订阅卡片上点刷新按钮',
@@ -18,7 +18,7 @@
         {
             name: 'Shadowrocket（iOS）',
             steps: [
-                '复制订阅链接，或在面板里点「一键导入 Shadowrocket」',
+                '复制订阅链接，或在面板里点「Shadowrocket → 一键导入 Shadowrocket」',
                 '打开 Shadowrocket，右上角 + → 类型选 Subscribe → 粘贴链接 → 完成',
                 '选中订阅里的节点，打开顶部开关',
                 '更新订阅：左滑订阅 → 更新',
@@ -27,7 +27,7 @@
         {
             name: 'Surge（iOS / macOS）',
             steps: [
-                '复制订阅链接，或在面板里点「一键导入 Surge」',
+                '复制订阅链接，或在面板里点「Surge → 一键导入 Surge」',
                 'Surge 首页「从 URL 下载配置」→ 粘贴链接',
                 '选中配置后开启开关',
             ],
@@ -81,8 +81,8 @@
             <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
                 <li>导入后没节点：先更新一次订阅，还不行就找管理员。</li>
                 <li>某个节点连不上：换同地区的另一条线路，节点会不定期维护。</li>
-                <li>流量和到期：客户端订阅信息里可查看已用流量与到期日。</li>
-                <li>不要把订阅链接分享给别人，多地同时使用会被提醒，严重会停用。</li>
+                <li>流量查询：在「我的订阅」查看本月已用和剩余额度。</li>
+                <li>不要把订阅链接分享给别人，请妥善保管。</li>
             </ul>
         </section>
     </main>

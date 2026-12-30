@@ -1,10 +1,13 @@
 <script setup>
+import SwiftImport from './SwiftImport.vue'
+const remaining = u => Math.max(0,u.total-u.up-u.down)
+const pct = u => u.total ? 100*remaining(u)/u.total : 0
 import { ref, onBeforeUnmount } from 'vue'
 const props = defineProps({admin:Boolean})
 const host = 'https://x8v3kn7q2mf9wr6j4t.294815.xyz:9446'
 const input = ref(''), data = ref(null), busy = ref(false), note = ref(''), draft = ref(null)
 let token = '', timer
-const size = n => n === 0 ? '0 B' : n < 1e6 ? Math.ceil(n/1000)+' KB' : n < 1e9 ? (n/1e6).toFixed(2)+' MB' : +(n/1e9).toFixed(2)+' GB'
+const size = n => n === 0 ? '0 B' : n < 1e6 ? Math.ceil(n/1000)+' KB' : n < 1e9 ? (n/1e6).toFixed(2)+' MB' : Math.floor(n/1e7)/100+' GB'
 const status = u => !u.total ? '已暂停' : u.up+u.down>=u.total ? '已用完' : '正常'
 const pending = u => props.admin && (u.enabled ? u.gb*1e9 : 0)!==u.total
 function unlock(){
@@ -51,38 +54,48 @@ async function request(change=null){
     }catch{note.value='连接失败，请刷新核实最新状态'}
     finally{busy.value=false}
 }
-async function install(app){
-    const url=host+'/s/'+token
-    if(app==='复制链接'){
-        try{await navigator.clipboard.writeText(url);note.value='链接已复制，请勿转发'}
-        catch{note.value='浏览器未允许复制，请使用原订阅链接'}
-        return
-    }
-    location.href={
-        Clash:'clash://install-config?url='+encodeURIComponent(url+'?format=clash')+'&name=SC-Meter',
-        Shadowrocket:'shadowrocket://add/sub://'+btoa(url+'?format=shadowrocket')+'?remark=SC-Meter',
-        Surge:'surge:///install-config?url='+encodeURIComponent(url+'?format=surge')
-    }[app]
-}
 </script>
 
 <template>
-  <section class="sc rounded-3xl border border-gray-200 bg-white p-5 text-gray-900 shadow-sm sm:p-7 dark:border-gray-700 dark:bg-gray-900 dark:text-white" :class="admin?'':'mx-auto my-10 max-w-2xl'">
+  <div class="portal" :class="{personal:!admin}">
+  <section v-if="!admin" class="info bg-white dark:bg-gray-900">
+    <div class="flex items-center gap-2 font-semibold text-red-600 dark:text-red-400">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9h6l11-5v16L9 15H3zM9 9v6M5 15l2 6h4l-2-6"/></svg>
+      使用公告
+    </div>
+    <h1>欢迎使用 Swift Cloud</h1>
+    <p>首次使用时，粘贴收到的个人订阅链接，再选择已安装的客户端。已有订阅的设备只需刷新配置。</p>
+    <h3>线路与流量</h3>
+    <div class="regions"><span>东京 · 3</span><span>俄勒冈 · 2</span><span>新加坡 · 3</span></div>
+    <p>所有地区和设备共用你的月额度，上传和下载都计入用量。每月 1 日北京时间 08:00 重置，用完后暂停至下次重置。</p>
+    <h3>注意事项</h3>
+    <ul>
+      <li>仅供受邀的朋友和同事本人使用。请勿转发、转售或公开订阅链接，也不要把链接粘贴到第三方转换网站。</li>
+      <li>请勿用于扫描、群发或其他滥用行为。大文件同步前，请留意剩余额度。</li>
+      <li>若连接异常，先刷新订阅并检查设备时间，再尝试同地区的其他线路。</li>
+    </ul>
+  </section>
+  <section class="sc rounded-3xl border border-gray-200 bg-white p-5 text-gray-900 shadow-sm sm:p-7 dark:border-gray-700 dark:bg-gray-900 dark:text-white" :class="admin?'':'w-full'">
     <div class="line">
       <div>
         <small class="font-bold tracking-widest text-red-500">SWIFT CLOUD</small>
         <h2 class="mt-1 text-xl font-bold">{{admin?'共享用户管理':'我的订阅'}}</h2>
       </div>
-      <RouterLink :to="admin?'/account':'/help'">{{admin?'个人用量与导入':'使用教程'}} ↗</RouterLink>
+      <RouterLink v-if="admin || !data" :to="admin?'/account':'/help'">{{admin?'个人订阅与导入':'使用教程'}} ↗</RouterLink>
     </div>
     <form v-if="!data" @submit.prevent="unlock">
-      <p>{{admin?'输入独立管理密钥，管理三地共享额度。':'粘贴个人订阅链接，查询本月用量。请勿将链接分享给他人。'}}</p>
+      <p>{{admin?'使用独立管理密钥查看成员用量、修改备注和月额度，或暂停与恢复线路。':'输入专属 HTTPS 链接即可查看用量和导入配置，无需登录。'}}</p>
       <div class="line">
         <input v-model="input" type="password" autocomplete="off" required :placeholder="admin?'管理密钥':'https://…'" :aria-label="admin?'管理密钥':'订阅链接'" class="flex-1">
         <button class="primary" :disabled="busy">{{busy?'查询中…':admin?'解锁管理':'查看订阅'}}</button>
       </div>
     </form>
     <template v-else>
+      <div v-if="admin" class="summary">
+        <div>共享用户<strong>{{data.users.length}} 人</strong></div>
+        <div>本月合计使用<strong>{{size(data.users.reduce((n,u)=>n+u.up+u.down,0))}}</strong></div>
+        <div>生效额度合计<strong>{{size(data.users.reduce((n,u)=>n+u.total,0))}}</strong></div>
+      </div>
       <div class="line mt-4">
         <span>同步于 {{new Date(data.updated*1000).toLocaleTimeString()}}</span>
         <button :disabled="busy||!!draft" @click="request()">刷新</button>
@@ -93,9 +106,12 @@ async function install(app){
           <strong>{{admin?u.label:'本月用量'}} <small v-if="admin && u.label!==u.id">{{u.id}}</small></strong>
           <span>{{pending(u)?'同步中':status(u)}}</span>
         </div>
+        <div v-if="!admin && u.total" class="ring" :style="{'--balance':pct(u)+'%'}">
+          <div class="bg-white dark:bg-gray-900"><span>剩余流量</span><strong>{{size(remaining(u))}}</strong></div>
+        </div>
         <div class="my-3 text-2xl font-bold tabular-nums">{{size(u.up+u.down)}} <small v-if="u.total" class="text-sm font-normal">/ {{size(u.total)}}</small></div>
-        <progress v-if="u.total" :value="u.up+u.down" :max="u.total" class="block h-2 w-full accent-red-500" aria-label="本月流量"></progress>
-        <p>上传 {{size(u.up)}}　下载 {{size(u.down)}}　剩余 {{size(Math.max(0,u.total-u.up-u.down))}}</p>
+        <progress v-if="admin && u.total" :value="u.up+u.down" :max="u.total" class="block h-2 w-full accent-red-500" aria-label="本月流量"></progress>
+        <p>上传 {{size(u.up)}}　下载 {{size(u.down)}}<span v-if="admin">　剩余 {{size(remaining(u))}}</span></p>
         <template v-if="admin">
           <form v-if="draft?.id===u.id" @submit.prevent="request(draft)" class="line">
             <label>备注 <input required maxlength="32" v-model.trim="draft.label"></label>
@@ -106,17 +122,34 @@ async function install(app){
           </form>
           <button v-else :disabled="busy||!!draft" @click="draft={...u}">管理 · {{u.gb}} GB/月</button>
         </template>
-        <div v-else-if="u.total" class="line">
-          <button v-for="app in ['Clash','Shadowrocket','Surge','复制链接']" :key="app" :class="{primary:app==='Clash'}" @click="install(app)">{{app==='复制链接'?'':'导入 '}}{{app}}</button>
-        </div>
+        <SwiftImport v-else-if="status(u)==='正常'" :url="host+'/s/'+token" />
+        <p v-else>{{u.total?'本月额度已用完，重置后可继续使用。':'订阅已暂停，暂时无法导入。'}}</p>
       </article>
-      <p>东京、俄勒冈、新加坡共用额度。每月 1 日 UTC 00:00 重置。</p>
+      <p v-if="admin">每位成员的额度在三地共享，每月 1 日北京时间 08:00 重置。调整后请等待计量同步。</p>
     </template>
     <div role="status" class="mt-3">{{note}}</div>
   </section>
+  </div>
 </template>
 
 <style scoped>
+.personal{display:grid;grid-template-columns:1.23fr 1fr;gap:24px;align-items:start}
+.info{font-size:15px;border:1px solid #8191ac30;border-radius:24px;padding:28px;line-height:1.8}
+.info h1{font-size:clamp(23px,3vw,31px);line-height:1.25;margin-top:26px;font-weight:750}
+.info h3{font-size:18px;font-weight:700;margin:22px 0 10px}
+.info ul{padding-left:1.2em;list-style:disc}
+.info li{margin-bottom:8px;opacity:.85}
+.info li::marker{color:#db2841}
+.regions,.summary{display:flex;flex-wrap:wrap;gap:8px}
+.regions span,.summary div{border-radius:12px;padding:7px 12px;background:#8191ac14}
+.summary{margin-top:20px}
+.summary div{flex:1;padding:16px;min-width:138px}
+.summary strong{display:block;font-size:21px;margin-top:6px}
+.ring{width:165px;aspect-ratio:1;margin:18px auto;padding:14px;border-radius:50%;background:conic-gradient(#db2841 var(--balance),#aab4ce42 0)}
+.ring>div{height:100%;display:grid;place-content:center;text-align:center;border-radius:50%}
+.ring strong{font-size:22px;font-variant-numeric:tabular-nums}
+@media(max-width:880px){.personal{display:flex;flex-direction:column-reverse;gap:16px}.info{padding:20px;width:100%}}
+
 .sc{font-size:14px;overflow-wrap:anywhere}
 .line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .line>:first-child{margin-right:auto}

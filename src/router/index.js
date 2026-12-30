@@ -20,7 +20,7 @@ export function translateRouteTitle(route, t) {
 const DashboardView = () => import('../views/DashboardView.vue');
 const SubscriptionGroupsView = () => import('../views/SubscriptionGroupsView.vue');
 const ManualNodesView = () => import('../views/ManualNodesView.vue');
-const MySubscriptionsView = () => import('../views/MySubscriptionsView.vue');
+
 const SettingsView = () => import('../views/SettingsView.vue');
 
 const HomeView = () => import('../views/HomeView.vue'); // [NEW] Wrapper View
@@ -78,7 +78,7 @@ const routes = [
     {
         path: '/dashboard/subscriptions',
         name: 'MySubscriptions',
-        component: MySubscriptionsView,
+        redirect: '/account',
         meta: { titleKey: 'pageTitles.subscriptions', requiresAuth: true },
     },
     {
@@ -102,7 +102,7 @@ const routes = [
         path: '/:pathMatch(.*)*',
         name: 'Entrance',
         component: () => import('../views/Entrance.vue'),
-        meta: { title: 'MiSub', isPublic: true }, // Public, so Entrance.vue can decide what to render
+        meta: { title: 'Swift Cloud', isPublic: true }, // Public, so Entrance.vue can decide what to render
     },
 ];
 

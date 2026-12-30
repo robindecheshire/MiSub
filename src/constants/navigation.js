@@ -16,18 +16,6 @@ export const NAV_ICONS = {
 
 export const MAIN_NAV_ITEMS = [
     { key: 'nav.dashboard', name: '仪表盘', path: '/dashboard', iconPath: NAV_ICONS.dashboard },
-    { key: 'nav.groups', name: '机场订阅', path: '/dashboard/groups', iconPath: NAV_ICONS.groups },
-    { key: 'nav.nodes', name: '手动节点', path: '/dashboard/nodes', iconPath: NAV_ICONS.nodes },
-    {
-        key: 'nav.subscriptions',
-        name: '我的订阅',
-        path: '/dashboard/subscriptions',
-        iconPath: NAV_ICONS.subscriptions,
-    },
-    {
-        key: 'nav.settings',
-        name: '设置',
-        path: '/dashboard/settings',
-        iconPath: NAV_ICONS.settings,
-    },
+    { key: 'nav.subscriptions', name: '我的订阅', path: '/account', iconPath: NAV_ICONS.subscriptions },
+    { name: '使用教程', path: '/help', iconPath: NAV_ICONS.groups },
 ];

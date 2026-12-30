@@ -1,7 +1,5 @@
 <script setup>
     import { computed } from 'vue';
-    import { useVersionStore } from '../../stores/version';
-    import packageJson from '../../../package.json';
 
     defineProps({
         hideBranding: {
@@ -10,9 +8,7 @@
         },
     });
 
-    const versionStore = useVersionStore();
     const currentYear = computed(() => new Date().getFullYear());
-    const currentVersion = packageJson.version;
 </script>
 
 <template>
@@ -35,12 +31,7 @@
                 <template v-else> Copyright © {{ currentYear }}. All Rights Reserved. </template>
             </p>
             <a href="/help" class="hover:text-red-500 dark:hover:text-red-400 hover:underline">使用教程</a>
-            <button
-                @click="versionStore.openModal"
-                class="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-white/5 text-[9px] font-mono hover:text-red-500 dark:hover:text-red-400 transition-colors cursor-pointer opacity-80 hover:opacity-100 border border-transparent hover:border-red-500/30 touch-target-min"
-            >
-                v{{ currentVersion }}
-            </button>
+
         </div>
     </footer>
 </template>
