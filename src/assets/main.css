@@ -2,15 +2,6 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-.app-nav-bar::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  pointer-events: none;
-  background: linear-gradient(to right, var(--color-primary), var(--color-orange-500), var(--color-amber-400));
-}
-
 @theme {
   --font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -18,30 +9,30 @@
   /* 这里必须写真实色值：写成 var(--color-primary-N) 会产出
      `--color-primary-N: var(--color-primary-N)` 的自引用声明（无效值）。
      下方 :root 保留同名定义，作为运行时可覆盖的权威来源。 */
-  --color-primary: #e11d2e;
-  --color-primary-50: #fff5f5;
-  --color-primary-100: #ffe3e3;
-  --color-primary-200: #ffc9c9;
-  --color-primary-300: #ffa8a8;
-  --color-primary-400: #ff6b6b;
-  --color-primary-500: #e11d2e;
-  --color-primary-600: #c81e1e;
-  --color-primary-700: #a61e1e;
-  --color-primary-800: #8a1c1c;
-  --color-primary-900: #6e1616;
+  --color-primary: #2676b5;
+  --color-primary-50: #f0f8ff;
+  --color-primary-100: #dceeff;
+  --color-primary-200: #badffb;
+  --color-primary-300: #90caf4;
+  --color-primary-400: #67b3ec;
+  --color-primary-500: #4796d3;
+  --color-primary-600: #2676b5;
+  --color-primary-700: #1c608f;
+  --color-primary-800: #154e77;
+  --color-primary-900: #163e60;
 }
 
 :root {
-  --color-primary-50: #fff5f5;
-  --color-primary-100: #ffe3e3;
-  --color-primary-200: #ffc9c9;
-  --color-primary-300: #ffa8a8;
-  --color-primary-400: #ff6b6b;
-  --color-primary-500: #e11d2e;
-  --color-primary-600: #c81e1e;
-  --color-primary-700: #a61e1e;
-  --color-primary-800: #8a1c1c;
-  --color-primary-900: #6e1616;
+  --color-primary-50: #f0f8ff;
+  --color-primary-100: #dceeff;
+  --color-primary-200: #badffb;
+  --color-primary-300: #90caf4;
+  --color-primary-400: #67b3ec;
+  --color-primary-500: #4796d3;
+  --color-primary-600: #2676b5;
+  --color-primary-700: #1c608f;
+  --color-primary-800: #154e77;
+  --color-primary-900: #163e60;
 
   --bg-page-light: #f7f8f8;
   --bg-page-dark: #08090a;

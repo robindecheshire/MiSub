@@ -1,4 +1,5 @@
 <script setup>
+    import './assets/swift.css';
     import { defineAsyncComponent, onMounted, onUnmounted, watch, computed, ref } from 'vue';
     import RouteErrorBoundary from './components/ui/RouteErrorBoundary.vue';
     import ConfirmDialog from './components/ui/ConfirmDialog.vue';
@@ -15,7 +16,7 @@
     import { useI18n } from './i18n/index.js';
     import { configureAuthGuard, translateRouteTitle } from './router/index.js';
     import RouteProgress from './components/ui/RouteProgress.vue';
-    import { installRoutePrefetch, prefetchAllRoutes } from './utils/route-prefetch.js';
+    import { installRoutePrefetch } from './utils/route-prefetch.js';
     import { readSessionPreference } from './utils/session-preference.js';
     import { isMemberDashboardPath } from './constants/navigation.js';
     import { endAdminWorkspace, endMemberWorkspace, memberWorkspace } from './stores/member-workspace.js';
@@ -185,9 +186,6 @@
         window.addEventListener('misub:unauthorized', handleUnauthorized);
         initTheme();
         disposeRoutePrefetch = installRoutePrefetch(router);
-        const runIdle =
-            window.requestIdleCallback || ((fn) => window.setTimeout(fn, 1200));
-        runIdle(() => prefetchAllRoutes(router));
         await checkSession();
     });
 
@@ -310,7 +308,7 @@
 <template>
     <div
         :class="theme"
-        class="min-h-screen flex flex-col text-gray-800 dark:text-gray-200 transition-colors duration-300 bg-gray-100 dark:bg-slate-950"
+        class="swift-shell min-h-screen flex flex-col text-gray-800 dark:text-gray-200 transition-colors duration-300 bg-gray-100 dark:bg-slate-950"
     >
         <RouteProgress :active="navPending" />
 
@@ -323,7 +321,7 @@
             @logout="logout"
         />
 
-        <main
+        <main :data-screen="route.name"
             :class="[
                 isCustomPageFullWidth
                     ? 'grow w-full min-h-[100dvh]'

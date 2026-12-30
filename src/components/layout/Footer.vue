@@ -23,14 +23,14 @@
                         href="#"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="font-semibold text-red-600/80 dark:text-red-400/80 hover:underline"
+                        class="font-semibold text-primary-600/80 dark:text-primary-400/80 hover:opacity-80"
                     >
                         Swift Cloud </a
                     >. All Rights Reserved.
                 </template>
                 <template v-else> Copyright © {{ currentYear }}. All Rights Reserved. </template>
             </p>
-            <a href="/help" class="hover:text-red-500 dark:hover:text-red-400 hover:underline">使用教程</a>
+            <a href="/help" class="hover:text-primary-500 dark:hover:text-primary-400 hover:opacity-80">使用教程</a>
 
         </div>
     </footer>

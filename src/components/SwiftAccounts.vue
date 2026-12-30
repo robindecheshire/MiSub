@@ -211,6 +211,6 @@ progress{appearance:none;border:0;border-radius:999px;overflow:hidden;color:var(
 progress::-webkit-progress-bar{background:transparent}
 progress::-webkit-progress-value{background:var(--color-primary)}
 progress::-moz-progress-bar{background:var(--color-primary)}
-button.primary{background:var(--color-primary);color:white;border-color:transparent}
+button.primary{background:var(--color-primary-600);color:white;border-color:transparent}
 button.primary:hover{background:var(--color-primary-700)}
 </style>

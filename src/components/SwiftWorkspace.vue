@@ -3,7 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch, defineAsyncComp
 import { useRoute, useRouter } from 'vue-router';
 import SwiftTrafficChart from './SwiftTrafficChart.vue';
 import RightPanel from './profiles/RightPanel.vue';
-import ManualNodeCard from './nodes/ManualNodeCard.vue';
+const ManualNodeCard = defineAsyncComponent(() => import('./nodes/ManualNodeCard.vue'));
 import EmptyState from './ui/EmptyState.vue';
 import CopyButton from './ui/CopyButton.vue';
 import { managedNodeFlag, managedNodeName, managedRegionName } from '../lib/managedNodeName.js';
@@ -48,6 +48,20 @@ const healthFor = name => healthMap.value.get(name) || {status:'unknown'};
 const reachable = computed(() => nodes.value.filter(node=>healthFor(node.name).status==='reachable').length);
 const noResponse = computed(() => nodes.value.filter(node=>healthFor(node.name).status==='no-response').length);
 const healthStamp = computed(() => healthFresh.value ? workspace.value.usage.health.updated : 0);
+// Each column is a measured minute. Leave missing intervals empty.
+const recentBars = computed(() => {
+    const rows = workspace.value?.usage?.history?.intervals;
+    if (!Array.isArray(rows) || !rows.length) return [];
+    const end = rows.at(-1).end;
+    const values = Array(24).fill(null);
+    for (const point of rows.slice(-24)) {
+        const slot = 23 - Math.round((end - point.end) / 60);
+        if (slot >= 0 && slot < 24 && Number.isFinite(point.up + point.down))
+            values[slot] = point.up + point.down;
+    }
+    const peak = Math.max(1, ...values);
+    return values.map(n => n === null ? 0 : 2 + 18 * Math.sqrt(n / peak));
+});
 const recentActivity = computed(() => {
     const raw = workspace.value?.usage?.history?.intervals;
     const samples = Array.isArray(raw) ? raw : [];
@@ -112,7 +126,7 @@ function qrcode(url, title) {
 </script>
 
 <template>
-    <div class="space-y-6" data-testid="swift-shared-workspace" :data-role="admin ? 'admin' : 'member'">
+    <div :key="route.name" class="swift-desk space-y-6" data-testid="swift-shared-workspace" :data-role="admin ? 'admin' : 'member'">
         <div v-if="!user || workspace?.nodes == null" :class="card" role="status">
             <p v-if="loading">{{ tr('syncing') }}</p>
             <template v-else>
@@ -121,28 +135,26 @@ function qrcode(url, title) {
             </template>
         </div>
         <template v-else-if="route.name === 'Dashboard'">
-            <!-- Same original MiSub dashboard header, stat cards, two-column body and RightPanel. -->
-            <section class="relative overflow-hidden bg-white/85 dark:bg-gray-900/75 border border-gray-100/80 dark:border-white/10 misub-radius-lg p-4 sm:p-5 shadow-sm">
-                <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary-500 via-orange-400 to-amber-400 opacity-80"></div>
+            <section class="sc-heading">
                 <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ t('nav.dashboard') }}</h1>
-                            <span class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold" :class="active && !workspace.error ? 'bg-red-50 text-red-700 border-red-200/80 dark:bg-red-500/10 dark:text-red-300' : 'bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-500/10 dark:text-amber-300'">
+                            <span class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold" :class="active && !workspace.error ? 'sc-healthy' : 'bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-500/10 dark:text-amber-300'">
                                 <span class="h-1.5 w-1.5 rounded-full bg-current"></span>{{ workspace.error ? tr('offline') : loading ? tr('background') : active ? tr('active') : tr('paused') }}
                             </span>
                             <span v-if="admin" data-testid="admin-role-badge" class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600 dark:bg-white/10 dark:text-gray-300">{{ tr('admin') }}</span>
                         </div>
-                        <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-400 flex flex-wrap items-center gap-x-2 gap-y-1">{{ tr('overview') }} <span class="hidden sm:inline">|</span> <span>{{ tr('lastUpdated') }}: {{ syncedAt }}</span></p>
+                        <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-400 flex flex-wrap items-center gap-x-2 gap-y-1"><span>{{ tr('lastUpdated') }}: {{ syncedAt }}</span></p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
-                        <button :class="button" :disabled="loading" @click="refresh">{{ tr('refresh') }}</button>
+                        <button :class="button" class="sc-refresh" :aria-busy="loading" :disabled="loading" @click="refresh"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6"/></svg>{{ tr('refresh') }}</button>
                         <button v-if="admin" :class="primary" @click="manageMembers = !manageMembers">{{ manageMembers ? tr('collapseMembers') : tr('members') }}</button>
                     </div>
                 </div>
             </section>
-            <SwiftAccounts v-if="admin && manageMembers" admin data-testid="managed-member-panel" />
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" data-testid="swift-traffic-metrics">
+            <Transition name="sc-open"><div v-if="admin && manageMembers"><SwiftAccounts admin data-testid="managed-member-panel" /></div></Transition>
+            <div class="sc-metrics grid grid-cols-2 lg:grid-cols-4" data-testid="swift-traffic-metrics">
                 <button type="button" :class="card" class="text-left min-w-0 hover:border-primary-300 transition-colors" @click="revealQuota" :aria-expanded="showTrafficDetails" aria-controls="traffic-details" data-testid="remaining-traffic">
                     <div class="flex items-center justify-between gap-2 text-sm text-gray-500">{{ tr('remainingTraffic') }} <span class="text-primary-600" aria-hidden="true">↗</span></div>
                     <strong class="block mt-3 text-xl sm:text-2xl tabular-nums">{{ formatBytes(Math.max(0,total-used)) }}</strong>
@@ -151,7 +163,7 @@ function qrcode(url, title) {
                 </button>
                 <div :class="card" class="min-w-0">
                     <p class="text-sm text-gray-500">{{ tr('transfer') }}</p>
-                    <div class="mt-3 space-y-2 tabular-nums">
+                    <div class="sc-transfer mt-3 tabular-nums">
                         <div class="flex items-center gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-semibold">↑</span><strong class="text-lg sm:text-xl">{{ formatBytes(user.up) }}</strong></div>
                         <div class="flex items-center gap-2"><span class="text-blue-600 dark:text-blue-400 font-semibold">↓</span><strong class="text-lg sm:text-xl">{{ formatBytes(user.down) }}</strong></div>
                     </div>
@@ -166,7 +178,8 @@ function qrcode(url, title) {
                 <div :class="card" class="min-w-0" data-testid="recent-activity-card">
                     <p class="text-sm text-gray-500">{{ tr('lastActive') }}</p>
                     <div class="mt-3 flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full shrink-0" :class="recentActivity.state==='recentlyActive'?'bg-emerald-500':'bg-gray-400'"></span><strong class="text-lg sm:text-xl">{{ tr(recentActivity.state) }}</strong></div>
-                    <p class="mt-2 text-xs text-gray-600 dark:text-gray-400 tabular-nums">{{ recentActivity.time ? displayTime(recentActivity.time) : tr('historyOnly') }}</p>
+                    <div class="sc-pulse" aria-hidden="true" v-if="recentBars.length"><i v-for="(bar,i) in recentBars" :key="i" :style="{height:bar+'px'}"></i></div>
+                    <time v-if="recentActivity.time" class="sc-time">{{ displayTime(recentActivity.time) }}</time>
                     <p class="mt-2 text-xs text-gray-500">{{ recentActivity.state==='recentlyActive' ? tr('activeMinutes') : tr('historyOnly') }}</p>
                 </div>
             </div>
@@ -183,9 +196,9 @@ function qrcode(url, title) {
                         <div v-for="region in regions" :key="region.key" class="mt-4">
                             <div class="flex flex-wrap justify-between gap-2 text-sm"><strong class="inline-flex items-center gap-2"><img v-if="regionFlags[region.key]" :src="'/icons/flags/' + regionFlags[region.key] + '.svg'" class="w-5 h-4 object-cover rounded-sm border border-black/10 shrink-0" alt="" data-testid="region-flag" />{{ region.name }}</strong><span>{{ tr('remaining') }} {{ formatBytes(Math.max(0, region.total - region.up - region.down)) }} / {{ formatBytes(region.total) }}</span></div>
                             <div v-if="region.total" class="mt-2 h-2 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" role="progressbar" :aria-label="region.name" :aria-valuenow="Math.min(100, Math.max(0, 100*(region.up+region.down)/region.total))" aria-valuemin="0" aria-valuemax="100">
-                                <div class="h-full rounded-full bg-gradient-to-r from-primary-500 to-orange-400" :style="{ width: Math.min(100,Math.max(0,100*(region.up+region.down)/region.total))+'%' }"></div>
+                                <div class="h-full rounded-full bg-primary-500" :style="{ width: Math.min(100,Math.max(0,100*(region.up+region.down)/region.total))+'%' }"></div>
                             </div>
-                            <dl v-if="showTrafficDetails" class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 rounded-lg border border-gray-100 bg-gray-50/80 p-3 text-xs dark:border-white/10 dark:bg-white/5">
+                            <dl v-if="showTrafficDetails" data-expand class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 rounded-lg border border-gray-100 bg-gray-50/80 p-3 text-xs dark:border-white/10 dark:bg-white/5">
                                 <div class="flex flex-wrap justify-between gap-1"><dt class="text-gray-500">{{ tr('quota') }}</dt><dd class="font-medium tabular-nums">{{ formatBytes(region.total) }}</dd></div>
                                 <div class="flex flex-wrap justify-between gap-1"><dt class="text-gray-500">{{ tr('remaining') }}</dt><dd class="font-semibold tabular-nums">{{ formatBytes(Math.max(0,region.total-region.up-region.down)) }}</dd></div>
                                 <div class="flex flex-wrap justify-between gap-1"><dt class="text-gray-500">{{ tr('upload') }}</dt><dd class="font-medium tabular-nums">{{ formatBytes(region.up) }}</dd></div>
@@ -216,7 +229,7 @@ function qrcode(url, title) {
                 </div>
                 <div class="mt-4 border-t border-gray-100 pt-3 dark:border-white/10 text-xs text-gray-500 flex flex-wrap justify-between gap-2"><span>{{ tr('healthSource') }}</span><span>{{ healthStamp ? tr('probeAt')+' '+displayTime(healthStamp) : tr('notChecked') }}</span></div>
             </section>
-            <div v-if="filteredNodes.length && viewMode === 'card'" class="grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+            <div v-if="filteredNodes.length && viewMode === 'card'" class="sc-view-grid grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
                 <ManualNodeCard v-for="node in filteredNodes" :key="node.id" :node="node" read-only>
                     <template #managed-actions><CopyButton variant="soft" size="sm" :label="tr('copyConfig')" :title="tr('copyClash')" :value="canImport ? node.clash : ''" :disabled="!canImport" /></template>
                 </ManualNodeCard>
@@ -255,13 +268,13 @@ function qrcode(url, title) {
                             <span class="text-gray-500">{{ traffic.total }}</span>
                         </div>
                         <div class="mt-3 h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden" role="progressbar" :aria-label="tr('monthly')" :aria-valuenow="traffic.percentage" aria-valuemin="0" aria-valuemax="100">
-                            <div class="h-full rounded-full bg-gradient-to-r from-primary-500 to-orange-400" :style="{ width: traffic.percentage + '%' }"></div>
+                            <div class="h-full rounded-full bg-primary-500" :style="{ width: traffic.percentage + '%' }"></div>
                         </div>
                         <p class="mt-3 text-sm text-gray-500">{{ tr('remaining') }} {{ formatBytes(Math.max(0, total - used)) }}</p>
                     </div>
                     <dl class="grid grid-cols-2 gap-x-3 gap-y-4 text-sm">
                         <div><dt class="text-gray-500">{{ tr('sources') }}</dt><dd class="mt-1 font-semibold">{{ tr('one') }}</dd></div>
-                        <div><dt class="text-gray-500">{{ tr('nodeCount') }}</dt><dd class="mt-1 font-semibold"><RouterLink to="/dashboard/nodes" class="text-primary-600 hover:underline">{{ tr('nodes',{count:nodes.length}) }} ↗</RouterLink></dd></div>
+                        <div><dt class="text-gray-500">{{ tr('nodeCount') }}</dt><dd class="mt-1 font-semibold"><RouterLink to="/dashboard/nodes" class="text-primary-600 hover:opacity-80">{{ tr('nodes',{count:nodes.length}) }} ↗</RouterLink></dd></div>
                         <div><dt class="text-gray-500">{{ tr('access') }}</dt><dd class="mt-1 font-semibold">{{ tr('private') }}</dd></div>
                         <div><dt class="text-gray-500">{{ tr('expires') }}</dt><dd class="mt-1 font-semibold">{{ user.expire ? new Date(user.expire * 1000).toLocaleDateString(locale) : tr('longTerm') }}</dd></div>
                     </dl>
@@ -272,7 +285,7 @@ function qrcode(url, title) {
             </div>
         </template>
         <p v-if="loading && user" role="status" class="text-sm text-gray-500">{{ tr('updating') }}</p>
-        <p v-if="workspace?.error && user" role="alert" class="text-sm text-red-600">{{ workspace.error }} <button class="underline" @click="refresh">{{ tr('retry') }}</button></p>
+        <p v-if="workspace?.error && user" role="alert" class="text-sm text-red-600">{{ workspace.error }} <button class="text-primary-600 font-semibold" @click="refresh">{{ tr('retry') }}</button></p>
         <QRCodeModal v-if="showQR" v-model:show="showQR" :url="qrUrl" :title="qrTitle" />
     </div>
 </template>

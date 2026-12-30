@@ -12,7 +12,7 @@
     const showPassword = ref(false);
     // 与 BrandLogo 一致：用打包后的 /assets/logo-*.png，
     // 避免登录页向受伪装守卫的 /logo.png 发请求导致图标永远 404。
-    import logoUrl from '../../assets/logo.png';
+    import logoUrl from '../../assets/swift.svg';
 
     const logoFailed = ref(false);
 

@@ -33,7 +33,7 @@ const points=computed(()=>{
 })
 const sums=computed(()=>points.value.at(-1)||{uc:0,dc:0})
 const coverage=computed(()=>Math.round(intervals.value.reduce((n,p)=>n+p.end-p.start,0)/60))
-const plotHeight=computed(()=>width.value<500?200:230)
+const plotHeight=computed(()=>width.value<500?172:192)
 const svgHeight=computed(()=>plotHeight.value+48)
 const top=12,bottom=computed(()=>plotHeight.value+top)
 const left=computed(()=>width.value<500?51:69)
@@ -108,8 +108,8 @@ watch(points,ps=>{if(hovered.value)hovered.value=ps.find(p=>p.end===hovered.valu
             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ tr('subtitle') }}</p>
         </div>
         <div class="flex flex-wrap gap-2 items-center">
-            <div class="flex gap-0.5 rounded-xl bg-gray-100 dark:bg-white/10 p-1" role="group" :aria-label="tr('range')">
-                <button v-for="n in [1,6,24,72]" :key="n" type="button" :aria-pressed="hours===n" @click="selectRange(n)" :class="hours===n?'bg-white dark:bg-gray-800 shadow-sm text-primary-600':'text-gray-500 hover:text-gray-900 dark:hover:text-white'" class="text-xs px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors focus-visible:ring-2 focus-visible:ring-primary-500/40">{{ n }}h</button>
+            <div class="sc-ranges flex gap-0.5 rounded-xl bg-gray-100 dark:bg-white/10 p-1" role="group" :style="{'--range':[1,6,24,72].indexOf(hours)}" :aria-label="tr('range')">
+                <button v-for="n in [1,6,24,72]" :key="n" type="button" :aria-pressed="hours===n" @click="selectRange(n)" :class="hours===n?'text-primary-600 dark:text-primary-400 font-semibold':'text-gray-500 hover:text-gray-900 dark:hover:text-white'" class="text-xs px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors focus-visible:ring-2 focus-visible:ring-primary-500/40">{{ n }}h</button>
             </div>
             <select v-model="mode" :aria-label="tr('mode')" class="rounded-xl border border-gray-200 dark:border-white/10 bg-transparent text-xs px-2.5 py-2"><option value="both">{{ tr('both') }}</option><option value="rate">{{ tr('rate') }}</option><option value="total">{{ tr('total') }}</option></select>
         </div>
@@ -132,7 +132,7 @@ watch(points,ps=>{if(hovered.value)hovered.value=ps.find(p=>p.end===hovered.valu
                 <linearGradient id="swift-download-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1687ef" stop-opacity=".17"/><stop offset="100%" stop-color="#1687ef" stop-opacity=".015"/></linearGradient>
             </defs>
             <g v-for="n in [0,1,2,3,4]" :key="n">
-                <line :x1="left" :x2="right" :y1="top+plotHeight*n/4" :y2="top+plotHeight*n/4" stroke="currentColor" :stroke-opacity="n===4?.38:.20" stroke-width="1"/>
+                <line :x1="left" :x2="right" :y1="top+plotHeight*n/4" :y2="top+plotHeight*n/4" stroke="currentColor" :stroke-opacity="n===4?.38:.13" stroke-width="1"/>
                 <text v-if="mode!=='total'" :x="left-7" :y="top+plotHeight*n/4+4" text-anchor="end" :font-size="width<500?9:11" fill="currentColor">{{ metric(rateMax*(1-n/4),true,1) }}</text>
                 <text v-if="mode!=='rate'" :x="right+7" :y="top+plotHeight*n/4+4" :font-size="width<500?9:11" fill="currentColor">{{ metric(totalMax*(1-n/4),false,1) }}</text>
             </g>
@@ -140,7 +140,7 @@ watch(points,ps=>{if(hovered.value)hovered.value=ps.find(p=>p.end===hovered.valu
                 <line :x1="x(tick)" :x2="x(tick)" :y1="bottom" :y2="bottom+4" stroke="currentColor" stroke-opacity=".55"/>
                 <text :x="x(tick)" :y="bottom+20" :text-anchor="x(tick)<left+15?'start':x(tick)>right-15?'end':'middle'" :font-size="width<500?9:11" fill="currentColor">{{ tickLabel(tick) }}</text>
             </g>
-            <template v-for="s in series" :key="s.key">
+            <template v-for="s in series" :key="s.key+hours+mode">
                 <template v-for="(segment,i) in s.paths" :key="i">
                     <path v-if="!s.dashed && segment.area" :d="segment.area" :fill="s.key==='ur'?'url(#swift-upload-fill)':'url(#swift-download-fill)'" stroke="none"/>
                     <path :data-curve="s.key" :d="segment.path" fill="none" :stroke="s.color" :stroke-width="s.dashed?1.4:2.1" :stroke-dasharray="s.dashed?'5 4':null" stroke-linejoin="round" stroke-linecap="round"/>

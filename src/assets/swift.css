@@ -1,0 +1,146 @@
+/* Swift Cloud · the status strip and chart share a baseline and palette. */
+.swift-shell{
+ --sc-paper:#fff;--sc-edge:#dceaf5;--sc-ink:#19364f;--sc-muted:#54718a;--sc-sky:#eaf5ff;
+ --sc-shadow:0 8px 26px -12px #436e9629,0 2px 5px #477fb008;
+ --misub-radius-md:12px;--misub-radius-lg:20px;--misub-radius-xl:24px;
+ color:var(--sc-ink);
+ background:radial-gradient(circle,#afd2ed55 1px,transparent 1.3px) 0 0/40px 40px,
+ linear-gradient(180deg,#f2f9ff,#f8fbfe 42%,#f2f8fd);
+ font-family:"Segoe UI Variable Text","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;
+}
+.dark .swift-shell,.swift-shell.dark{
+ --sc-paper:#14293c;--sc-edge:#294258;--sc-ink:#e8f4ff;--sc-muted:#a4bcd2;--sc-sky:#203c55;
+ --sc-shadow:0 6px 18px #02111d25;
+ background:radial-gradient(circle,#669ac321 1px,transparent 1.3px) 0 0/40px 40px,#0c1d2d;
+}
+.swift-shell :is(button,a,input,select):focus-visible{outline:3px solid #549bdc;outline-offset:3px}
+.swift-shell .app-nav-bar{
+ background:color-mix(in srgb,var(--sc-sky) 89%,transparent);
+ border-color:var(--sc-edge);backdrop-filter:blur(14px);
+}
+.swift-shell .nav-brand-text{color:var(--sc-ink);font-size:20px;letter-spacing:-.65px;font-weight:720}
+.swift-shell .nav-brand-badge-sm{width:38px;height:38px}
+.nav-brand-badge img{width:100%}
+.swift-shell .nav-tab-shell{isolation:isolate;position:relative}
+.nav-tab-shell:before{
+ position:absolute;content:"";z-index:-1;left:0;top:0;bottom:0;border-radius:24px;background:var(--sc-paper);
+ box-shadow:0 3px 12px #22537f1c;transform:translateX(var(--tab-left,0));width:var(--tab-width,0);
+ transition:transform .29s cubic-bezier(.22,.8,.2,1),width .24s ease;
+}
+.swift-shell .nav-tab{color:var(--sc-muted);font-weight:500;white-space:nowrap}
+.swift-shell .nav-tab-active{color:var(--color-primary-700)}
+.dark .nav-tab-active{color:#9ed7ff}
+.swift-shell .nav-tab-inactive:hover{background:#77b4df16;color:var(--sc-ink)}
+.swift-shell main,.swift-shell .app-nav-bar>div.max-w-7xl{max-width:1240px}
+.swift-desk{--gap:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+.swift-desk>*{margin-block:0}
+.swift-desk :is(h1,h2,strong){letter-spacing:-.022em}
+.swift-desk :is(h1,h2){color:var(--sc-ink)}
+.swift-desk :is(.text-gray-500,.text-gray-600){color:var(--sc-muted)}
+.sc-heading{padding:4px 3px 1px}
+.sc-heading h1{font-size:25px;line-height:1.3;font-weight:700}
+.sc-heading p{font-size:12px;margin-top:5px;color:var(--sc-muted);font-variant-numeric:tabular-nums}
+.sc-healthy{background:#d8f6ed;color:#106750;border-color:transparent}
+.dark .sc-healthy{background:#10413f;color:#8cead0}
+.sc-heading button,.swift-desk button.min-h-11{min-height:40px;border-radius:22px;padding:9px 18px;font-weight:600}
+.sc-heading button{display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 3px 10px #2d6aa411}
+.sc-heading .sc-refresh{background:var(--sc-paper);color:var(--sc-muted);border-color:var(--sc-edge)}
+.sc-refresh[aria-busy=true] svg{animation:sc-rotate 1s linear infinite}
+.swift-desk :is(section.misub-radius-lg,.sc-metrics),.swift-desk>div.misub-radius-lg,.swift-desk>section.rounded-xl{
+ background:var(--sc-paper);border:1px solid var(--sc-edge);border-radius:21px;box-shadow:var(--sc-shadow);
+}
+.swift-desk .sc-metrics{gap:0;overflow:hidden;padding:8px 0}
+.swift-desk .sc-metrics>*{
+ position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+ border:none;border-radius:0;box-shadow:none;background:none;padding:12px clamp(15px,2vw,28px);
+}
+.sc-metrics>*+*:before{content:"";position:absolute;left:0;top:16%;height:68%;width:1px;background:var(--sc-edge)}
+.sc-metrics>* >:first-child{font-size:13px;font-weight:500;line-height:20px}
+.sc-metrics>* >:nth-child(2){margin-top:7px;min-height:32px;line-height:32px}
+.sc-metrics>* >:last-child{margin-top:auto;padding-top:8px;line-height:17px}
+.sc-metrics>* strong{font-family:"Bahnschrift","Segoe UI Variable Display",system-ui,sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
+.sc-metrics>button>.h-1\.5{margin-top:8px;height:5px}
+.sc-metrics>button:hover{background:color-mix(in srgb,var(--sc-sky) 52%,transparent)}
+.sc-metrics>button:focus-visible{outline-offset:-4px}
+.sc-metrics [aria-hidden=true].text-primary-600{font-size:16px}
+.sc-transfer{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap}
+.sc-transfer>div{gap:3px}
+.sc-transfer strong{font-size:clamp(15px,1.38vw,18px);white-space:nowrap}
+.sc-pulse{display:flex;gap:2px;align-items:end;height:20px;width:36%;position:absolute;right:20px;top:49px}
+.sc-pulse i{flex:1;background:#68b0e6;border-radius:2px;max-width:5px}
+.sc-time{font-size:12px;color:var(--sc-muted);line-height:16px}
+.swift-desk [data-testid=swift-traffic-chart]{padding:21px 24px 17px}
+.swift-desk [data-testid=swift-traffic-chart]>.mt-5{margin-top:13px}
+.swift-desk [data-testid=traffic-plot]{margin-top:9px}
+.swift-desk [data-testid=traffic-plot] svg{color:var(--sc-muted)}
+.swift-desk select{background:var(--sc-paper);color:var(--sc-ink);border-color:var(--sc-edge)}
+.sc-ranges{display:grid;grid-template-columns:repeat(4,1fr);position:relative;isolation:isolate;background:var(--sc-sky);border-radius:20px;gap:0}
+.sc-ranges:before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc(25% - 2px);border-radius:18px;background:var(--sc-paper);box-shadow:0 2px 6px #183d6420;z-index:-1;transform:translateX(calc(var(--range)*100%));transition:transform .25s cubic-bezier(.2,.85,.3,1)}
+.swift-desk [data-testid=managed-dashboard-columns]{gap:var(--gap)}
+.swift-desk [role=progressbar]{background:var(--sc-sky)}
+.swift-desk [role=progressbar]>div{transition:width .45s ease;background:#58a2db}
+.swift-desk [data-testid=monthly-usage-card] [role=progressbar]{height:6px}
+.swift-desk button,.app-nav-bar button{transition:transform .18s,background-color .18s,color .18s,box-shadow .18s}
+.swift-desk button:not(:disabled):active,.app-nav-bar button:active{transform:scale(.98)}
+@media (min-width:768px) and (max-width:1040px){
+ .app-nav-bar .nav-tab{padding:8px;gap:4px;font-size:13px}
+ .app-nav-bar .nav-tab svg{display:none}
+ .app-nav-bar .nav-tab-shell+div{padding-left:0;margin-left:0;gap:0}
+ .app-nav-bar>div.max-w-7xl{padding-inline:12px}
+ .app-nav-bar .shrink-0.pr-5{padding-right:0}
+}
+@media(max-width:1023px){
+ .sc-metrics>*:nth-child(3):before{display:none}
+ .swift-desk .sc-metrics>*:nth-child(n+3){border-top:1px solid var(--sc-edge)}
+ .sc-heading>div{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}
+ .sc-heading>div>div:last-child{width:auto}
+}
+@media(max-width:680px){
+ .swift-shell main{padding:16px 12px 104px}
+ .swift-desk{--gap:13px}
+ .sc-heading h1{font-size:21px}
+ .sc-heading button{padding:7px 14px;font-size:13px;min-height:37px}
+ .swift-desk .sc-metrics{padding:0}
+ .swift-desk .sc-metrics>*{padding:14px}
+ .sc-metrics>* >:nth-child(2){margin-top:5px;line-height:24px;min-height:24px}
+ .sc-transfer{display:grid;gap:0}
+ .sc-transfer strong{font-size:15px;line-height:21px}
+ .sc-pulse{position:static;width:100%;margin-block:4px}
+ .sc-metrics>* >:last-child{font-size:11px;padding-top:6px}
+ .swift-desk [data-testid=swift-traffic-chart],.swift-desk [data-testid=monthly-usage-card]{padding:16px 12px}
+ .sc-ranges button{padding-inline:8px;min-height:32px}
+}
+@keyframes sc-rotate{to{transform:rotate(1turn)}}
+@keyframes sc-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sc-chart{from{opacity:.3;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .swift-desk,.swift-shell main:is([data-screen=Help],[data-screen=Settings])>div,[data-expand],.sc-open-enter-active{animation:sc-in .26s cubic-bezier(.2,.8,.2,1)}
+ .sc-open-leave-active{animation:sc-in .14s reverse}
+ .swift-desk [data-curve]{animation:sc-chart .28s ease-out}
+ .sc-heading button:hover,.nav-brand-wrap:hover .nav-brand-badge{transform:translateY(-1px)}
+ .nav-brand-badge{transition:transform .24s}
+}
+@media(prefers-reduced-motion:reduce){
+ .swift-shell *,.swift-shell *:before,.swift-shell *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+.sc-heading .bg-primary-600{background:#2779b6;color:white;border:1px solid transparent}
+.sc-heading .bg-primary-600:hover{background:#18639c;box-shadow:0 5px 15px #246ea22e}
+.swift-desk .sc-metrics [data-testid=recent-activity-card] strong{max-width:60%;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.swift-desk .sc-metrics .sc-transfer{row-gap:1px}
+.swift-shell .app-footer{margin-top:0}
+.swift-shell main [id=traffic-details]{scroll-margin-top:92px}
+.swift-shell .mobile-nav-glass{background:color-mix(in srgb,var(--sc-paper) 96%,transparent);border-color:var(--sc-edge)}
+.swift-shell .nav-mobile-icon-wrap{transition:background-color .22s,transform .22s}
+.swift-shell .nav-mobile-item-active .nav-mobile-icon-wrap{transform:translateY(-2px);background:var(--sc-sky)}
+.swift-shell .nav-mobile-item-active{color:var(--color-primary-600)}
+.dark .nav-mobile-item-active{color:#90caf4}
+@media(max-width:680px){
+ .swift-desk .sc-metrics [data-testid=recent-activity-card] strong{max-width:100%;font-size:16px}
+ .swift-desk [data-testid=swift-traffic-chart] [role=group]:has([data-series]){display:grid;grid-template-columns:repeat(2,1fr);flex:1 0 100%;gap:2px}
+ .swift-desk [data-series]{min-height:32px}
+ .swift-shell .app-footer{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:no-preference){
+ .swift-desk [data-testid=managed-node-list],.swift-desk .sc-view-grid{animation:sc-in .22s ease-out}
+}

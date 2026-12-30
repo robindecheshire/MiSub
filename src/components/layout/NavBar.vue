@@ -1,5 +1,5 @@
 <script setup>
-    import { computed } from 'vue';
+    import { computed, ref, onMounted, onBeforeUnmount, watch } from 'vue';
     import { useRoute } from 'vue-router';
     import { useUIStore } from '../../stores/ui.js';
     import { useSessionStore } from '../../stores/session.js';
@@ -37,6 +37,24 @@
         if (path === '/dashboard') return route.path === '/dashboard';
         return route.path.startsWith(path);
     }
+    const rail = ref(null);
+    let observer;
+    function moveTab() {
+        const nav = rail.value;
+        const active = nav?.querySelector('.nav-tab-active');
+        if (!nav) return;
+        nav.style.setProperty('--tab-width', (active?.offsetWidth || 0) + 'px');
+        nav.style.setProperty('--tab-left', (active?.offsetLeft || 0) + 'px');
+    }
+    watch([() => route.path, navItems], moveTab, { flush: 'post' });
+    onMounted(() => {
+        moveTab();
+        if (typeof ResizeObserver !== 'undefined' && rail.value) {
+            observer = new ResizeObserver(moveTab);
+            observer.observe(rail.value);
+        }
+    });
+    onBeforeUnmount(() => observer?.disconnect());
 </script>
 
 <template>
@@ -63,13 +81,13 @@
         class="app-nav-bar hidden md:block sticky top-0 z-50 w-full bg-white/90 dark:bg-slate-950/88 backdrop-blur-xl border-b border-gray-200/60 dark:border-white/10 transition-all duration-300"
     >
         <div
-            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[76px] flex items-center justify-between"
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[66px] flex items-center justify-between"
         >
             <div class="shrink-0 pr-5">
                 <BrandLogo to="/dashboard" text-size-class="text-lg" :icon-size="32" />
             </div>
 
-            <nav :aria-label="t('nav.main')" class="nav-tab-shell">
+            <nav :aria-label="t('nav.main')" ref="rail" class="nav-tab-shell">
                 <router-link
                     v-for="item in navItems"
                     :key="item.path"
@@ -77,7 +95,7 @@
                     class="nav-tab group"
                     :class="isActive(item.path) ? 'nav-tab-active' : 'nav-tab-inactive'"
                 >
-                    <div v-if="isActive(item.path)" class="nav-tab-active-pill"></div>
+
 
                     <BaseIcon
                         :path="item.iconPath"

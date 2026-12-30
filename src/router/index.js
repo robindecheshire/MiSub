@@ -19,9 +19,8 @@ export function translateRouteTitle(route, t) {
 }
 
 // Lazy load views for better performance
-const DashboardView = () => import('../views/DashboardView.vue');
-const ManualNodesView = () => import('../views/ManualNodesView.vue');
-const MySubscriptionsView = () => import('../views/MySubscriptionsView.vue');
+// App.vue keeps one authenticated workspace mounted across these three routes.
+const workspaceView = () => import('../components/SwiftWorkspace.vue');
 const SettingsView = () => import('../views/SettingsView.vue');
 
 const HomeView = () => import('../views/HomeView.vue'); // [NEW] Wrapper View
@@ -61,7 +60,7 @@ const routes = [
     {
         path: '/dashboard',
         name: 'Dashboard',
-        component: DashboardView,
+        component: workspaceView,
         meta: { titleKey: 'pageTitles.dashboard', requiresAuth: true },
     },
     {
@@ -72,13 +71,13 @@ const routes = [
     {
         path: '/dashboard/nodes',
         name: 'ManualNodes',
-        component: ManualNodesView,
+        component: workspaceView,
         meta: { titleKey: 'pageTitles.nodes', requiresAuth: true },
     },
     {
         path: '/dashboard/subscriptions',
         name: 'MySubscriptions',
-        component: MySubscriptionsView,
+        component: workspaceView,
         meta: { titleKey: 'pageTitles.subscriptions', requiresAuth: true },
     },
     {
