@@ -120,6 +120,33 @@
         return `${baseUrl}?${formatKey}`;
     });
 
+    const importLinks = computed(() => {
+        if (!isLinkValid.value) return [];
+        const origin = window.location.origin;
+        const token = requiredToken.value.value;
+        const base =
+            selectedId.value === 'default'
+                ? `${origin}/${token}`
+                : `${origin}/${token}/${selectedId.value}`;
+        const clashUrl = `${base}?clash`;
+        const srUrl = `${base}?base64`;
+        const surgeUrl = `${base}?surge`;
+        return [
+            {
+                name: '一键导入 Clash',
+                href: `clash://install-config?url=${encodeURIComponent(clashUrl)}&name=${encodeURIComponent('Swift Cloud')}`,
+            },
+            {
+                name: '一键导入 Shadowrocket',
+                href: `shadowrocket://add/sub://${btoa(srUrl)}?remark=${encodeURIComponent('Swift Cloud')}`,
+            },
+            {
+                name: '一键导入 Surge',
+                href: `surge:///install-config?url=${encodeURIComponent(surgeUrl)}`,
+            },
+        ];
+    });
+
     // 二维码用的链接。sing-box 官方 App 的扫码只认 sing-box://import-remote-profile
     // 这种深链（见 sing-box 客户端规范与 libbox 的 GenerateRemoteProfileImportLink），
     // 普通 https 订阅地址扫码会被拒（"Not a valid sing-box remote profile URI"）。
@@ -223,9 +250,6 @@
                         {{ formatLabel(format) }}
                     </button>
                 </div>
-                <p class="mt-2 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-                    {{ t('dashboard.linkCard.singboxVersionHint') }}
-                </p>
             </div>
 
             <div class="relative list-item-animation" style="--delay-index: 4">
@@ -288,6 +312,17 @@
                         class="h-11 w-11"
                     />
                 </div>
+            </div>
+
+            <div v-if="isLinkValid" class="mt-3 grid grid-cols-1 gap-2 list-item-animation" style="--delay-index: 5">
+                <a
+                    v-for="item in importLinks"
+                    :key="item.name"
+                    :href="item.href"
+                    class="flex min-h-11 items-center justify-center rounded-full bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-primary-500/30 transition-colors hover:bg-primary-700"
+                >
+                    {{ item.name }}
+                </a>
             </div>
 
             <p
