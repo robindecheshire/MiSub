@@ -2,6 +2,7 @@ import { mount, flushPromises, RouterLinkStub } from '@vue/test-utils'
 import { afterEach, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { createPinia } from 'pinia'
+import { createI18n } from '../../src/i18n/index.js'
 import SwiftAccounts from '../../src/components/SwiftAccounts.vue'
 import SwiftWorkspace from '../../src/components/SwiftWorkspace.vue'
 import { endAdminWorkspace, endMemberWorkspace, adminWorkspace, memberWorkspace, refreshAdminWorkspace } from '../../src/stores/member-workspace.js'
@@ -27,7 +28,7 @@ async function login(admin=false,total=200e9){
     }
     await flushPromises()
     if(!admin){
-        workspaceView=mount(SwiftWorkspace,{global:{plugins:[router,createPinia()],stubs:{StatCards:{props:['formattedTotalRemainingTraffic'],template:'<div>{{ formattedTotalRemainingTraffic }}</div>'}}}})
+        workspaceView=mount(SwiftWorkspace,{global:{plugins:[router,createPinia(),createI18n({initialLocale:'zh-CN'})],stubs:{StatCards:{props:['formattedTotalRemainingTraffic'],template:'<div>{{ formattedTotalRemainingTraffic }}</div>'}}}})
         await flushPromises()
     }
 }
@@ -40,19 +41,24 @@ afterEach(()=>{
     vi.restoreAllMocks()
     vi.unstubAllGlobals()
 })
-it('shows live balance and copies only the requested format',async()=>{
+it('shows the authenticated subscription and copies the selected format in one card',async()=>{
     await login()
     expect(router.currentRoute.value.path).toBe('/dashboard')
     expect(workspaceView.text()).toContain('197 GB')
-    expect(workspaceView.html()).not.toContain(link)
+    const panel=workspaceView.get('[data-testid="managed-subscription-link"]')
+    expect(panel.get('textarea').element.value).toBe(link)
+    expect(panel.findAll('[data-format]')).toHaveLength(5)
+    expect(panel.findAll('[data-format] img')).toHaveLength(4)
+    expect(panel.find('[data-testid="managed-import"]').exists()).toBe(false)
     const copy=vi.spyOn(navigator.clipboard,'writeText').mockResolvedValue()
-    await workspaceView.findAll('button').find(b=>b.text()==='便捷导入').trigger('click')
-    for(const button of workspaceView.findAll('div.relative > .pill')){
-        await button.trigger('click')
-        const name=button.text()
-        expect(workspaceView.get('.choices-menu').text()).toContain('一键导入 '+(name==='V2Ray'?'v2rayNG':name))
-        await workspaceView.get('.choices-menu button:last-child').trigger('click')
-        expect(copy).toHaveBeenLastCalledWith(link+'?format='+(name==='V2Ray'?'base64':name.toLowerCase()))
+    for(const [name,format] of [['Clash','clash'],['V2Ray','base64'],['Shadowrocket','shadowrocket'],['Surge','surge']]){
+        await panel.get('[data-format="'+name+'"]').trigger('click')
+        expect(panel.get('textarea').element.value).toBe(link+'?format='+format)
+        expect(panel.get('[data-testid="managed-import"]').text()).toContain('一键导入 '+(name==='V2Ray'?'v2rayNG':name))
+        expect(panel.findAll('[data-testid="managed-copy-link"]')).toHaveLength(1)
+        await panel.get('[data-testid="managed-copy-link"]').trigger('click')
+        await flushPromises()
+        expect(copy).toHaveBeenLastCalledWith(link+'?format='+format)
     }
     expect(copy).toHaveBeenCalledTimes(4)
 })
@@ -81,7 +87,8 @@ it('preserves built-in downloads on first add and serves the new list',async()=>
 })
 it.each([0,3e9])('does not offer import for unavailable accounts %i',async total=>{
     await login(false,total)
-    expect(workspaceView.find('.choices').exists()).toBe(false)
+    expect(workspaceView.find('[data-testid="managed-link-value"]').exists()).toBe(false)
+    expect(workspaceView.find('[data-testid="managed-import"]').exists()).toBe(false)
     expect(workspaceView.text()).not.toContain('便捷导入')
 })
 it('shows real accounts without legacy onboarding or an import for the admin key',async()=>{
@@ -110,12 +117,14 @@ it('uses the same workspace for a separately authorized administrator and a memb
     const owner={up:1e9,down:2e9,total:700e9}
     fetch.mockImplementation(async(url)=>({ok:true,json:async()=>url.endsWith('/link/personal')?{url:ownerLink}:url.endsWith('/workspace')?{nodes:[{name:'Owner node',type:'ss',clash:'mock'}]}:{users:[owner],updated:1700000000}}))
     await router.push('/dashboard')
-    workspaceView=mount(SwiftWorkspace,{props:{admin:true},global:{plugins:[router,createPinia()],stubs:{StatCards:{props:['formattedTotalRemainingTraffic'],template:'<div>{{ formattedTotalRemainingTraffic }}</div>'}}}})
+    workspaceView=mount(SwiftWorkspace,{props:{admin:true},global:{plugins:[router,createPinia(),createI18n({initialLocale:'zh-CN'})],stubs:{StatCards:{props:['formattedTotalRemainingTraffic'],template:'<div>{{ formattedTotalRemainingTraffic }}</div>'}}}})
     await flushPromises()
     expect(workspaceView.text()).toContain('697 GB')
     expect(workspaceView.text()).toContain('管理员')
     expect(workspaceView.text()).toContain('管理成员')
     expect(adminWorkspace.value.usage.users[0].total).toBe(700e9)
+    expect(workspaceView.get('[data-testid="managed-link-value"]').element.value).toBe(ownerLink)
+    expect(workspaceView.html()).not.toContain(link)
     expect(memberWorkspace.value).toBeNull()
     await router.push('/dashboard/nodes')
     expect(workspaceView.text()).toContain('Owner node')

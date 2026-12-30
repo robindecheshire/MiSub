@@ -80,6 +80,9 @@ onUnmounted(() => {
 });
 watch(() => route.path, () => { notice.value = ''; search.value = ''; manageMembers.value = false; showQR.value = false; qrUrl.value = ''; });
 watch(showQR, (shown) => { if (!shown) qrUrl.value = ''; });
+watch([canImport, () => workspace.value?.subscription], ([ready, subscription], [wasReady, previous]) => {
+    if (!ready || (wasReady && subscription !== previous)) { showQR.value = false; qrUrl.value = ''; }
+}, { flush: 'sync' });
 
 async function copy(value) {
     if (!canImport.value || !value) return;

@@ -5,7 +5,7 @@
     import { getProfileShareIdentifier } from '../../utils/profile-link.js';
     import CopyButton from '../ui/CopyButton.vue';
     import SwiftLink from '../SwiftLink.vue';
-    import SwiftImport from '../SwiftImport.vue';
+    import SwiftManagedLink from '../SwiftManagedLink.vue';
     import { loadAdminLink, SWIFT_SUBSCRIPTION_ORIGIN } from '../../lib/adminLink.js';
 
     const props = defineProps({
@@ -33,9 +33,6 @@
     const effectiveProfiles = computed(() => managed.value ? [] : (props.profiles || []));
     const personalSubscription = Symbol('personal subscription');
     const loadPersonalLink = (account) => loadAdminLink(SWIFT_SUBSCRIPTION_ORIGIN, account);
-    const openImport = ref('');
-    const showManagedImport = ref(false);
-    const copyImportLink = async (url) => { await navigator.clipboard.writeText(url); openImport.value = ''; };
 
     const formatLabel = (format) => {
         if (format === 'universal') return t('dashboard.linkCard.universalFormat');
@@ -249,8 +246,15 @@
                 </select>
             </div>
 
+            <SwiftManagedLink
+                v-if="managed"
+                :subscription="managedSubscription"
+                :active="managedActive"
+                :loading="managedLoading"
+                @qrcode="(url, title) => emit('qrcode', url, title)"
+            />
             <SwiftLink
-                v-if="selectedId === personalSubscription"
+                v-else-if="selectedId === personalSubscription"
                 account="personal"
                 :load-link="loadPersonalLink"
             />
@@ -277,7 +281,7 @@
                 </div>
             </div>
 
-            <div v-if="selectedId !== personalSubscription" class="relative list-item-animation" style="--delay-index: 4">
+            <div v-if="!managed && selectedId !== personalSubscription" class="relative list-item-animation" style="--delay-index: 4">
                 <!-- 链接不可用时用可换行的文本块展示原因，避免单行 input 把文案截断 -->
                 <div
                     v-if="!isLinkValid"
@@ -288,7 +292,7 @@
                 <input
                     v-else
                     type="text"
-                    :value="managed ? '专属链接 · 点击右侧复制' : qrLink"
+                    :value="qrLink"
                     readonly
                     class="w-full min-h-12 text-sm text-gray-600 dark:text-gray-300 bg-gray-100/80 dark:bg-gray-800/60 misub-radius-lg pl-3 pr-24 py-3 border border-gray-200/70 dark:border-white/10 focus-visible:outline-hidden focus-visible:ring-2 font-mono input-enhanced focus-visible:ring-primary-500"
                     :aria-label="t('dashboard.linkCard.linkField')"
@@ -361,11 +365,6 @@
                     {{ t('dashboard.linkCard.autoTokenWarning') }}
                 </span>
             </p>
-            <div v-if="managed && managedActive" class="mt-4 border-t border-gray-100 pt-3 dark:border-white/10">
-                <button type="button" class="text-sm font-medium text-primary-600 dark:text-primary-400" :aria-expanded="showManagedImport" @click="showManagedImport = !showManagedImport">{{ showManagedImport ? '收起便捷导入' : '便捷导入' }}</button>
-                <SwiftImport v-if="showManagedImport" :url="managedSubscription" />
-                <RouterLink v-else to="/help" class="float-right text-xs text-gray-500">使用教程 ↗</RouterLink>
-            </div>
         </div>
     </div>
 </template>
