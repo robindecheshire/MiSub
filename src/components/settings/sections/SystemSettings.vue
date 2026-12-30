@@ -209,16 +209,16 @@ CREATE INDEX IF NOT EXISTS idx_settings_updated_at ON settings(updated_at);`;
 
                 <div
                     v-if="settings.storageType === 'kv'"
-                    class="mt-4 p-4 bg-blue-50/80 dark:bg-blue-900/20 misub-radius-lg border border-blue-100/80 dark:border-blue-800/60"
+                    class="mt-4 p-4 bg-red-50/80 dark:bg-red-900/20 misub-radius-lg border border-red-100/80 dark:border-red-800/60"
                 >
-                    <h4 class="text-sm font-medium text-blue-800 dark:text-blue-300 mb-2">
+                    <h4 class="text-sm font-medium text-red-800 dark:text-red-300 mb-2">
                         {{ t('systemSettings.migrateToD1') }}
                     </h4>
-                    <p class="text-xs text-blue-600 dark:text-blue-400 mb-3">
+                    <p class="text-xs text-red-600 dark:text-red-400 mb-3">
                         {{ t('systemSettings.d1MigrationDesc') }}
                     </p>
                     <ol
-                        class="list-decimal list-inside text-xs text-blue-600 dark:text-blue-400 mb-3 space-y-1"
+                        class="list-decimal list-inside text-xs text-red-600 dark:text-red-400 mb-3 space-y-1"
                     >
                         <li><span v-html="t('systemSettings.d1StepCreate')"></span></li>
                         <li><span v-html="t('systemSettings.d1StepSchema')"></span></li>
@@ -227,7 +227,7 @@ CREATE INDEX IF NOT EXISTS idx_settings_updated_at ON settings(updated_at);`;
                     <div class="flex flex-col sm:flex-row gap-3">
                         <button
                             @click="emit('migrate')"
-                            class="px-4 py-2 text-sm font-medium text-white misub-radius-lg transition-colors duration-200 bg-blue-600 hover:bg-blue-700 flex items-center justify-center min-w-[120px] shadow-sm"
+                            class="px-4 py-2 text-sm font-medium text-white misub-radius-lg transition-colors duration-200 bg-red-600 hover:bg-red-700 flex items-center justify-center min-w-[120px] shadow-sm"
                         >
                             {{ t('systemSettings.startMigration') }}
                         </button>

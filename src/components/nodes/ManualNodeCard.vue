@@ -61,7 +61,7 @@
                     style: 'bg-slate-500/20 text-slate-500 dark:text-slate-400',
                 };
             case 'vless':
-                return { text: 'VLESS', style: 'bg-blue-500/20 text-blue-500 dark:text-blue-400' };
+                return { text: 'VLESS', style: 'bg-red-500/20 text-red-500 dark:text-red-400' };
             case 'hysteria2':
                 return {
                     text: 'HY2',

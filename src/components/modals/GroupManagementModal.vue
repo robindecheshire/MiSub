@@ -274,8 +274,8 @@
                     </template>
                 </draggable>
 
-                <div v-if="isDraggable" class="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                    <p class="text-xs text-blue-700 dark:text-blue-300 flex items-start gap-2">
+                <div v-if="isDraggable" class="mt-4 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg">
+                    <p class="text-xs text-red-700 dark:text-red-300 flex items-start gap-2">
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             class="h-4 w-4 mt-0.5 shrink-0"

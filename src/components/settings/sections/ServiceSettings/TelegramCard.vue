@@ -129,7 +129,7 @@
                         v-model="settings.BotToken"
                         type="text"
                         placeholder="123456:ABC-DEF..."
-                        class="block w-full px-3 py-2 bg-gray-50 dark:bg-gray-900/50 border border-gray-300 dark:border-gray-600 misub-radius-lg shadow-xs focus-visible:ring-1 focus-visible:ring-blue-500 focus:border-blue-500 sm:text-sm dark:text-white transition-colors"
+                        class="block w-full px-3 py-2 bg-gray-50 dark:bg-gray-900/50 border border-gray-300 dark:border-gray-600 misub-radius-lg shadow-xs focus-visible:ring-1 focus-visible:ring-red-500 focus:border-red-500 sm:text-sm dark:text-white transition-colors"
                     />
                     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                         {{ t('settings.telegramBotTokenHint') }}
@@ -143,7 +143,7 @@
                         v-model="settings.ChatID"
                         type="text"
                         placeholder="123456789"
-                        class="block w-full px-3 py-2 bg-gray-50 dark:bg-gray-900/50 border border-gray-300 dark:border-gray-600 misub-radius-lg shadow-xs focus-visible:ring-1 focus-visible:ring-blue-500 focus:border-blue-500 sm:text-sm dark:text-white transition-colors"
+                        class="block w-full px-3 py-2 bg-gray-50 dark:bg-gray-900/50 border border-gray-300 dark:border-gray-600 misub-radius-lg shadow-xs focus-visible:ring-1 focus-visible:ring-red-500 focus:border-red-500 sm:text-sm dark:text-white transition-colors"
                     />
                     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                         {{ t('settings.telegramChatIdHint') }}
@@ -154,7 +154,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center gap-3">
                 <button
                     type="button"
-                    class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium misub-radius-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                    class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium misub-radius-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
                     :disabled="isTesting || !settings.BotToken || !settings.ChatID"
                     @click="testNotification"
                 >
@@ -352,7 +352,7 @@
                         class="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 text-sm font-medium misub-radius-md border transition-colors flex-1"
                         :class="
                             showSetupGuide
-                                ? 'bg-blue-50 dark:bg-blue-900/30 border-blue-300 dark:border-blue-700 text-blue-700 dark:text-blue-300'
+                                ? 'bg-red-50 dark:bg-red-900/30 border-red-300 dark:border-red-700 text-red-700 dark:text-red-300'
                                 : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                         "
                         @click="showSetupGuide = !showSetupGuide"
@@ -376,10 +376,10 @@
 
                 <div
                     v-if="showSetupGuide"
-                    class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 misub-radius-md p-4"
+                    class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 misub-radius-md p-4"
                 >
                     <ol
-                        class="list-decimal list-inside space-y-2 text-sm text-blue-700 dark:text-blue-300"
+                        class="list-decimal list-inside space-y-2 text-sm text-red-700 dark:text-red-300"
                     >
                         <li>{{ t('settings.telegramSetupStep1') }}</li>
                         <li>{{ t('settings.telegramSetupStep2') }}</li>

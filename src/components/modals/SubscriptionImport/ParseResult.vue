@@ -27,9 +27,9 @@
         <!-- 加载状态 -->
         <div
             v-if="isLoading"
-            class="flex items-center space-x-2 text-sm text-blue-600 dark:text-blue-400"
+            class="flex items-center space-x-2 text-sm text-red-600 dark:text-red-400"
         >
-            <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-600"></div>
+            <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-red-600"></div>
             <span>{{ parseStatus || t('importNodes.processing') }}</span>
         </div>
 

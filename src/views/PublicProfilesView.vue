@@ -278,7 +278,7 @@
     const getPlatformStyle = (p) => {
         const map = {
             windows:
-                'bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30',
+                'bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-300 border border-red-200 dark:border-red-500/30',
             macos: 'bg-slate-100 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300 border border-slate-200 dark:border-slate-500/30',
             linux: 'bg-orange-100 text-orange-800 dark:bg-orange-500/20 dark:text-orange-300 border border-orange-200 dark:border-orange-500/30',
             android:
@@ -660,7 +660,7 @@
                                                 :key="platform"
                                                 class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium border"
                                                 :class="{
-                                                    'bg-blue-50 text-blue-600 border-blue-200 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-900/50':
+                                                    'bg-red-50 text-red-600 border-red-200 dark:bg-red-900/20 dark:text-red-300 dark:border-red-900/50':
                                                         platform === 'windows',
                                                     'bg-gray-100 text-gray-600 border-gray-200 dark:bg-gray-700/50 dark:text-gray-300 dark:border-gray-600':
                                                         platform === 'macos' || platform === 'ios',

@@ -198,7 +198,7 @@
         red: 'bg-red-500',
         orange: 'bg-orange-500',
         green: 'bg-red-500',
-        blue: 'bg-blue-500',
+        blue: 'bg-red-500',
     };
 
     const protocolColorMap = {
@@ -209,7 +209,7 @@
         orange: 'text-orange-500 dark:text-orange-400',
         orange: 'text-orange-500 dark:text-orange-400',
         orange: 'text-orange-500 dark:text-orange-400',
-        blue: 'text-blue-500 dark:text-blue-400',
+        blue: 'text-red-500 dark:text-red-400',
         red: 'text-red-500 dark:text-red-400',
         lime: 'text-lime-500 dark:text-lime-400',
         red: 'text-red-500 dark:text-red-400',

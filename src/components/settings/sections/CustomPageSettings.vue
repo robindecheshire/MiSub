@@ -222,35 +222,35 @@
                     </div>
 
                     <div
-                        class="flex items-center justify-between p-4 bg-blue-50/70 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/30 misub-radius-lg"
+                        class="flex items-center justify-between p-4 bg-red-50/70 dark:bg-red-900/10 border border-red-100 dark:border-red-900/30 misub-radius-lg"
                     >
                         <div class="flex-1 mr-4">
-                            <p class="text-sm font-medium text-blue-900 dark:text-blue-200">
+                            <p class="text-sm font-medium text-red-900 dark:text-red-200">
                                 {{ t('settings.customPageExternalStylesDisabled') }}
                             </p>
-                            <p class="text-xs text-blue-700/80 dark:text-blue-300/80 mt-0.5">
+                            <p class="text-xs text-red-700/80 dark:text-red-300/80 mt-0.5">
                                 {{ t('settings.customPageExternalStylesDisabledDesc') }}
                             </p>
                         </div>
                         <span
-                            class="px-2.5 py-1 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 text-xs font-medium"
+                            class="px-2.5 py-1 rounded-full bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 text-xs font-medium"
                             >{{ t('settings.customPageFixedDisabled') }}</span
                         >
                     </div>
 
                     <div
-                        class="flex items-center justify-between p-4 bg-blue-50/70 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/30 misub-radius-lg"
+                        class="flex items-center justify-between p-4 bg-red-50/70 dark:bg-red-900/10 border border-red-100 dark:border-red-900/30 misub-radius-lg"
                     >
                         <div class="flex-1 mr-4">
-                            <p class="text-sm font-medium text-blue-900 dark:text-blue-200">
+                            <p class="text-sm font-medium text-red-900 dark:text-red-200">
                                 {{ t('settings.customPageScriptsDisabled') }}
                             </p>
-                            <p class="text-xs text-blue-700/80 dark:text-blue-300/80 mt-0.5">
+                            <p class="text-xs text-red-700/80 dark:text-red-300/80 mt-0.5">
                                 {{ t('settings.customPageScriptsDisabledDesc') }}
                             </p>
                         </div>
                         <span
-                            class="px-2.5 py-1 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 text-xs font-medium"
+                            class="px-2.5 py-1 rounded-full bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 text-xs font-medium"
                             >{{ t('settings.customPageFixedDisabled') }}</span
                         >
                     </div>

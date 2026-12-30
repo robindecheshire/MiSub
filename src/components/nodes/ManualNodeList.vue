@@ -60,7 +60,7 @@
         const p = protocol.value;
         const styles = {
             anytls: { text: 'AnyTLS', style: 'bg-slate-500/20 text-slate-500 dark:text-slate-400' },
-            vless: { text: 'VLESS', style: 'bg-blue-500/20 text-blue-500 dark:text-blue-400' },
+            vless: { text: 'VLESS', style: 'bg-red-500/20 text-red-500 dark:text-red-400' },
             hysteria2: {
                 text: 'HY2',
                 style: 'bg-red-500/20 text-red-500 dark:text-red-400',

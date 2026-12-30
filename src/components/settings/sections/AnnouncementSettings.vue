@@ -186,7 +186,7 @@
                 <div
                     class="bg-white dark:bg-gray-800 misub-radius-md shadow-sm border p-4"
                     :class="{
-                        'border-blue-100 bg-blue-50/50 dark:border-blue-900/30 dark:bg-blue-900/10':
+                        'border-red-100 bg-red-50/50 dark:border-red-900/30 dark:bg-red-900/10':
                             announcement.type === 'info',
                         'border-red-100 bg-red-50/50 dark:border-red-900/30 dark:bg-red-900/10':
                             announcement.type === 'success',
@@ -198,7 +198,7 @@
                 >
                     <div class="flex items-start gap-3">
                         <div class="flex-shrink-0 mt-0.5">
-                            <span v-if="announcement.type === 'info'" class="text-blue-500"
+                            <span v-if="announcement.type === 'info'" class="text-red-500"
                                 >ℹ️</span
                             >
                             <span v-if="announcement.type === 'success'" class="text-red-500"

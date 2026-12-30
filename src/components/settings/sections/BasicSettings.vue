@@ -708,7 +708,7 @@
                         </div>
 
                         <div
-                            class="flex items-start gap-2 text-xs text-blue-600 dark:text-blue-400 bg-blue-50/80 dark:bg-blue-900/20 p-2.5 misub-radius-md"
+                            class="flex items-start gap-2 text-xs text-red-600 dark:text-red-400 bg-red-50/80 dark:bg-red-900/20 p-2.5 misub-radius-md"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"

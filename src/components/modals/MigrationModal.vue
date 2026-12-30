@@ -200,12 +200,12 @@ CREATE INDEX IF NOT EXISTS idx_settings_updated_at ON settings(updated_at);`;
                 <!-- Step 1: Checklist -->
                 <div v-if="step === 'check'" class="flex-1 space-y-4">
                     <div
-                        class="bg-blue-50 dark:bg-blue-900/20 p-4 misub-radius-md border border-blue-100 dark:border-blue-800"
+                        class="bg-red-50 dark:bg-red-900/20 p-4 misub-radius-md border border-red-100 dark:border-red-800"
                     >
-                        <h4 class="font-medium text-blue-800 dark:text-blue-300 mb-2">
+                        <h4 class="font-medium text-red-800 dark:text-red-300 mb-2">
                             {{ t('d1Migration.precheckHeading') }}
                         </h4>
-                        <p class="text-sm text-blue-600 dark:text-blue-400 mb-4 leading-relaxed">
+                        <p class="text-sm text-red-600 dark:text-red-400 mb-4 leading-relaxed">
                             {{ t('d1Migration.introText') }}<br />
                             {{ t('d1Migration.confirmChecklist') }}
                         </p>

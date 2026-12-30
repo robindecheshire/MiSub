@@ -375,7 +375,7 @@
     // 获取协议类型的显示样式
     const getProtocolStyle = (protocol) => {
         const styles = {
-            vmess: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
+            vmess: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
             vless: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
             trojan: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
             ss: 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200',
@@ -623,7 +623,7 @@
                     >
                         <div class="flex items-center gap-4">
                             <div
-                                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400"
+                                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400"
                             >
                                 <svg
                                     class="h-6 w-6"
@@ -651,7 +651,7 @@
                             </div>
                         </div>
                         <div
-                            class="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-blue-500/10 transition-colors pointer-events-none"
+                            class="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-red-500/10 transition-colors pointer-events-none"
                         ></div>
                     </div>
 

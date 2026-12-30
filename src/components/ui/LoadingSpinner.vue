@@ -33,7 +33,7 @@
 
     const colorClasses = {
         red: 'text-red-600 dark:text-red-400',
-        blue: 'text-blue-600 dark:text-blue-400',
+        blue: 'text-red-600 dark:text-red-400',
         green: 'text-red-600 dark:text-red-400',
         red: 'text-red-600 dark:text-red-400',
     };

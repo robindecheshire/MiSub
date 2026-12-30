@@ -93,7 +93,7 @@
             </div>
             <button
                 @click="showCronGuide = !showCronGuide"
-                class="shrink-0 whitespace-nowrap pt-1 text-blue-600 hover:text-blue-500 text-xs font-medium"
+                class="shrink-0 whitespace-nowrap pt-1 text-red-600 hover:text-red-500 text-xs font-medium"
             >
                 {{ showCronGuide ? t('settings.cronHideGuide') : t('settings.cronShowGuide') }}
             </button>
@@ -109,7 +109,7 @@
                 v-model="settings.cronSecret"
                 :disabled="!cronAvailable"
                 :placeholder="t('settings.cronSecretPlaceholder')"
-                class="block w-full px-3 py-2.5 bg-white/70 dark:bg-gray-900/50 border border-gray-200/80 dark:border-white/10 misub-radius-lg shadow-sm focus-visible:ring-2 focus-visible:ring-blue-500/40 focus:border-blue-500 sm:text-sm dark:text-white transition-colors"
+                class="block w-full px-3 py-2.5 bg-white/70 dark:bg-gray-900/50 border border-gray-200/80 dark:border-white/10 misub-radius-lg shadow-sm focus-visible:ring-2 focus-visible:ring-red-500/40 focus:border-red-500 sm:text-sm dark:text-white transition-colors"
             />
             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                 {{ t('settings.cronSecretHint') }}
@@ -142,15 +142,15 @@
             </div>
 
             <div
-                class="bg-blue-50/70 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/60 misub-radius-md p-3 space-y-2"
+                class="bg-red-50/70 dark:bg-red-900/20 border border-red-100 dark:border-red-800/60 misub-radius-md p-3 space-y-2"
             >
                 <div class="flex items-start gap-2">
-                    <span class="text-blue-500 mt-0.5">🔐</span>
+                    <span class="text-red-500 mt-0.5">🔐</span>
                     <div>
-                        <p class="text-xs font-medium text-blue-700 dark:text-blue-300">
+                        <p class="text-xs font-medium text-red-700 dark:text-red-300">
                             {{ t('settings.cronRecommendedSecurity') }}
                         </p>
-                        <p class="text-xs text-blue-600/80 dark:text-blue-200/80 mt-0.5">
+                        <p class="text-xs text-red-600/80 dark:text-red-200/80 mt-0.5">
                             {{ t('settings.cronBearerHint') }}
                         </p>
                     </div>
@@ -159,7 +159,7 @@
                     type="text"
                     :value="cronHeaderCommand"
                     readonly
-                    class="block w-full px-3 py-2 bg-white/70 dark:bg-gray-950/40 border border-blue-100 dark:border-blue-800/70 rounded-lg text-xs font-mono text-gray-700 dark:text-gray-200"
+                    class="block w-full px-3 py-2 bg-white/70 dark:bg-gray-950/40 border border-red-100 dark:border-red-800/70 rounded-lg text-xs font-mono text-gray-700 dark:text-gray-200"
                     :aria-label="t('settings.cronCommandLabel')"
                 />
             </div>

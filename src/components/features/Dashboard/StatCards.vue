@@ -253,7 +253,7 @@
                     :class="
                         hasNodeWarning
                             ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'
-                            : 'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400'
+                            : 'bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400'
                     "
                 >
                     <svg

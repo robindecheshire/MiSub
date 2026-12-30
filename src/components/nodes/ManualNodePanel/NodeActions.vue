@@ -123,7 +123,7 @@
 
                 <span
                     v-if="searchTerm"
-                    class="mt-2 w-full rounded-full bg-blue-100 px-2.5 py-0.5 text-sm font-semibold text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 sm:mt-0 sm:w-auto"
+                    class="mt-2 w-full rounded-full bg-red-100 px-2.5 py-0.5 text-sm font-semibold text-red-700 dark:bg-red-500/20 dark:text-red-300 sm:mt-0 sm:w-auto"
                 >
                     {{
                         t('manualNodes.searchResult', {

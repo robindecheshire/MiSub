@@ -6,12 +6,12 @@
 
 <template>
     <div
-        class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 misub-radius-md p-3"
+        class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 misub-radius-md p-3"
     >
-        <h4 class="text-sm font-medium text-blue-800 dark:text-blue-200 mb-2">
+        <h4 class="text-sm font-medium text-red-800 dark:text-red-200 mb-2">
             {{ t('formatDetector.heading') }}
         </h4>
-        <ul class="text-xs text-blue-700 dark:text-blue-300 space-y-1">
+        <ul class="text-xs text-red-700 dark:text-red-300 space-y-1">
             <li>
                 • <strong>{{ t('formatDetector.base64') }}</strong
                 >：{{ t('formatDetector.base64Desc') }}

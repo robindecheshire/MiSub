@@ -16,7 +16,7 @@
 
     const toneClassMap = {
         red: 'bg-red-500/10 text-red-600 dark:text-red-300',
-        blue: 'bg-blue-500/10 text-blue-600 dark:text-blue-300',
+        blue: 'bg-red-500/10 text-red-600 dark:text-red-300',
         green: 'bg-red-500/10 text-red-600 dark:text-red-300',
         red: 'bg-red-500/10 text-red-600 dark:text-red-300',
         orange: 'bg-orange-500/10 text-orange-600 dark:text-orange-300',
