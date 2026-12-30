@@ -70,8 +70,12 @@ async function request(change=null){
 
 <template>
   <div class="space-y-6">
-  <details v-if="!admin" class="info misub-radius-lg border border-gray-100/80 bg-white/85 p-4 shadow-sm sm:p-5 dark:border-white/10 dark:bg-gray-900/75">
-    <summary class="cursor-pointer font-semibold text-primary-600 dark:text-primary-400">使用公告</summary>
+  <div :class="{ 'account-columns': !admin }">
+  <section v-if="!admin" class="info rounded-3xl border border-gray-200 bg-white p-5 sm:p-7 dark:border-gray-700 dark:bg-gray-900">
+    <h2 class="flex items-center gap-2 font-semibold text-primary-600 dark:text-primary-400">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9h6l11-5v16L9 15H3zM9 9v6M5 15l2 6h4l-2-6"/></svg>
+      使用公告
+    </h2>
     <h1>欢迎使用 Swift Cloud</h1>
     <p>首次使用时，粘贴收到的个人订阅链接，再选择已安装的客户端。已有订阅的设备只需刷新配置。</p>
     <h3>线路与流量</h3>
@@ -83,8 +87,8 @@ async function request(change=null){
       <li>请勿用于扫描、群发或其他滥用行为。大文件同步前，请留意剩余额度。</li>
       <li>若连接异常，先刷新订阅并检查设备时间，再尝试同地区的其他线路。</li>
     </ul>
-  </details>
-  <section class="sc misub-radius-lg border border-gray-100/80 bg-white/85 p-4 text-gray-900 shadow-sm sm:p-5 dark:border-white/10 dark:bg-gray-900/75 dark:text-white">
+  </section>
+  <section class="sc min-w-0 rounded-3xl border border-gray-200 bg-white p-5 text-gray-900 shadow-sm sm:p-7 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
     <div class="line">
       <div>
         <h2 class="text-xl font-bold">{{admin?'共享用户管理':'我的订阅'}}</h2>
@@ -158,6 +162,7 @@ async function request(change=null){
     </template>
     <div role="status" class="mt-3">{{note}}</div>
   </section>
+  </div>
   <SwiftWorkspace
     v-if="!admin && data?.users.some(u => status(u) === '正常')"
     :key="token"
@@ -169,6 +174,11 @@ async function request(change=null){
 </template>
 
 <style scoped>
+.account-columns{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:880px){
+  .account-columns{display:flex;flex-direction:column-reverse;gap:16px}
+  .account-columns>section{width:100%}
+}
 .info{font-size:15px;line-height:1.8}
 .info h1{font-size:clamp(23px,3vw,31px);line-height:1.25;margin-top:26px;font-weight:750}
 .info h3{font-size:18px;font-weight:700;margin:22px 0 10px}
