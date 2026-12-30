@@ -3,6 +3,7 @@ import { createPinia } from 'pinia';
 import { describe, expect, it } from 'vitest';
 import SwiftManagedLink from '../../src/components/SwiftManagedLink.vue';
 import { SWIFT_SUBSCRIPTION_ORIGIN } from '../../src/lib/adminLink.js';
+import { managedClientImport } from '../../src/lib/managedClientImport.js';
 import { createI18n } from '../../src/i18n/index.js';
 
 const link = SWIFT_SUBSCRIPTION_ORIGIN + '/s/' + 'a'.repeat(43);
@@ -12,6 +13,26 @@ const view = (props, locale = 'zh-CN') => mount(SwiftManagedLink, {
 });
 
 describe('integrated managed link card', () => {
+    it('renders the authentic bundled brand artwork rather than generic client placeholders', () => {
+        const wrapper = view({subscription: link, active: true});
+        for (const [id, filename] of [['Clash','clash-verge-rev-official.png'], ['V2Ray','v2rayng-official.png'], ['Shadowrocket','shadowrocket-official.jpg'], ['Surge','surge-official.jpg']]) {
+            expect(wrapper.get('[data-format='+id+'] img').attributes('src')).toBe('/icons/clients/'+filename);
+        }
+        wrapper.unmount();
+    });
+    it('encodes the own Clash-format address for the official desktop scheme, without launching a client', () => {
+        const clash = link + '?format=clash';
+        const uri = new URL(managedClientImport('Clash', clash));
+        expect(uri.protocol).toBe('clash:');
+        expect(uri.hostname).toBe('install-config');
+        expect(uri.searchParams.get('url')).toBe(clash);
+        expect(managedClientImport('V2Ray', link+'?format=base64')).toBe('v2rayng://install-sub?url='+encodeURIComponent(link+'?format=base64'));
+        expect(managedClientImport('Shadowrocket', link+'?format=shadowrocket')).toBe('shadowrocket://add/sub://'+btoa(link+'?format=shadowrocket')+'?remark=SC-Meter');
+        expect(managedClientImport('Surge', link+'?format=surge')).toBe('surge:///install-config?url='+encodeURIComponent(link+'?format=surge'));
+        expect(managedClientImport('Clash', link+'?format=base64')).toBe('');
+        expect(managedClientImport('universal', link)).toBe('');
+        expect(managedClientImport('Clash', 'https://example.org/s/'+'a'.repeat(43)+'?format=clash')).toBe('');
+    });
     it('keeps display, QR and copy on the same current client format', async () => {
         const wrapper = view({subscription: link, active: true});
         expect(wrapper.get('textarea').element.value).toBe(link);
