@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import RouteProgress from '../../src/components/ui/RouteProgress.vue';
 import { setLocale } from '../../src/i18n/index.js';
 
-const BAR = 'div.bg-gradient-to-r';
+const BAR = '[data-route-progress]';
 
 const mountProgress = (props = {}) =>
     mount(RouteProgress, {

@@ -187,10 +187,12 @@ function qrcode(url, title) {
             <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1.05fr)] gap-6 items-stretch" data-testid="managed-dashboard-columns">
                 <div class="min-w-0 space-y-6" data-testid="managed-dashboard-left">
                     <section :class="card" class="h-full scroll-mt-28" ref="monthlyCard" data-testid="monthly-usage-card">
-                        <div class="flex flex-wrap justify-between items-start gap-2">
-                            <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{{ tr('monthly') }}</h2>
-                            <div class="flex flex-wrap items-center justify-end gap-2"><span class="text-xs text-gray-500">{{ tr('reset') }}</span><button type="button" class="text-xs font-medium rounded-md px-2 py-1 text-primary-600 hover:bg-primary-50 dark:hover:bg-white/10" :aria-expanded="showTrafficDetails" aria-controls="traffic-details" @click="showTrafficDetails=!showTrafficDetails">{{ showTrafficDetails ? tr('hideDetails') : tr('expand') }} {{ showTrafficDetails ? '⌃' : '⌄' }}</button></div>
-                        </div>
+                        <h2>
+                            <button type="button" class="sc-month-toggle flex w-full flex-wrap items-center justify-between gap-2 rounded-lg text-left" :aria-expanded="showTrafficDetails" aria-controls="traffic-details" @click="showTrafficDetails=!showTrafficDetails">
+                                <span class="text-lg font-semibold text-gray-900 dark:text-white">{{ tr('monthly') }}</span>
+                                <span class="text-xs text-gray-500">{{ tr('reset') }}</span>
+                            </button>
+                        </h2>
                         <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">{{ tr('upload') }} {{ formatBytes(user.up) }} · {{ tr('download') }} {{ formatBytes(user.down) }}</p>
                         <div id="traffic-details" :data-testid="showTrafficDetails ? 'swift-traffic-details' : undefined">
                         <div v-for="region in regions" :key="region.key" class="mt-4">

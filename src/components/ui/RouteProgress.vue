@@ -80,8 +80,8 @@
     <div class="pointer-events-none fixed inset-x-0 top-0 z-[120]" aria-hidden="true">
         <div v-show="visible" class="h-[2px] w-full bg-transparent">
             <div
-                class="h-full rounded-r-full bg-gradient-to-r from-red-500 via-red-500 to-red-500 transition-[width,opacity] duration-200 ease-out"
-                :style="barStyle"
+                class="h-full rounded-r-full bg-sky-400/60 transition-[width,opacity] duration-200 ease-out"
+                data-route-progress :style="barStyle"
             ></div>
         </div>
     </div>
@@ -94,7 +94,7 @@
             aria-live="polite"
             data-route-loading
         >
-            <svg class="h-3.5 w-3.5 animate-spin text-red-500" fill="none" viewBox="0 0 24 24">
+            <svg class="h-3.5 w-3.5 animate-spin text-sky-500" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
                 <path class="opacity-80" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
             </svg>

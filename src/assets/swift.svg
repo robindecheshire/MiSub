@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 48" fill="none">
- <circle cx="36" cy="12" r="8" fill="#ffca42"/>
- <path d="M13 40a9 9 0 0 1-1-18 13 13 0 0 1 25 1 8.5 8.5 0 1 1 2 17z" fill="#c3e7ff"/>
- <path d="M3 4Q18 7 28 19Q34 16 38 20l8 2-8 2Q31 33 21 33L6 46l6-14-11 3 14-10Q14 15 3 4Z" fill="#2779b6"/>
- <path d="M14 25Q22 26 30 20Q38 15 50 16Q36 20 31 30Q21 37 11 36L20 30Z" fill="#59afe9"/>
- <path d="M19 32Q27 29 31 24Q29 34 12 38Z" fill="#fff"/>
- <circle cx="35" cy="21" r="1.15" fill="white"/>
+  <circle cx="41" cy="9" r="7" fill="#ffcb48"/>
+  <path fill="#2367a6" d="M23 28C16 22 14 9 1 2c15 2 26 9 30 20Z"/>
+  <path fill="#348ed1" d="M1 2c12 6 19 10 26 22l-5 2C16 19 14 10 1 2Z"/>
+  <path fill="#174e87" d="M0 35Q14 31 23 23L32 17Q38 12 43 17l5 1-5 2Q37 29 24 31L8 47l10-17Z"/>
+  <path fill="#f7fcff" d="M19 31Q27 29 34 22q4-3 8-2-7 10-23 11Z"/>
+  <path fill="#358fce" d="M24 26Q37 28 49 43 35 35 19 31Z"/>
+  <path fill="#66b8ee" d="M24 26Q39 27 49 43 39 33 24 30Z"/>
+  <circle cx="39" cy="17.6" r="1" fill="white"/>
 </svg>

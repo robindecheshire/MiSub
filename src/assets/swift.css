@@ -144,3 +144,6 @@
 @media(prefers-reduced-motion:no-preference){
  .swift-desk [data-testid=managed-node-list],.swift-desk .sc-view-grid{animation:sc-in .22s ease-out}
 }
+
+.sc-month-toggle{cursor:pointer;min-height:40px;margin-block:-6px}
+.sc-month-toggle:hover span:first-child,.sc-month-toggle:focus-visible span:first-child{color:var(--color-primary-600,#2779b6)}

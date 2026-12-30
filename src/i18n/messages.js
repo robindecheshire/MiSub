@@ -18,6 +18,7 @@ export const messages = {
             "empty": "正在累积真实历史数据",
             "emptyHelp": "首次采样前无历史，后续自动更新。",
             "restore": "恢复显示全部曲线",
+            "unmeasured": "暂无采样记录",
             "coverage": "已采集 {minutes} 分钟 · 缺失时段不计入累计",
             "asOf": "最新采样 {time} · UTC+8",
             "noBackfill": "历史从启用采样起记录。"
@@ -2014,6 +2015,7 @@ export const messages = {
             "empty": "Collecting traffic history",
             "emptyHelp": "History will appear as measurements arrive.",
             "restore": "Show all curves",
+            "unmeasured": "No samples",
             "coverage": "{minutes} min recorded · gaps excluded",
             "asOf": "Last sample {time} · UTC+8",
             "noBackfill": "History starts when sampling is enabled."

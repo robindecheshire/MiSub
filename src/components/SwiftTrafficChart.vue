@@ -6,7 +6,7 @@ import { formatTraffic, niceTrafficMax, trafficPath, trafficTicks } from '../lib
 const props=defineProps({history:Object,updated:Number})
 const {t,locale}=useI18n()
 const tr=(key,params)=>t('swiftTraffic.'+key,params)
-const hours=ref(72), hovered=ref(null), box=ref(null), width=ref(900), mode=ref('both'), hidden=ref([])
+const hours=ref(1), hovered=ref(null), box=ref(null), width=ref(900), mode=ref('both'), hidden=ref([])
 let observer
 onMounted(()=>{
     if(!box.value)return
@@ -21,7 +21,7 @@ const intervals=computed(()=>{
     const raw=Array.isArray(props.history?.intervals)?props.history.intervals:[]
     return raw.filter(p=>p&&[p.start,p.end,p.up,p.down].every(Number.isFinite)&&p.start>=rangeStart.value&&p.end<=end.value&&p.end>p.start&&p.up>=0&&p.down>=0).sort((a,b)=>a.end-b.end)
 })
-const start=computed(()=>intervals.value.length?Math.max(rangeStart.value,Math.min(intervals.value[0].start,end.value-120)):rangeStart.value)
+const start=rangeStart
 const points=computed(()=>{
     let up=0,down=0,last=null
     return intervals.value.map(p=>{
@@ -62,6 +62,7 @@ const series=computed(()=>visible.value.map(k=>{
         return {path,area:seg.length>1?path+' L'+x(seg.at(-1).end).toFixed(2)+','+bottom.value+' L'+x(seg[0].end).toFixed(2)+','+bottom.value+' Z':'',one:seg.length===1?seg[0]:null}
     })}
 }))
+const missingWidth=computed(()=>points.value.length?x(points.value[0].start)-left.value:0)
 const ticks=computed(()=>trafficTicks(start.value,end.value,right.value-left.value))
 const timeFmt=(time,options)=>new Intl.DateTimeFormat(locale.value,{...options,hourCycle:'h23',timeZone:'Asia/Shanghai'}).format(time*1000)
 const tickLabel=time=>{
@@ -77,6 +78,7 @@ const pick=e=>{
     const px=(e.clientX-bounds.left)*width.value/bounds.width,py=(e.clientY-bounds.top)*svgHeight.value/bounds.height
     if(px<left.value||px>right.value||py<top||py>bottom.value){hovered.value=null;return}
     const time=start.value+(px-left.value)/(right.value-left.value)*(end.value-start.value)
+    if(time<points.value[0].start){hovered.value=null;return}
     const best=closest(time)
     const tolerance=Math.max(best.end-best.start,(end.value-start.value)/Math.max(1,right.value-left.value)*8)
     hovered.value=Math.abs(best.end-time)<=tolerance?best:null
@@ -131,6 +133,10 @@ watch(points,ps=>{if(hovered.value)hovered.value=ps.find(p=>p.end===hovered.valu
                 <linearGradient id="swift-upload-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#14a36f" stop-opacity=".16"/><stop offset="100%" stop-color="#14a36f" stop-opacity=".015"/></linearGradient>
                 <linearGradient id="swift-download-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1687ef" stop-opacity=".17"/><stop offset="100%" stop-color="#1687ef" stop-opacity=".015"/></linearGradient>
             </defs>
+            <g v-if="missingWidth>2" data-testid="unmeasured">
+                <rect :x="left" :y="top" :width="missingWidth" :height="plotHeight" fill="currentColor" opacity=".055"/>
+                <text v-if="missingWidth>105" :x="left+missingWidth/2" :y="top+plotHeight*.39" text-anchor="middle" fill="currentColor" font-size="12">{{ tr('unmeasured') }}</text>
+            </g>
             <g v-for="n in [0,1,2,3,4]" :key="n">
                 <line :x1="left" :x2="right" :y1="top+plotHeight*n/4" :y2="top+plotHeight*n/4" stroke="currentColor" :stroke-opacity="n===4?.38:.13" stroke-width="1"/>
                 <text v-if="mode!=='total'" :x="left-7" :y="top+plotHeight*n/4+4" text-anchor="end" :font-size="width<500?9:11" fill="currentColor">{{ metric(rateMax*(1-n/4),true,1) }}</text>
