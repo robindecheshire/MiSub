@@ -224,11 +224,7 @@
                 </div>
             </div>
 
-            <div v-if="managed" class="mb-4 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
-                <span class="h-2 w-2 shrink-0 rounded-full bg-primary-500"></span>
-                {{ t('dashboard.linkCard.managedAccount') }}
-            </div>
-            <div v-else class="mb-4 list-item-animation" style="--delay-index: 2">
+            <div v-if="!managed" class="mb-4 list-item-animation" style="--delay-index: 2">
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{
                     t('dashboard.linkCard.selectContent')
                 }}</label>

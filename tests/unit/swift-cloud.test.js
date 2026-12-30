@@ -4,6 +4,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 import { createPinia } from 'pinia'
 import { createI18n } from '../../src/i18n/index.js'
 import SwiftAccounts from '../../src/components/SwiftAccounts.vue'
+import { managedClientImport } from '../../src/lib/managedClientImport.js'
 import SwiftWorkspace from '../../src/components/SwiftWorkspace.vue'
 import { endAdminWorkspace, endMemberWorkspace, adminWorkspace, memberWorkspace, refreshAdminWorkspace } from '../../src/stores/member-workspace.js'
 const link='https://x8v3kn7q2mf9wr6j4t.294815.xyz:9446/s/'+'a'.repeat(43)
@@ -50,15 +51,20 @@ it('shows the authenticated subscription and copies the selected format in one c
     expect(workspaceView.text()).not.toContain('新手使用指南')
     expect(workspaceView.text()).not.toContain('选择订阅内容')
     const panel=workspaceView.get('[data-testid="managed-subscription-link"]')
-    expect(panel.get('textarea').element.value).toBe(link)
-    expect(panel.findAll('[data-format]')).toHaveLength(8)
+    expect(panel.find('textarea').exists()).toBe(false)
+    expect(panel.find('[data-format=universal]').exists()).toBe(false)
+    expect(workspaceView.text()).not.toContain('Swift Cloud · 全部线路')
+    expect(panel.findAll('[data-format]')).toHaveLength(7)
     expect(panel.findAll('[data-format] img')).toHaveLength(7)
     expect(panel.find('[data-testid="managed-import"]').exists()).toBe(false)
     const copy=vi.spyOn(navigator.clipboard,'writeText').mockResolvedValue()
     for(const [name,format] of [['Clash','clash'],['V2Ray','base64'],['Shadowrocket','shadowrocket'],['Surge','surge'],['QuantumultX','quanx'],['Singbox','singbox'],['Surfboard','surfboard']]){
-        await panel.get('[data-format="'+name+'"]').trigger('click')
-        expect(panel.get('textarea').element.value).toBe(link+'?format='+format)
-        expect(panel.get('[data-testid="managed-import"]').text()).toContain('一键导入 '+({V2Ray:'v2rayNG',QuantumultX:'Quantumult X',Singbox:'sing-box'}[name]||name))
+        const anchor=panel.get('[data-format="'+name+'"]')
+        expect(anchor.element.tagName).toBe('A')
+        expect(anchor.attributes('href')).toBe(managedClientImport(name, link+'?format='+format))
+        anchor.element.addEventListener('click', e => e.preventDefault())
+        await anchor.trigger('click')
+        expect(panel.find('[data-testid="managed-import"]').exists()).toBe(false)
         expect(panel.findAll('[data-testid="managed-copy-link"]')).toHaveLength(1)
         await panel.get('[data-testid="managed-copy-link"]').trigger('click')
         await flushPromises()
@@ -128,7 +134,10 @@ it('uses the same workspace for a separately authorized administrator and a memb
     expect(workspaceView.text()).toContain('管理员')
     expect(workspaceView.text()).toContain('管理成员')
     expect(adminWorkspace.value.usage.users[0].total).toBe(700e9)
-    expect(workspaceView.get('[data-testid="managed-link-value"]').element.value).toBe(ownerLink)
+    expect(workspaceView.get('[data-format=Clash]').attributes('href')).toBe(managedClientImport('Clash', ownerLink+'?format=clash'))
+    expect(workspaceView.text()).toContain('日本·东京')
+    expect(workspaceView.text()).toContain('美国·俄勒冈')
+    expect(workspaceView.text()).toContain('新加坡')
     expect(workspaceView.html()).not.toContain(link)
     expect(memberWorkspace.value).toBeNull()
     await router.push('/dashboard/nodes')

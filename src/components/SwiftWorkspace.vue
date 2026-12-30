@@ -54,7 +54,7 @@ const profile = computed(() => ({
 const matching = computed(() => !search.value.trim() || 'swift cloud 全部线路'.includes(search.value.trim().toLowerCase()));
 const syncedAt = computed(() => workspace.value?.usage?.updated ? new Date(workspace.value.usage.updated * 1000).toLocaleString() : '尚未同步');
 const regionFlags = { JP: 'jp', US: 'us', SG: 'sg' };
-const regionNames = { JP: '东京', US: '俄勒冈', SG: '新加坡' };
+const regionNames = { JP: '日本·东京', US: '美国·俄勒冈', SG: '新加坡' };
 const regions = computed(() => user.value?.regions && Object.keys(user.value.regions).length
     ? Object.entries(user.value.regions).map(([code, data]) => ({ key: code, name: regionNames[code] || code, ...data }))
     : user.value ? [{ key: 'shared', name: '共享流量', up: user.value.up, down: user.value.down, total: user.value.total }] : []);
