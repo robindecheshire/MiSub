@@ -24,6 +24,7 @@ const MySubscriptionsView = () => import('../views/MySubscriptionsView.vue');
 const SettingsView = () => import('../views/SettingsView.vue');
 
 const HomeView = () => import('../views/HomeView.vue'); // [NEW] Wrapper View
+const HelpView = () => import('../views/HelpView.vue');
 
 let authContextResolver = () => ({ state: 'loading', loginPath: '/login' });
 
@@ -43,6 +44,12 @@ const routes = [
         name: 'Explore',
         component: HomeView,
         meta: { titleKey: 'pageTitles.publicPage', isPublic: true },
+    },
+    {
+        path: '/help',
+        name: 'Help',
+        component: HelpView,
+        meta: { title: 'Swift Cloud', isPublic: true },
     },
     {
         path: '/dashboard',
