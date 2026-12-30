@@ -16,10 +16,10 @@ describe('integrated managed link card', () => {
     it('renders the authentic bundled brand artwork rather than generic client placeholders', () => {
         const wrapper = view({subscription: link, active: true});
         const grid = wrapper.get('[data-testid="managed-format-grid"]');
-        expect(grid.classes()).toContain('grid');
-        expect(grid.classes()).toContain('min-[350px]:grid-cols-2');
+        expect(grid.classes()).toContain('flex');
+        expect(grid.classes()).toContain('flex-wrap');
         expect(grid.findAll('a')).toHaveLength(7);
-        expect(grid.findAll('a').every(button => button.classes().includes('w-full'))).toBe(true);
+        expect(grid.findAll('a').every(button => button.classes().includes('flex-none') && !button.classes().includes('w-full'))).toBe(true);
         for (const [id, filename] of [['Clash','clash-original.png'], ['QuantumultX','quantumultx-official.jpg'], ['Singbox','singbox-official.png'], ['Surfboard','surfboard-official.png'], ['V2Ray','v2rayng-official.png'], ['Shadowrocket','shadowrocket-official.jpg'], ['Surge','surge-official.jpg']]) {
             expect(wrapper.get('[data-format='+id+'] img').attributes('src')).toBe('/icons/clients/'+filename);
         }
@@ -45,7 +45,10 @@ describe('integrated managed link card', () => {
     });
     it('opens the dedicated scheme directly and keeps manual fallback scoped to the clicked client', async () => {
         const wrapper = view({subscription: link, active: true});
-        expect(wrapper.find('textarea').exists()).toBe(false);
+        expect(wrapper.get('textarea').element.value).toBe(link);
+        expect(wrapper.find('[data-testid="managed-base-copy"]').exists()).toBe(true);
+        await wrapper.get('[data-testid="managed-base-qr"]').trigger('click');
+        expect(wrapper.emitted('qrcode').at(-1)[0]).toBe(link);
         expect(wrapper.find('[data-format="universal"]').exists()).toBe(false);
         expect(wrapper.find('[data-testid="managed-import"]').exists()).toBe(false);
         expect(wrapper.find('[data-testid="managed-copy-link"]').exists()).toBe(false);
@@ -58,6 +61,7 @@ describe('integrated managed link card', () => {
         await wrapper.get('[data-testid="managed-qr-link"]').trigger('click');
         expect(wrapper.emitted('qrcode').at(-1)[0]).toBe(expected);
         await wrapper.setProps({subscription: nextLink});
+        expect(wrapper.get('textarea').element.value).toBe(nextLink);
         expect(wrapper.find('[data-testid="managed-copy-link"]').exists()).toBe(false);
         expect(wrapper.get('[data-format="Shadowrocket"]').attributes('href')).toBe(managedClientImport('Shadowrocket', nextLink + '?format=shadowrocket'));
         wrapper.unmount();
@@ -66,6 +70,8 @@ describe('integrated managed link card', () => {
         const wrapper = view({subscription: link, active: false, loading: true});
         expect(wrapper.html()).not.toContain(link);
         expect(wrapper.find('[data-format]').exists()).toBe(false);
+        expect(wrapper.find('textarea').exists()).toBe(false);
+        expect(wrapper.find('[data-testid="managed-base-copy"]').exists()).toBe(false);
         expect(wrapper.find('[data-testid="managed-copy-link"]').exists()).toBe(false);
         await wrapper.setProps({active: true, subscription: 'https://example.org/s/' + 'a'.repeat(43)});
         expect(wrapper.find('[data-format]').exists()).toBe(false);

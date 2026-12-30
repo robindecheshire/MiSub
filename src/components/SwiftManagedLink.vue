@@ -29,6 +29,9 @@ const addressFor = format => base.value && base.value + '?format=' + format.key;
 const hrefFor = format => managedClientImport(format.id, addressFor(format));
 const address = computed(() => current.value ? addressFor(current.value) : '');
 watch(base, () => { selected.value = null; });
+function showBaseQr() {
+    if (base.value) emit('qrcode', base.value, t('dashboard.linkCard.qrTitle'));
+}
 function showQr() {
     if (address.value) emit('qrcode', address.value, t('dashboard.linkCard.qrTitle') + ' · ' + current.value.label);
 }
@@ -36,20 +39,35 @@ function showQr() {
 
 <template>
     <section class="space-y-3 min-w-0 list-item-animation" data-testid="managed-subscription-link" style="--delay-index: 3">
-        <div v-if="!base" role="status" data-testid="managed-unavailable" class="min-h-12 flex items-center text-sm leading-relaxed text-red-500 bg-gray-100/80 dark:bg-gray-800/60 misub-radius-lg px-3 py-3 border border-gray-200/70 dark:border-white/10">
+        <div v-if="base" class="flex items-center gap-1.5 min-w-0 rounded-xl border border-gray-200/80 dark:border-white/10 bg-gray-50/90 dark:bg-gray-800/60 p-2">
+            <label for="swift-managed-url" class="sr-only">{{ t('dashboard.linkCard.linkField') }}</label>
+            <textarea id="swift-managed-url" :value="base" readonly rows="2" spellcheck="false" autocomplete="off" autocapitalize="off"
+                style="field-sizing: content" data-testid="managed-link-value"
+                class="min-w-0 flex-1 resize-none bg-transparent text-xs leading-relaxed font-mono break-all p-2 text-gray-700 dark:text-gray-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/40 rounded-lg"></textarea>
+            <div class="flex shrink-0 items-center gap-0.5">
+                <button type="button" data-testid="managed-base-qr" @click="showBaseQr"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 hover:text-primary-600 hover:bg-primary-500/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/40"
+                    :title="t('dashboard.linkCard.showQrCode')" :aria-label="t('dashboard.linkCard.showQrCode')">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM18 14h3v3m0 4h-3v-3m-4 3v-2M6 6h1m10 0h1M6 17h1"/>
+                    </svg>
+                </button>
+                <CopyButton data-testid="managed-base-copy" variant="icon" :value="base" :title="t('dashboard.linkCard.copyLink')" />
+            </div>
+        </div>
+        <div v-else role="status" data-testid="managed-unavailable" class="min-h-12 flex items-center text-sm leading-relaxed text-red-500 bg-gray-100/80 dark:bg-gray-800/60 misub-radius-lg px-3 py-3 border border-gray-200/70 dark:border-white/10">
             {{ t(loading ? 'dashboard.linkCard.managedVerifying' : 'dashboard.linkCard.managedUnavailable') }}
         </div>
         <div class="flex items-center justify-between gap-2">
             <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ t('dashboard.linkCard.managedSelectFormat') }}</span>
             <RouterLink to="/help" class="shrink-0 text-xs font-medium text-gray-500 hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-400">{{ t('dashboard.linkCard.managedHelp') }} ↗</RouterLink>
         </div>
-        <div v-if="base" class="grid grid-cols-1 min-[350px]:grid-cols-2 gap-2 w-full" data-testid="managed-format-grid" role="group" :aria-label="t('dashboard.linkCard.managedSelectFormat')">
+        <div v-if="base" class="flex flex-wrap items-start gap-2 w-full" data-testid="managed-format-grid" role="group" :aria-label="t('dashboard.linkCard.managedSelectFormat')">
             <a
                 v-for="format in formats" :key="format.id"
                 :data-format="format.id" :href="hrefFor(format)"
                 :aria-label="t('dashboard.linkCard.managedImport', { app: format.label })"
-                class="w-full min-w-0 inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-2 min-h-11 text-xs font-semibold misub-radius-pill border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/40 bg-white dark:bg-gray-800/60 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-white/10 hover:bg-primary-50 hover:border-primary-300 hover:text-primary-700 dark:hover:bg-gray-800"
-                :class="{ 'min-[350px]:col-span-2': format.id === 'V2Ray' }"
+                class="inline-flex flex-none max-w-full min-w-0 items-center justify-center gap-1.5 px-2.5 py-2 min-h-11 text-sm font-semibold misub-radius-pill border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/40 bg-white dark:bg-gray-800/60 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-white/10 hover:bg-primary-50 hover:border-primary-300 hover:text-primary-700 dark:hover:bg-gray-800"
                 @click="selected = format.id"
             >
                 <img :src="'/icons/clients/' + format.icon" class="h-6 w-6 rounded-full shrink-0 bg-white object-contain" alt="" />

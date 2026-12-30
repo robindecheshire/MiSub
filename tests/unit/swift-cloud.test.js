@@ -51,13 +51,16 @@ it('shows the authenticated subscription and copies the selected format in one c
     expect(workspaceView.text()).not.toContain('新手使用指南')
     expect(workspaceView.text()).not.toContain('选择订阅内容')
     const panel=workspaceView.get('[data-testid="managed-subscription-link"]')
-    expect(panel.find('textarea').exists()).toBe(false)
+    expect(panel.get('textarea').element.value).toBe(link)
     expect(panel.find('[data-format=universal]').exists()).toBe(false)
     expect(workspaceView.text()).not.toContain('Swift Cloud · 全部线路')
     expect(panel.findAll('[data-format]')).toHaveLength(7)
     expect(panel.findAll('[data-format] img')).toHaveLength(7)
     expect(panel.find('[data-testid="managed-import"]').exists()).toBe(false)
     const copy=vi.spyOn(navigator.clipboard,'writeText').mockResolvedValue()
+    await panel.get('[data-testid="managed-base-copy"]').trigger('click')
+    await flushPromises()
+    expect(copy).toHaveBeenLastCalledWith(link)
     for(const [name,format] of [['Clash','clash'],['V2Ray','base64'],['Shadowrocket','shadowrocket'],['Surge','surge'],['QuantumultX','quanx'],['Singbox','singbox'],['Surfboard','surfboard']]){
         const anchor=panel.get('[data-format="'+name+'"]')
         expect(anchor.element.tagName).toBe('A')
@@ -70,7 +73,7 @@ it('shows the authenticated subscription and copies the selected format in one c
         await flushPromises()
         expect(copy).toHaveBeenLastCalledWith(link+'?format='+format)
     }
-    expect(copy).toHaveBeenCalledTimes(7)
+    expect(copy).toHaveBeenCalledTimes(8)
 })
 it('automatically fills all three member dashboard routes',async()=>{
     await login()
