@@ -37,6 +37,7 @@
 
 <template>
     <main class="mx-auto max-w-3xl px-4 py-10">
+        <RouterLink to="/account" class="mb-5 inline-block rounded-full bg-red-600 px-5 py-3 text-white">查看用量与一键导入 →</RouterLink>
         <div class="rounded-lg bg-red-600 px-4 py-3 text-sm font-medium text-white">
             新手上路？先看下面对应客户端的导入步骤，轻松上手！
         </div>

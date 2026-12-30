@@ -46,6 +46,12 @@ const routes = [
         meta: { titleKey: 'pageTitles.publicPage', isPublic: true },
     },
     {
+        path: '/account',
+        name: 'SwiftAccount',
+        component: () => import('../components/SwiftAccounts.vue'),
+        meta: { title: '我的订阅', isPublic: true },
+    },
+    {
         path: '/help',
         name: 'Help',
         component: HelpView,

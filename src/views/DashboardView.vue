@@ -1,4 +1,5 @@
 <script setup>
+    import SwiftAccounts from '../components/SwiftAccounts.vue';
     import { computed, ref, defineAsyncComponent, onMounted } from 'vue';
     import { useDataStore } from '../stores/useDataStore.js';
     import { useBulkImportLogic } from '../composables/useBulkImportLogic.js';
@@ -284,6 +285,7 @@
         </div>
 
         <template v-else>
+            <SwiftAccounts admin />
             <section
                 class="relative overflow-hidden bg-white/85 dark:bg-gray-900/75 border border-gray-100/80 dark:border-white/10 misub-radius-lg p-4 sm:p-5 shadow-sm"
             >

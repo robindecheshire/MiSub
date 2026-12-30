@@ -62,5 +62,8 @@
 </script>
 
 <template>
+    <div v-if="sessionState === 'loggedOut' && !isExploreRoute" class="mx-auto max-w-7xl px-5 pt-6">
+        <RouterLink to="/account" class="inline-flex rounded-full bg-red-600 px-5 py-3 text-sm font-semibold text-white">我的用量与订阅 →</RouterLink>
+    </div>
     <component :is="currentView" />
 </template>
