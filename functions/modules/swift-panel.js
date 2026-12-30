@@ -10,8 +10,8 @@ function reply(status, data = {}) {
 
 async function upstream(path, key, body) {
     return fetch(host+path, {
-        method:body ? 'POST' : 'GET', body, redirect:'error', cache:'no-store',
-        headers:{Authorization:'Bearer '+key, 'Content-Type':'application/json', Origin:origin},
+        method:body ? 'POST' : 'GET', body, redirect:'error',
+        headers:{'Cache-Control':'no-store',Authorization:'Bearer '+key, 'Content-Type':'application/json', Origin:origin},
         signal:AbortSignal.timeout(8500)
     })
 }
@@ -20,18 +20,22 @@ export async function panelRequest(request,env,path) {
     const post=request.method==='POST'
     if(new URL(request.url).origin!==origin || request.headers.get('X-Swift-Panel')!=='1' ||
         (post && request.headers.get('Origin')!==origin)) return reply(403)
+    let stage='fetch'
     try {
         if(path==='/enroll' && post){
             const key=request.headers.get('X-Provision')||''
             const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key))
             if(Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')!=='1d4fec99901e89cb66a38187de0bab0ef5dd5e41065c40a7d29a948a21e25a94')return reply(403)
             const res=await upstream('/v1/users',key)
-            if(!res.ok)return reply(502,{status:res.status})
+            if(!res.ok)return reply(424,{status:res.status})
+            stage='users'
             const users=(await res.json()).users
             for(const id of ['personal',...users.filter(u=>u.enabled).map(u=>u.id)]){
+                stage='links'
                 const link=await upstream('/v1/link/'+id,key)
                 await decryptAdminLink(host,key,id,(await link.json()).sealed)
             }
+            stage='kv'
             if(!env.MISUB_KV)return reply(503)
             if(!await env.MISUB_KV.get(slot))await env.MISUB_KV.put(slot,key)
             return reply(200,{checked:users.length,ready:(await env.MISUB_KV.get(slot))===key, fallback:(await getAuthDebugInfo(env)).adminPassword.isDefaultFallback})
@@ -56,7 +60,7 @@ export async function panelRequest(request,env,path) {
         if(!match)return reply(200,result)
         const url=await decryptAdminLink(host,key,match[1],result.sealed)
         return reply(200,{url})
-    }catch{return reply(502)}
+    }catch(e){return path==='/enroll'?reply(424,{status:stage+'-'+e.name}):reply(502)}
 }
 
 async function decryptAdminLink(host,key,account,sealed) {
