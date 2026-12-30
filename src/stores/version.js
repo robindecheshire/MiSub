@@ -12,7 +12,7 @@ export const useVersionStore = defineStore('version', () => {
     const latestRelease = ref(null);
     const showModal = ref(false);
     const showUpdateNotice = ref(false);
-    const upstreamRepo = 'imzyb/MiSub';
+    const upstreamRepo = 'robindecheshire/MiSub';
 
     // 本地更新日志 (v2.8.0)
     const localChangelog = `✨ **节点持久化、订阅标识重构与全站国际化**
