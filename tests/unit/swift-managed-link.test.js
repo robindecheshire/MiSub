@@ -97,8 +97,9 @@ describe('integrated managed link card', () => {
     });
     it('translates the single component into English', () => {
         const wrapper = view({subscription: link, active: true}, 'en-US');
-        expect(wrapper.text()).toContain('Quick import to a client');
-        expect(wrapper.text()).toContain('Scan to import the subscription');
+        expect(wrapper.get('[data-testid="managed-format-grid"]').attributes('aria-label')).toBe('Quick import to a client');
+        expect(wrapper.text()).not.toContain('Quick import to a client');
+        expect(wrapper.text()).not.toContain('Scan to import the subscription');
         expect(wrapper.text()).not.toContain('Universal');
         expect(wrapper.text()).not.toContain('dashboard.linkCard');
         wrapper.unmount();
