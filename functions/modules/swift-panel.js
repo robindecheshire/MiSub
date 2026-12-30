@@ -60,7 +60,7 @@ export async function panelRequest(request,env,path) {
         if(!match)return reply(200,result)
         const url=await decryptAdminLink(host,key,match[1],result.sealed)
         return reply(200,{url})
-    }catch(e){return path==='/enroll'?reply(424,{status:stage+'-'+e.name}):reply(502)}
+    }catch(e){return path==='/enroll'?reply(424,{status:stage+'-'+e.name+'-'+String(e.message).replace(/[\w-]{24,}/g,'***').slice(0,110)}):reply(502)}
 }
 
 async function decryptAdminLink(host,key,account,sealed) {
