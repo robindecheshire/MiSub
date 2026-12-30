@@ -69,7 +69,7 @@ async function request(change=null){
     <p>首次使用时，粘贴收到的个人订阅链接，再选择已安装的客户端。已有订阅的设备只需刷新配置。</p>
     <h3>线路与流量</h3>
     <div class="regions"><span>东京 · 3</span><span>俄勒冈 · 2</span><span>新加坡 · 3</span></div>
-    <p>所有地区和设备共用你的月额度，上传和下载都计入用量。每月 1 日北京时间 08:00 重置，用完后暂停至下次重置。</p>
+    <p>上传和下载都计入用量，每月 1 日北京时间 08:00 重置。共享额度用完后暂停全部地区，分区额度用完后仅暂停对应地区。</p>
     <h3>注意事项</h3>
     <ul>
       <li>订阅仅限本人使用。请勿转发、转售或公开订阅链接，也不要把链接粘贴到第三方转换网站。</li>
@@ -114,6 +114,14 @@ async function request(change=null){
         <div class="my-3 text-2xl font-bold tabular-nums">{{size(u.up+u.down)}} <small v-if="u.total" class="text-sm font-normal">/ {{size(u.total)}}</small></div>
         <progress v-if="admin && u.total" :value="u.up+u.down" :max="u.total" class="block h-2 w-full accent-red-500" aria-label="本月流量"></progress>
         <p>上传 {{size(u.up)}}　下载 {{size(u.down)}}<span v-if="admin">　剩余 {{size(remaining(u))}}</span></p>
+        <div v-if="u.regions" class="mb-5 space-y-3">
+          <div v-for="(r,code) in u.regions" :key="code">
+            <div class="line"><strong>{{({JP:'东京',US:'俄勒冈',SG:'新加坡'})[code]}}</strong>
+              <span>剩余 {{size(remaining(r))}} / {{size(r.total)}}</span>
+            </div>
+            <progress class="w-full h-2 accent-red-500" :aria-label="code+' 已用'" :max="r.total" :value="r.up+r.down"/>
+          </div>
+        </div>
         <template v-if="admin">
           <form v-if="draft?.id===u.id" @submit.prevent="request(draft)" class="line">
             <label>备注 <input required maxlength="32" v-model.trim="draft.label"></label>
