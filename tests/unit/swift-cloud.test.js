@@ -233,3 +233,29 @@ it('refreshes measured usage without re-fetching node credentials',async()=>{
     expect(memberWorkspace.value.nodes).toBe(initial)
     expect(memberWorkspace.value.credentialsReady).toBe(true)
 })
+
+it('shares dashboard reads and only confirms newer probe results',async()=>{
+    vi.useFakeTimers({toFake:['Date','setTimeout','clearTimeout','setInterval','clearInterval']})
+    try {
+        await login()
+        fetch.mockClear()
+        await vi.advanceTimersByTimeAsync(119000)
+        expect(fetch).not.toHaveBeenCalled()
+        await vi.advanceTimersByTimeAsync(1000)
+        expect(fetch).toHaveBeenCalledTimes(1)
+        await router.push('/dashboard/nodes')
+        await flushPromises()
+        const test=workspaceView.get('[data-testid=measure-rtt]')
+        await test.trigger('click')
+        await vi.advanceTimersByTimeAsync(6100)
+        expect(workspaceView.text()).toContain('暂无新结果')
+        await vi.advanceTimersByTimeAsync(15000)
+        fetch.mockImplementation(async()=>({ok:true,json:async()=>({
+            ...memberWorkspace.value.usage, health:{updated:Math.floor(Date.now()/1000),nodes:[{name:'Personal node',status:'reachable',rttMs:42}]}
+        })}))
+        await test.trigger('click')
+        await vi.advanceTimersByTimeAsync(50)
+        expect(workspaceView.text()).toContain('已获取新一轮探测结果')
+        expect(workspaceView.text()).toContain('42 ms')
+    } finally { vi.useRealTimers() }
+})

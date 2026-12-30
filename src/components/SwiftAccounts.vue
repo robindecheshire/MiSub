@@ -40,6 +40,13 @@ function lock(){
     note.value=input.value=''
 }
 onBeforeUnmount(()=>{disposed=true;lock()})
+function schedule(delay){
+    timer=setTimeout(()=>{
+        if(disposed || draft.value)return
+        if(document.hidden)schedule(delay)
+        else request()
+    },delay)
+}
 async function request(change=null){
     if(disposed || busy.value || (!props.admin && !token))return
     if(change && (!change.enabled || change.gb*1e9<=change.up+change.down)
@@ -76,7 +83,7 @@ async function request(change=null){
         }
         data.value=result
         if(change){draft.value=null;note.value='已保存，线路状态以同步结果为准'}
-        timer=setTimeout(()=>{if(!draft.value)request()},result.users.some(pending)?16000:60000)
+        schedule(result.users.some(pending)?30000:120000)
     }catch{note.value='连接失败，请刷新核实最新状态'}
     finally{busy.value=false}
 }
@@ -102,15 +109,19 @@ async function request(change=null){
       <li>若连接异常，先刷新订阅并检查设备时间，再尝试同地区的其他线路。</li>
     </ul>
   </section>
-  <section class="sc min-w-0 rounded-3xl border border-gray-200 bg-white p-5 text-gray-900 shadow-sm sm:p-7 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
+  <section :class="{roster:admin}" class="sc min-w-0 rounded-3xl border border-gray-200 bg-white p-5 text-gray-900 shadow-sm sm:p-7 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
     <div class="line">
       <div>
         <h2 class="text-xl font-bold">{{admin?'成员管理':'我的订阅'}}</h2>
       </div>
-      <RouterLink v-if="!admin && !data" to="/help">使用教程 ↗</RouterLink>
+      <template v-if="admin && data">
+        <span class="sync">同步于 {{new Date(data.updated*1000).toLocaleTimeString('zh-CN',{hour12:false})}}</span>
+        <button :disabled="busy||!!draft" @click="request()">{{busy?'同步中…':'刷新'}}</button>
+      </template>
+      <RouterLink v-if="!admin && !data"  to="/help">使用教程 ↗</RouterLink>
     </div>
     <div v-if="admin && !data" class="line mt-4">
-      <span v-if="busy">正在加载成员和用量…</span>
+      <div v-if="busy" class="placeholder" role="status">正在加载成员和用量…</div>
       <template v-else>
         <button @click="request()">重试</button>
         <RouterLink to="/login">重新登录</RouterLink>
@@ -129,19 +140,26 @@ async function request(change=null){
         <div>本月合计使用<strong>{{size(allocated.reduce((n,u)=>n+u.up+u.down,0))}}</strong></div>
         <div>生效额度合计<strong>{{size(allocated.reduce((n,u)=>n+u.total,0))}}</strong></div>
       </div>
-      <div class="line mt-4">
+      <div v-if="!admin" class="line mt-4">
         <span>同步于 {{new Date(data.updated*1000).toLocaleTimeString()}}</span>
         <button :disabled="busy||!!draft" @click="request()">刷新</button>
         <button v-if="!admin" :disabled="busy" @click="lock">退出</button>
       </div>
       <article v-for="u in allocated" :key="u.id||'me'" :data-testid="admin ? 'managed-member-row' : undefined" class="mt-5 border-t border-gray-200 pt-5 dark:border-gray-700">
-        <div class="line">
-          <strong>{{admin?u.label:'本月用量'}} <small v-if="admin && u.label!==u.id">{{u.id}}</small></strong>
-          <span>{{pending(u)?'同步中':status(u)}}</span>
+        <div v-if="admin" class="identity">
+          <span class="avatar" aria-hidden="true">{{Array.from(u.label||u.id)[0].toUpperCase()}}</span>
+          <div><strong>{{u.label||u.id}}</strong>
+          <small v-if="u.label && u.label!==u.id"> {{u.id}}</small>
+          <div class="state" :class="{ok:!pending(u)&&status(u)==='正常'}">{{pending(u)?'同步中':status(u)}}</div></div>
+        </div>
+        <div v-else class="line">
+          <strong>本月用量</strong>
+          <span>{{status(u)}}</span>
         </div>
         <div v-if="!admin && u.total" class="ring" :style="{'--balance':pct(u)+'%'}">
           <div class="bg-white dark:bg-gray-900"><span>剩余流量</span><strong>{{size(remaining(u))}}</strong></div>
         </div>
+        <div class="allocation">
         <div class="my-3 text-2xl font-bold tabular-nums">{{size(u.up+u.down)}} <small v-if="u.total" class="text-sm font-normal">/ {{size(u.total)}}</small></div>
         <progress v-if="admin && u.total" :value="u.up+u.down" :max="u.total" class="block h-2 w-full accent-red-500" aria-label="本月流量"></progress>
         <p>上传 {{size(u.up)}}　下载 {{size(u.down)}}<span v-if="admin">　剩余 {{size(remaining(u))}}</span></p>
@@ -153,7 +171,8 @@ async function request(change=null){
             <progress class="w-full h-2 accent-red-500" :aria-label="code+' 已用'" :max="r.total" :value="r.up+r.down"/>
           </div>
         </div>
-        <template v-if="admin">
+        </div>
+        <div v-if="admin" class="tools">
           <form v-if="draft?.id===u.id" @submit.prevent="request(draft)" class="line">
             <label>备注 <input required maxlength="32" v-model.trim="draft.label"></label>
             <label>月额度 GB <input type="number" required min="1" max="200" v-model.number="draft.gb"></label>
@@ -161,16 +180,16 @@ async function request(change=null){
             <button class="primary" :disabled="busy">保存</button>
             <button type="button" :disabled="busy" @click="draft=null;request()">取消</button>
           </form>
-          <button v-else :disabled="busy||!!draft" @click="draft={...u}">管理 · {{u.gb}} GB/月</button>
+          <button v-else :disabled="busy||!!draft" @click="draft={...u}">管理</button>
           <SwiftLink v-if="u.enabled && u.total" :account="u.id" :load-link="resolveLink" />
-        </template>
+        </div>
         <SwiftImport v-else-if="status(u)==='正常'" :url="host+'/s/'+token" />
         <p v-else>{{u.total?'本月额度已用完，重置后可继续使用。':'订阅已暂停，暂时无法导入。'}}</p>
       </article>
       <p v-if="admin && !allocated.length">暂无已分配成员。</p>
       <p v-if="admin">每位成员的额度在三地共享，每月 1 日北京时间 08:00 重置。调整后请等待计量同步。</p>
     </template>
-    <div role="status" class="mt-3">{{note}}</div>
+    <div v-if="note" role="status" class="mt-3">{{note}}</div>
   </section>
   </div>
   <SwiftDownloads v-if="!admin" />
@@ -213,4 +232,51 @@ progress::-webkit-progress-value{background:var(--color-primary)}
 progress::-moz-progress-bar{background:var(--color-primary)}
 button.primary{background:var(--color-primary-600);color:white;border-color:transparent}
 button.primary:hover{background:var(--color-primary-700)}
+
+.roster{background:var(--sc-paper);border-color:var(--sc-edge);color:var(--sc-ink);box-shadow:var(--sc-shadow);border-radius:20px;padding:20px 22px;font-variant-numeric:tabular-nums}
+.roster h2{font-size:18px}
+.roster .sync,.roster p,.roster small,.roster .placeholder{color:var(--sc-muted);font-size:12px;opacity:1}
+.placeholder{display:grid;width:100%;gap:12px}
+.placeholder:after,.placeholder:before{content:"";height:42px;border-radius:12px;background:var(--sc-sky)}
+.roster .summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:15px 0 6px;background:var(--sc-sky);padding:14px 0;border-radius:14px}
+.roster .summary div{min-width:0;padding:0 16px;background:none;border-radius:0;color:var(--sc-muted);font-size:12px}
+.roster .summary div+div{border-left:1px solid var(--sc-edge)}
+.roster .summary strong{font-size:18px;color:var(--sc-ink);margin-top:3px}
+.roster article{display:grid;grid-template-columns:minmax(130px,1fr) minmax(245px,2fr) minmax(300px,1.65fr);align-items:center;gap:20px;margin:0;padding:18px 0;border-color:var(--sc-edge)}
+.roster article:first-of-type{border:0}
+.identity,.tools{display:flex;align-items:center;gap:10px;min-width:0}
+.avatar{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--sc-sky);color:#3687c2;font-weight:700}
+.identity small{margin-left:7px}
+.state{font-size:12px;margin-top:3px;color:var(--sc-muted)}
+.state:before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;background:currentColor;border-radius:50%;vertical-align:2px}
+.state.ok{color:#15936d}
+.roster .allocation>div:first-child{margin:0;font-size:16px;line-height:1.45}
+.roster progress{height:5px;margin:7px 0;background:var(--sc-edge)}
+.roster progress::-webkit-progress-value{background:#5ea9df}
+.roster p{margin:0}
+.roster>p{padding-top:12px;border-top:1px solid var(--sc-edge)}
+.tools{flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.tools :deep(.mt-3:first-child),.tools>div{margin:0;min-width:0}
+.tools :deep([role=status]:empty){display:none}
+.roster :deep(button){border:1px solid var(--sc-edge);border-radius:20px;padding:8px 11px;font-size:13px;line-height:18px;color:var(--sc-muted)}
+.roster :deep(button:hover),.tools>button{color:var(--color-primary-600);background:var(--sc-sky)}
+.roster button.primary{color:white;background:#2779b6}
+.roster article:has(form) .tools,.roster article:has([readonly],img[alt*="二维码"]) .tools{grid-column:1/-1;justify-content:flex-start}
+.roster form{width:100%;padding:12px;border-radius:14px;background:var(--sc-sky)}
+.roster label{min-width:0}
+.roster input[type=number]{width:86px}
+@media(max-width:1050px){
+.roster article{grid-template-columns:minmax(110px,1fr) 2fr;gap:12px}
+.tools{grid-column:1/-1;justify-content:flex-start}
+}
+@media(max-width:600px){
+.roster{padding:16px 12px}
+.roster .summary div{padding:0 7px;font-size:11px}
+.roster .summary strong{font-size:14px}
+.roster article{grid-template-columns:1fr}
+.roster :deep(button){padding:8px;font-size:12px}
+.roster .sync{font-size:11px}
+.tools{gap:5px}
+.tools :deep(.gap-2){gap:5px}
+}
 </style>

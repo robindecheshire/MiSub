@@ -91,29 +91,75 @@ const card = 'bg-white/90 dark:bg-gray-900/80 misub-radius-lg border border-gray
 const header = 'rounded-xl border border-gray-100/80 bg-white/85 shadow-sm dark:border-white/10 dark:bg-gray-900/70 p-4';
 const button = 'min-h-11 px-4 py-2.5 text-sm font-medium bg-white/80 text-gray-700 hover:bg-white dark:bg-white/[0.04] dark:text-gray-300 dark:hover:bg-white/[0.07] misub-radius-lg transition-colors border border-gray-200/80 dark:border-white/10 disabled:opacity-50';
 const primary = 'min-h-11 px-4 py-2.5 text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 misub-radius-lg shadow-sm disabled:opacity-50';
-const refresh = () => props.admin ? refreshAdminWorkspace({ force: true }) : refreshMemberWorkspace({ refreshUsage: true, force: true });
+const refresh = () => { lastUsage=Date.now(); return props.admin ? refreshAdminWorkspace({ force: true }) : refreshMemberWorkspace({ refreshUsage: true, force: true }); };
 const autoRefresh = () => {
     if (document.visibilityState === 'hidden') return;
     return props.admin ? refreshAdminWorkspace() : refreshMemberWorkspace({ refreshUsage: true });
 };
-let refreshTimer, trafficTimer;
+// The feed probes every minute. Only accept a newer measurement, never
+// present a cached health response or browser request duration as a new RTT.
+const probing = ref(false), probeMessage = ref('')
+let probeTimer, generation = 0, lastProbe = 0, lastUsage = Date.now()
+function cancelProbe(){
+    generation++
+    clearTimeout(probeTimer)
+    probing.value = false
+    probeMessage.value = ''
+}
+function measure(){
+    if(probing.value || loading.value)return
+    if(Date.now()-lastProbe < 15000){probeMessage.value='probeCooldown';return}
+    lastProbe=Date.now()
+    const previous=workspace.value.usage?.health?.updated || 0
+    const id=++generation
+    probing.value=true
+    probeMessage.value='probeWaiting'
+    const read=async(retry)=>{
+        if(id!==generation)return
+        if(document.hidden){cancelProbe();return}
+        lastUsage=Date.now()
+        await refreshTrafficUsage({admin:props.admin})
+        if(id!==generation)return
+        clock.value=Math.floor(Date.now()/1000)
+        if(healthStamp.value>previous){
+            probeMessage.value='probeDone'
+        }else if(retry){
+            probeTimer=setTimeout(()=>read(false),6000)
+            return
+        }else probeMessage.value='probeUnavailable'
+        probing.value=false
+    }
+    const delay=Math.min(64000,Math.max(0,(previous+64)*1000-Date.now()))
+    probeTimer=setTimeout(()=>read(true),delay)
+}
+function updateVisible(){
+    if(document.hidden)return
+    clock.value=Math.floor(Date.now()/1000)
+    if(probing.value)return
+    const now=Date.now()
+    if(now-(workspace.value?.lastSyncedAt||0)>=WORKSPACE_REFRESH_MS && now-lastUsage>=60000){
+        lastUsage=now
+        autoRefresh()
+    }else if(route.name==='Dashboard' && now-lastUsage>=120000){
+        lastUsage=now
+        refreshTrafficUsage({admin:props.admin})
+    }
+}
+let trafficTimer
 onMounted(() => {
     if (props.admin) refreshAdminWorkspace();
     else if (!workspace.value?.nodes || !workspace.value.credentialsReady) refreshMemberWorkspace();
     else autoRefresh();
-    refreshTimer = setInterval(autoRefresh, WORKSPACE_REFRESH_MS);
-    trafficTimer = setInterval(() => {
-        clock.value = Math.floor(Date.now()/1000);
-        if (['Dashboard','ManualNodes'].includes(route.name) && document.visibilityState !== 'hidden') refreshTrafficUsage({ admin: props.admin });
-    }, 60_000);
-    document.addEventListener('visibilitychange', autoRefresh);
-});
+    trafficTimer=setInterval(updateVisible,30000)
+    document.addEventListener('visibilitychange', updateVisible)
+})
 onUnmounted(() => {
-    clearInterval(refreshTimer);
-    clearInterval(trafficTimer);
-    document.removeEventListener('visibilitychange', autoRefresh);
-});
-watch(() => route.path, () => { search.value = ''; manageMembers.value = false; showTrafficDetails.value = false; showQR.value = false; qrUrl.value = ''; });
+    cancelProbe()
+    clearInterval(trafficTimer)
+    document.removeEventListener('visibilitychange', updateVisible)
+})
+watch(()=>workspace.value?.lastSyncedAt,()=>{lastUsage=Date.now()})
+watch(() => route.path, () => { cancelProbe(); updateVisible(); search.value = ''; manageMembers.value = false; showTrafficDetails.value = false; showQR.value = false; qrUrl.value = ''; });
 watch(showQR, (shown) => { if (!shown) qrUrl.value = ''; });
 watch([canImport, () => workspace.value?.subscription], ([ready, subscription], [wasReady, previous]) => {
     if (!ready || (wasReady && subscription !== previous)) { showQR.value = false; qrUrl.value = ''; }
@@ -226,14 +272,18 @@ function qrcode(url, title) {
                             <button :aria-pressed="viewMode === 'card'" :aria-label="tr('cardView')" class="rounded-md px-3 py-2 text-sm" :class="viewMode === 'card' ? 'bg-white text-primary-600 shadow-sm dark:bg-gray-800' : ''" @click="viewMode = 'card'">{{ tr('cards') }}</button>
                             <button :aria-pressed="viewMode === 'list'" :aria-label="tr('listView')" class="rounded-md px-3 py-2 text-sm" :class="viewMode === 'list' ? 'bg-white text-primary-600 shadow-sm dark:bg-gray-800' : ''" @click="viewMode = 'list'">{{ tr('list') }}</button>
                         </div>
-                        <button :class="button" :disabled="loading" @click="refresh">{{ tr('refreshList') }}</button>
+                        <button :class="button" data-testid="measure-rtt" :aria-busy="probing" :disabled="loading || probing" @click="measure">{{ tr(probing?'probing':'measure') }}</button>
                     </div>
                 </div>
-                <div class="mt-4 border-t border-gray-100 pt-3 dark:border-white/10 text-xs text-gray-500 flex flex-wrap justify-between gap-2"><span>{{ tr('healthSource') }}</span><span>{{ healthStamp ? tr('probeAt')+' '+displayTime(healthStamp) : tr('notChecked') }}</span></div>
+                <div class="mt-4 border-t border-gray-100 pt-3 dark:border-white/10 text-xs text-gray-500 flex flex-wrap justify-between gap-2"><span>{{ tr('healthSource') }}</span><span v-if="probeMessage" role="status">{{ tr(probeMessage) }}</span><span>{{ healthStamp ? tr('probeAt')+' '+displayTime(healthStamp) : tr('notChecked') }}</span></div>
             </section>
             <div v-if="filteredNodes.length && viewMode === 'card'" class="sc-view-grid grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
                 <ManualNodeCard v-for="node in filteredNodes" :key="node.id" :node="node" read-only>
-                    <template #managed-actions><CopyButton variant="soft" size="sm" :label="tr('copyConfig')" :title="tr('copyClash')" :value="canImport ? node.clash : ''" :disabled="!canImport" /></template>
+                    <template #managed-actions>
+                        <span class="mr-auto text-xs tabular-nums" :class="healthFor(node.name).status==='reachable'?'text-emerald-600':'text-gray-500'">
+                            {{ healthFor(node.name).status==='reachable' ? healthFor(node.name).rttMs+' ms' : tr(healthFor(node.name).status==='no-response'?'noResponse':'unknown') }}
+                        </span>
+                        <CopyButton variant="soft" size="sm" :label="tr('copyConfig')" :title="tr('copyClash')" :value="canImport ? node.clash : ''" :disabled="!canImport" /></template>
                 </ManualNodeCard>
             </div>
             <section v-else-if="filteredNodes.length" :class="card" class="!p-0 overflow-hidden" data-testid="managed-node-list">
