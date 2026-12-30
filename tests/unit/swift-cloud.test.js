@@ -47,7 +47,11 @@ it('shows the authenticated subscription and copies the selected format in one c
     await login()
     expect(router.currentRoute.value.path).toBe('/dashboard')
     expect(workspaceView.text()).toContain('197 GB')
-    expect(workspaceView.text()).toContain('订阅状态')
+    expect(workspaceView.text()).toContain('最近 72 小时流量')
+    expect(workspaceView.text()).not.toContain('活跃订阅')
+    expect(workspaceView.text()).not.toContain('组合订阅')
+    await workspaceView.get('[data-testid=remaining-traffic]').trigger('click')
+    expect(workspaceView.get('[data-testid=swift-traffic-details]').text()).toContain('197 GB')
     expect(workspaceView.text()).not.toContain('订阅健康')
     expect(workspaceView.text()).toContain('订阅中心')
     expect(workspaceView.text()).not.toContain('生成订阅链接')
@@ -145,9 +149,9 @@ it('uses the same workspace for a separately authorized administrator and a memb
     expect(workspaceView.text()).toContain('管理成员')
     expect(adminWorkspace.value.usage.users[0].total).toBe(700e9)
     expect(workspaceView.get('[data-format=Clash]').attributes('href')).toBe(managedClientImport('Clash', ownerLink+'?format=clash'))
-    expect(workspaceView.text()).toContain('日本·东京')
-    expect(workspaceView.text()).toContain('美国·俄勒冈')
-    expect(workspaceView.text()).toContain('新加坡')
+    expect(workspaceView.text()).toContain('Tokyo')
+    expect(workspaceView.text()).toContain('Oregon')
+    expect(workspaceView.text()).toContain('Singapore')
     expect(workspaceView.html()).not.toContain(link)
     expect(memberWorkspace.value).toBeNull()
     await router.push('/dashboard/nodes')
@@ -192,4 +196,19 @@ it('allocates the freed navigation slot to help without treating the public guid
     expect(isMemberDashboardPath('/help')).toBe(false)
     expect(isMemberDashboardPath('/dashboard/settings')).toBe(false)
     expect(isMemberDashboardPath('/dashboard/subscriptions')).toBe(true)
+})
+
+it('shows only allocated members and excludes a dormant unallocated colleague',async()=>{
+    await login(true)
+    fetch.mockImplementation(async()=>({ok:true,json:async()=>({updated:1700000000,users:[
+        {id:'friend1',label:'朋友一',up:0,down:0,total:200e9,gb:200,enabled:true,revision:0},
+        {id:'friend2',label:'朋友二',up:1,down:3,total:200e9,gb:200,enabled:true,revision:0},
+        {id:'colleague',label:'未分配同事',up:0,down:0,total:0,gb:0,enabled:false,revision:0}
+    ]})}))
+    await view.findAll('button').find(b=>b.text()==='刷新').trigger('click')
+    await flushPromises()
+    expect(view.findAll('[data-testid=managed-member-row]')).toHaveLength(2)
+    expect(view.text()).toContain('朋友一')
+    expect(view.text()).toContain('朋友二')
+    expect(view.text()).not.toContain('未分配同事')
 })

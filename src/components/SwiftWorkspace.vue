@@ -1,13 +1,12 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch, defineAsyncComponent } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import StatCards from './features/Dashboard/StatCards.vue';
+import SwiftTrafficChart from './SwiftTrafficChart.vue';
 import RightPanel from './profiles/RightPanel.vue';
 import ManualNodeCard from './nodes/ManualNodeCard.vue';
 import EmptyState from './ui/EmptyState.vue';
-import BaseIcon from './ui/BaseIcon.vue';
 import CopyButton from './ui/CopyButton.vue';
-import { NAV_ICONS } from '../constants/navigation.js';
+import { managedNodeFlag, managedNodeName } from '../lib/managedNodeName.js';
 import { formatSwiftBytes as formatBytes, memberWorkspace, adminWorkspace, refreshMemberWorkspace, refreshAdminWorkspace, WORKSPACE_REFRESH_MS } from '../stores/member-workspace.js';
 
 const QRCodeModal = defineAsyncComponent(() => import('./modals/QRCodeModal.vue'));
@@ -16,8 +15,9 @@ const props = defineProps({ admin: Boolean });
 const route = useRoute();
 const router = useRouter();
 const search = ref('');
-const viewMode = ref('card');
+const viewMode = ref('list');
 const manageMembers = ref(false);
+const showTrafficDetails = ref(false);
 const showQR = ref(false);
 const qrUrl = ref('');
 const qrTitle = ref('');
@@ -37,11 +37,11 @@ const nodes = computed(() => workspace.value?.nodes ?? []);
 const nodeCards = computed(() => nodes.value.map((node, index) => ({ ...node, id: index, enabled: active.value })));
 const filteredNodes = computed(() => {
     const query = search.value.trim().toLowerCase();
-    return nodeCards.value.filter(({ name, type }) => (name + ' ' + type).toLowerCase().includes(query));
+    return nodeCards.value.filter(({ name, type }) => (name + ' ' + managedNodeName(name) + ' ' + type).toLowerCase().includes(query));
 });
 const syncedAt = computed(() => workspace.value?.usage?.updated ? new Date(workspace.value.usage.updated * 1000).toLocaleString() : '尚未同步');
 const regionFlags = { JP: 'jp', US: 'us', SG: 'sg' };
-const regionNames = { JP: '日本·东京', US: '美国·俄勒冈', SG: '新加坡' };
+const regionNames = { JP: 'Tokyo', US: 'Oregon', SG: 'Singapore' };
 const regions = computed(() => user.value?.regions && Object.keys(user.value.regions).length
     ? Object.entries(user.value.regions).map(([code, data]) => ({ key: code, name: regionNames[code] || code, ...data }))
     : user.value ? [{ key: 'shared', name: '共享流量', up: user.value.up, down: user.value.down, total: user.value.total }] : []);
@@ -66,7 +66,7 @@ onUnmounted(() => {
     clearInterval(refreshTimer);
     document.removeEventListener('visibilitychange', autoRefresh);
 });
-watch(() => route.path, () => { search.value = ''; manageMembers.value = false; showQR.value = false; qrUrl.value = ''; });
+watch(() => route.path, () => { search.value = ''; manageMembers.value = false; showTrafficDetails.value = false; showQR.value = false; qrUrl.value = ''; });
 watch(showQR, (shown) => { if (!shown) qrUrl.value = ''; });
 watch([canImport, () => workspace.value?.subscription], ([ready, subscription], [wasReady, previous]) => {
     if (!ready || (wasReady && subscription !== previous)) { showQR.value = false; qrUrl.value = ''; }
@@ -100,7 +100,7 @@ function qrcode(url, title) {
                             </span>
                             <span v-if="admin" data-testid="admin-role-badge" class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600 dark:bg-white/10 dark:text-gray-300">管理员</span>
                         </div>
-                        <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-400 flex flex-wrap items-center gap-x-2 gap-y-1">概览订阅状态与节点容量 <span class="hidden sm:inline">|</span> <span>上次更新: {{ syncedAt }}</span></p>
+                        <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-400 flex flex-wrap items-center gap-x-2 gap-y-1">流量概览 <span class="hidden sm:inline">|</span> <span>上次更新: {{ syncedAt }}</span></p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
                         <button :class="button" :disabled="loading" @click="refresh">刷新数据</button>
@@ -108,29 +108,32 @@ function qrcode(url, title) {
                     </div>
                 </div>
             </section>
-            <StatCards
-                :formatted-total-remaining-traffic="formatBytes(Math.max(0, total - used))"
-                :traffic-stats="traffic"
-                :active-subscriptions-count="active ? 1 : 0" :subscriptions-count="1"
-                :total-nodes-count="nodes.length" nodes-path="/dashboard/nodes"
-                :active-profiles-count="1" @navigate="(path, query) => router.push({ path, query })"
-            />
+            <SwiftAccounts v-if="admin && manageMembers" admin data-testid="managed-member-panel" />
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" data-testid="swift-traffic-metrics">
+                <button type="button" :class="card" class="text-left min-w-0 hover:border-primary-300 transition-colors" @click="showTrafficDetails = !showTrafficDetails" :aria-expanded="showTrafficDetails" aria-controls="traffic-details" data-testid="remaining-traffic">
+                    <div class="flex items-center justify-between gap-2 text-sm text-gray-500">剩余流量 <span class="text-primary-600" aria-hidden="true">↗</span></div>
+                    <strong class="block mt-3 text-xl sm:text-2xl tabular-nums">{{ formatBytes(Math.max(0,total-used)) }}</strong>
+                    <div class="h-1.5 mt-3 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden"><div class="h-full rounded-full bg-primary-500" :style="{width: (total?Math.max(0,100-traffic.percentage):0)+'%'}"></div></div>
+                    <p class="mt-2 text-xs text-gray-500">查看额度详情</p>
+                </button>
+                <div :class="card" class="min-w-0"><p class="text-sm text-gray-500">本月已用</p><strong class="block mt-3 text-xl sm:text-2xl tabular-nums">{{ traffic.used }}</strong><p class="mt-2 text-xs text-gray-500">共 {{ traffic.total }} · {{ traffic.percentage.toFixed(1) }}%</p></div>
+                <div :class="card" class="min-w-0"><p class="text-sm text-gray-500">上传 <span class="text-emerald-600">↑</span></p><strong class="block mt-3 text-xl sm:text-2xl tabular-nums">{{ formatBytes(user.up) }}</strong><p class="mt-2 text-xs text-gray-500">本月累计</p></div>
+                <div :class="card" class="min-w-0"><p class="text-sm text-gray-500">下载 <span class="text-blue-500">↓</span></p><strong class="block mt-3 text-xl sm:text-2xl tabular-nums">{{ formatBytes(user.down) }}</strong><p class="mt-2 text-xs text-gray-500">本月累计</p></div>
+            </div>
+            <section v-if="showTrafficDetails" id="traffic-details" :class="card" data-testid="swift-traffic-details">
+                <div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-lg font-semibold">流量详情</h2><button :class="button" @click="showTrafficDetails=false">收起</button></div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+                    <div v-for="r in regions" :key="r.key" class="rounded-xl bg-gray-50/80 dark:bg-white/5 border border-gray-100 dark:border-white/10 p-4">
+                        <h3 class="flex items-center gap-2 font-semibold"><img v-if="regionFlags[r.key]" :src="'/icons/flags/'+regionFlags[r.key]+'.svg'" alt="" class="w-5 h-4 rounded-sm object-cover"/>{{ r.name }}</h3>
+                        <dl class="mt-3 space-y-2 text-sm"><div class="flex justify-between gap-2"><dt>总额度</dt><dd>{{ formatBytes(r.total) }}</dd></div><div class="flex justify-between gap-2"><dt>上传</dt><dd>{{ formatBytes(r.up) }}</dd></div><div class="flex justify-between gap-2"><dt>下载</dt><dd>{{ formatBytes(r.down) }}</dd></div><div class="flex justify-between gap-2 font-semibold"><dt>剩余</dt><dd>{{ formatBytes(Math.max(0,r.total-r.up-r.down)) }}</dd></div></dl>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-4">{{ user.regions ? '三个区域各自独立计量，不共享额度。' : '三个区域共享当前账户额度。' }} 每月 1 日 08:00 重置。</p>
+            </section>
+            <SwiftTrafficChart :history="workspace.usage?.history" :updated="workspace.usage?.updated" />
             <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1.05fr)] gap-6 items-stretch" data-testid="managed-dashboard-columns">
                 <div class="min-w-0 space-y-6" data-testid="managed-dashboard-left">
-                    <section :class="card">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                            <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2"><BaseIcon :path="NAV_ICONS.dashboard" className="h-5 w-5 text-primary-500" />订阅状态</h2>
-                            <span class="text-xs text-gray-500">{{ active ? '1 项订阅已启用' : '订阅不可用' }}</span>
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gray-100 bg-gray-50/80 p-4 dark:border-white/10 dark:bg-white/5">
-                            <div>
-                                <p class="font-semibold text-gray-900 dark:text-white">{{ active ? '个人订阅已自动配置' : '订阅额度已用完或暂停' }}</p>
-                                <p class="mt-1 text-sm text-gray-500">{{ active ? '1 个订阅源、' + nodes.length + ' 条节点、1 个组合订阅。' : '请联系管理员核实状态。' }}</p>
-                            </div>
-                            <RouterLink to="/dashboard/subscriptions" class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-primary-600 dark:border-white/10 dark:bg-white/5">查看订阅</RouterLink>
-                        </div>
-                    </section>
-                    <section :class="card">
+                    <section :class="card" class="h-full">
                         <div class="flex flex-wrap justify-between items-start gap-2">
                             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">本月用量</h2>
                             <span class="text-xs text-gray-500">每月 1 日 08:00 重置</span>
@@ -148,7 +151,6 @@ function qrcode(url, title) {
                     <RightPanel managed-mode :managed-subscription="workspace.subscription" :managed-active="canImport" :managed-loading="loading" @qrcode="qrcode" />
                 </div>
             </div>
-            <SwiftAccounts v-if="admin && manageMembers" admin />
         </template>
         <template v-else-if="route.name === 'ManualNodes'">
             <section :class="header">
@@ -165,11 +167,23 @@ function qrcode(url, title) {
                 </div>
                 <div class="mt-4 border-t border-gray-100 pt-3 dark:border-white/10"><span class="rounded-lg border border-red-200 bg-red-50 px-3 py-1 text-xs text-primary-600 dark:bg-red-500/10">全部</span></div>
             </section>
-            <div v-if="filteredNodes.length" class="grid gap-4" :class="viewMode === 'card' ? 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3' : 'grid-cols-1'">
+            <div v-if="filteredNodes.length && viewMode === 'card'" class="grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
                 <ManualNodeCard v-for="node in filteredNodes" :key="node.id" :node="node" read-only>
                     <template #managed-actions><CopyButton variant="soft" size="sm" label="复制配置" title="复制 Clash 节点配置" :value="canImport ? node.clash : ''" :disabled="!canImport" /></template>
                 </ManualNodeCard>
             </div>
+            <section v-else-if="filteredNodes.length" :class="card" class="!p-0 overflow-hidden" data-testid="managed-node-list">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-primary-50/70 dark:bg-white/5 text-gray-600 dark:text-gray-300"><tr><th class="px-3 sm:px-5 py-3 font-semibold">名称</th><th class="px-2 sm:px-5 py-3 font-semibold">协议</th><th class="px-3 sm:px-5 py-3 text-right font-semibold">操作</th></tr></thead>
+                    <tbody class="divide-y divide-gray-100 dark:divide-white/10">
+                        <tr v-for="node in filteredNodes" :key="node.id">
+                            <td class="px-3 sm:px-5 py-3"><span class="flex items-center gap-2 font-semibold break-words"><img v-if="managedNodeFlag(node.name)" :src="'/icons/flags/'+managedNodeFlag(node.name)+'.svg'" class="w-5 h-4 object-cover rounded-sm shrink-0 border border-black/10" alt="" data-testid="node-flag"/>{{ managedNodeName(node.name) }}</span></td>
+                            <td class="px-2 sm:px-5 py-3"><span class="rounded-md bg-gray-100 dark:bg-white/10 text-xs px-2 py-1">{{ node.type.toUpperCase() }}</span></td>
+                            <td class="px-3 sm:px-5 py-3 text-right"><CopyButton variant="soft" size="sm" label="复制配置" title="复制 Clash 节点配置" :value="canImport ? node.clash : ''" :disabled="!canImport" /></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
             <EmptyState v-else-if="!loading && !workspace.error" :total-count="nodes.length" :filtered-count="0" @reset="search = ''" @refresh="refresh" />
         </template>
         <template v-else>

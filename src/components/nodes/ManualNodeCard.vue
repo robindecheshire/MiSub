@@ -1,4 +1,5 @@
 <script setup>
+    import { managedNodeFlag, managedNodeName } from '../../lib/managedNodeName.js';
     import { computed } from 'vue';
     import { useI18n } from '@/i18n/index.js';
 
@@ -50,7 +51,8 @@
         return 'unknown';
     };
 
-    const regionFlag = computed(() => props.readOnly ? ({ JP: 'jp', US: 'us', SG: 'sg' })[String(props.node.name || '').split('-')[0]] : null);
+    const regionFlag = computed(() => props.readOnly ? managedNodeFlag(props.node.name) : null);
+    const displayName = computed(() => props.readOnly ? managedNodeName(props.node.name) : props.node.name);
 
     const protocol = computed(() => props.readOnly ? props.node.type : getProtocol(props.node.url));
 
@@ -166,9 +168,9 @@
             <p
                 class="min-w-0 flex-1 text-sm font-semibold text-gray-900 dark:text-white"
                 :class="readOnly ? 'break-words' : 'truncate'"
-                :title="node.name"
+                :title="displayName"
             >
-                {{ node.name || t('manualNodes.unnamed') }}
+                {{ displayName || t('manualNodes.unnamed') }}
             </p>
 
             <!-- Ping Result Badge -->

@@ -8,10 +8,11 @@ import { useRouter } from 'vue-router'
 import { endMemberWorkspace, formatSwiftBytes as size, startMemberWorkspace } from '../stores/member-workspace.js'
 const remaining = u => Math.max(0,u.total-u.up-u.down)
 const pct = u => u.total ? 100*remaining(u)/u.total : 0
-import { ref, onBeforeUnmount, onMounted } from 'vue'
+import { computed, ref, onBeforeUnmount, onMounted } from 'vue'
 const props = defineProps({admin:Boolean})
 const router = useRouter()
 const input = ref(''), data = ref(null), busy = ref(false), note = ref(''), draft = ref(null)
+const allocated = computed(()=> (data.value?.users || []).filter(u=>!props.admin || u.total>0 || (u.enabled && u.gb>0) || u.up+u.down>0))
 let token = '', timer
 const status = u => !u.total ? '已暂停' : u.up+u.down>=u.total ? '已用完' : '正常'
 const pending = u => props.admin && (u.enabled ? u.gb*1e9 : 0)!==u.total
@@ -104,9 +105,9 @@ async function request(change=null){
   <section class="sc min-w-0 rounded-3xl border border-gray-200 bg-white p-5 text-gray-900 shadow-sm sm:p-7 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
     <div class="line">
       <div>
-        <h2 class="text-xl font-bold">{{admin?'共享用户管理':'我的订阅'}}</h2>
+        <h2 class="text-xl font-bold">{{admin?'成员管理':'我的订阅'}}</h2>
       </div>
-      <RouterLink v-if="admin || !data" :to="admin?'/account':'/help'">{{admin?'个人订阅与导入':'使用教程'}} ↗</RouterLink>
+      <RouterLink v-if="!admin && !data" to="/help">使用教程 ↗</RouterLink>
     </div>
     <div v-if="admin && !data" class="line mt-4">
       <span v-if="busy">正在加载成员和用量…</span>
@@ -123,22 +124,17 @@ async function request(change=null){
       </div>
     </form>
     <template v-else>
-      <section v-if="admin" class="mt-5 rounded-2xl border border-gray-200 p-4 dark:border-gray-700">
-        <strong>SC-Meter · 个人订阅</strong>
-        <p>手机和电脑共用额度。东京 500 GB，俄勒冈和新加坡各 100 GB。</p>
-        <SwiftLink account="personal" :load-link="resolveLink" />
-      </section>
       <div v-if="admin" class="summary">
-        <div>共享用户<strong>{{data.users.length}} 人</strong></div>
-        <div>本月合计使用<strong>{{size(data.users.reduce((n,u)=>n+u.up+u.down,0))}}</strong></div>
-        <div>生效额度合计<strong>{{size(data.users.reduce((n,u)=>n+u.total,0))}}</strong></div>
+        <div>共享用户<strong>{{allocated.length}} 人</strong></div>
+        <div>本月合计使用<strong>{{size(allocated.reduce((n,u)=>n+u.up+u.down,0))}}</strong></div>
+        <div>生效额度合计<strong>{{size(allocated.reduce((n,u)=>n+u.total,0))}}</strong></div>
       </div>
       <div class="line mt-4">
         <span>同步于 {{new Date(data.updated*1000).toLocaleTimeString()}}</span>
         <button :disabled="busy||!!draft" @click="request()">刷新</button>
         <button v-if="!admin" :disabled="busy" @click="lock">退出</button>
       </div>
-      <article v-for="u in data.users" :key="u.id||'me'" class="mt-5 border-t border-gray-200 pt-5 dark:border-gray-700">
+      <article v-for="u in allocated" :key="u.id||'me'" :data-testid="admin ? 'managed-member-row' : undefined" class="mt-5 border-t border-gray-200 pt-5 dark:border-gray-700">
         <div class="line">
           <strong>{{admin?u.label:'本月用量'}} <small v-if="admin && u.label!==u.id">{{u.id}}</small></strong>
           <span>{{pending(u)?'同步中':status(u)}}</span>
@@ -171,6 +167,7 @@ async function request(change=null){
         <SwiftImport v-else-if="status(u)==='正常'" :url="host+'/s/'+token" />
         <p v-else>{{u.total?'本月额度已用完，重置后可继续使用。':'订阅已暂停，暂时无法导入。'}}</p>
       </article>
+      <p v-if="admin && !allocated.length">暂无已分配成员。</p>
       <p v-if="admin">每位成员的额度在三地共享，每月 1 日北京时间 08:00 重置。调整后请等待计量同步。</p>
     </template>
     <div role="status" class="mt-3">{{note}}</div>
