@@ -279,7 +279,7 @@ export async function onRequest(context) {
                 // [新增] 动态包含自定义登录路径
                 // [Fix #400] 当设置了自定义登录路径时，/login 不再作为 SPA 路由，
                 // 应直接返回 404 / disguise 页面以避免暴露自定义路径。
-                const isSpaRoute = ['/', '/dashboard', '/login', '/explore', customLoginPath].some(
+                const isSpaRoute = ['/', '/dashboard', '/login', '/explore', '/help', customLoginPath].some(
                     (route) => {
                         if (route === '/') return url.pathname === '/';
                         if (route === '/dashboard') {
