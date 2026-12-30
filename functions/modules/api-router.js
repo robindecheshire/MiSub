@@ -1,3 +1,4 @@
+import {panelRequest} from './swift-panel.js'
 /**
  * API路由处理模块
  * 处理所有API请求的路由分发
@@ -94,6 +95,8 @@ function isAuthDiagnosticsEnabled(env) {
 export async function handleApiRequest(request, env, context = null) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/^\/api/, '');
+
+    if (path.startsWith('/swift/')) return panelRequest(request,env,path.slice(6));
 
     if (path === '/external-nodes-callback') {
         return handleExternalNodesCallbackRequest(request, env);
