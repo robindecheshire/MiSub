@@ -377,7 +377,7 @@
                         class="mt-2 text-xs"
                         :class="
                             persistenceEnabled
-                                ? 'text-emerald-600 dark:text-emerald-400'
+                                ? 'text-red-600 dark:text-red-400'
                                 : 'text-gray-500 dark:text-gray-400'
                         "
                     >

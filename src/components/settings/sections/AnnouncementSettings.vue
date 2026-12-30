@@ -188,7 +188,7 @@
                     :class="{
                         'border-blue-100 bg-blue-50/50 dark:border-blue-900/30 dark:bg-blue-900/10':
                             announcement.type === 'info',
-                        'border-green-100 bg-green-50/50 dark:border-green-900/30 dark:bg-green-900/10':
+                        'border-red-100 bg-red-50/50 dark:border-red-900/30 dark:bg-red-900/10':
                             announcement.type === 'success',
                         'border-yellow-100 bg-yellow-50/50 dark:border-yellow-900/30 dark:bg-yellow-900/10':
                             announcement.type === 'warning',
@@ -201,7 +201,7 @@
                             <span v-if="announcement.type === 'info'" class="text-blue-500"
                                 >ℹ️</span
                             >
-                            <span v-if="announcement.type === 'success'" class="text-green-500"
+                            <span v-if="announcement.type === 'success'" class="text-red-500"
                                 >✅</span
                             >
                             <span v-if="announcement.type === 'warning'" class="text-yellow-500"

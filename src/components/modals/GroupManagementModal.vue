@@ -194,7 +194,7 @@
                                 <template v-if="editingGroupIndex === index">
                                     <button
                                         @click="confirmEdit"
-                                        class="p-1.5 text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-md transition-colors touch-target"
+                                        class="p-1.5 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors touch-target"
                                         :title="t('actions.confirm')"
                                         :aria-label="t('actions.confirm')"
                                     >

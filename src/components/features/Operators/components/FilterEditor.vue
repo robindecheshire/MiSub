@@ -162,7 +162,7 @@
                         :class="[
                             'px-2 py-1 rounded-md text-[10px] font-bold transition-all',
                             params.regions.values?.includes(r)
-                                ? 'bg-teal-600 text-white shadow-sm'
+                                ? 'bg-orange-600 text-white shadow-sm'
                                 : 'bg-white dark:bg-gray-800 text-gray-500 border border-gray-100 dark:border-gray-700',
                         ]"
                     >

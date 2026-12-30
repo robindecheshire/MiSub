@@ -191,13 +191,13 @@
 
 <template>
     <div
-        class="rounded-2xl border border-emerald-200/60 bg-gradient-to-br from-emerald-50/40 to-teal-50/20 p-4 dark:border-emerald-500/20 dark:from-emerald-900/10 dark:to-teal-900/5"
+        class="rounded-2xl border border-red-200/60 bg-gradient-to-br from-red-50/40 to-orange-50/20 p-4 dark:border-red-500/20 dark:from-red-900/10 dark:to-orange-900/5"
     >
         <!-- 标题行 -->
         <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div
-                    class="w-8 h-8 shrink-0 rounded-xl bg-emerald-500 text-white flex items-center justify-center shadow-sm shadow-emerald-500/20"
+                    class="w-8 h-8 shrink-0 rounded-xl bg-red-500 text-white flex items-center justify-center shadow-sm shadow-red-500/20"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -228,7 +228,7 @@
                 :class="[
                     'shrink-0 rounded-lg px-2.5 py-1 text-[10px] font-bold transition-colors',
                     enabled
-                        ? 'bg-emerald-500 text-white shadow-sm'
+                        ? 'bg-red-500 text-white shadow-sm'
                         : 'bg-gray-200 text-gray-600 dark:bg-gray-700 dark:text-gray-300',
                 ]"
             >
@@ -253,8 +253,8 @@
                         :class="[
                             'rounded-lg px-2 py-1.5 text-[10px] font-medium border transition-all',
                             currentScheme === s.key
-                                ? 'border-emerald-400 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-                                : 'border-gray-200 bg-white text-gray-600 hover:border-emerald-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300',
+                                ? 'border-red-400 bg-red-500/10 text-red-700 dark:text-red-300'
+                                : 'border-gray-200 bg-white text-gray-600 hover:border-red-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300',
                         ]"
                     >
                         {{ t(`operators.batchRename.${s.key}`) }}
@@ -274,7 +274,7 @@
                         :value="template"
                         @input="(e) => patchOp({ template: e.target.value })"
                         placeholder="{emoji}{regionZh} {index:2}"
-                        class="w-full px-2.5 py-1.5 text-[11px] font-mono rounded-lg bg-white dark:bg-gray-800 border border-emerald-100 dark:border-emerald-900/40 outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/20"
+                        class="w-full px-2.5 py-1.5 text-[11px] font-mono rounded-lg bg-white dark:bg-gray-800 border border-red-100 dark:border-red-900/40 outline-none focus-visible:ring-2 focus-visible:ring-red-500/20"
                     />
                 </div>
                 <div class="space-y-1.5">
@@ -286,7 +286,7 @@
                     <select
                         :value="indexScope"
                         @change="(e) => patchOp({ indexScope: e.target.value })"
-                        class="w-full px-2 py-1.5 text-[11px] rounded-lg bg-white dark:bg-gray-800 border border-emerald-100 dark:border-emerald-900/40 outline-none"
+                        class="w-full px-2 py-1.5 text-[11px] rounded-lg bg-white dark:bg-gray-800 border border-red-100 dark:border-red-900/40 outline-none"
                     >
                         <option v-for="o in scopeOptions" :key="o.value" :value="o.value">
                             {{ t(`operators.batchRename.${o.key}`) }}
@@ -303,7 +303,7 @@
                         :value="offset"
                         @input="(e) => patchOp({ offset: parseInt(e.target.value) || 1 })"
                         type="number"
-                        class="w-full px-2 py-1.5 text-[11px] rounded-lg bg-white dark:bg-gray-800 border border-emerald-100 dark:border-emerald-900/40 outline-none"
+                        class="w-full px-2 py-1.5 text-[11px] rounded-lg bg-white dark:bg-gray-800 border border-red-100 dark:border-red-900/40 outline-none"
                     />
                 </div>
             </div>
@@ -317,7 +317,7 @@
                     v-for="tag in varTags"
                     :key="tag"
                     @click="appendVar(tag)"
-                    class="text-[9px] bg-white dark:bg-gray-800 text-emerald-600 px-1.5 py-0.5 rounded border border-emerald-100/50 dark:border-emerald-900/30 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors"
+                    class="text-[9px] bg-white dark:bg-gray-800 text-red-600 px-1.5 py-0.5 rounded border border-red-100/50 dark:border-red-900/30 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                 >
                     {{ tag }}
                 </button>
@@ -325,7 +325,7 @@
 
             <!-- 预览 -->
             <div
-                class="rounded-xl bg-white/70 dark:bg-gray-900/40 border border-emerald-100/60 dark:border-emerald-900/30 p-3"
+                class="rounded-xl bg-white/70 dark:bg-gray-900/40 border border-red-100/60 dark:border-red-900/30 p-3"
             >
                 <div class="text-[10px] font-bold text-gray-600 dark:text-gray-300 mb-2">
                     {{ t('operators.batchRename.preview') }}
@@ -341,7 +341,7 @@
                         }}</span>
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
-                            class="h-3 w-3 shrink-0 text-emerald-500"
+                            class="h-3 w-3 shrink-0 text-red-500"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -353,7 +353,7 @@
                                 d="M14 5l7 7m0 0l-7 7m7-7H3"
                             />
                         </svg>
-                        <span class="font-semibold text-emerald-700 dark:text-emerald-300 truncate">
+                        <span class="font-semibold text-red-700 dark:text-red-300 truncate">
                             {{ row.after }}
                         </span>
                     </div>

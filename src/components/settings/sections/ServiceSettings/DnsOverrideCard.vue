@@ -65,11 +65,11 @@
         <div class="flex items-center justify-between gap-4">
             <div class="flex items-center gap-3">
                 <div
-                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 dark:bg-teal-500/10"
+                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-50 dark:bg-orange-500/10"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        class="h-5 w-5 text-teal-600 dark:text-teal-400"
+                        class="h-5 w-5 text-orange-600 dark:text-orange-400"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -93,7 +93,7 @@
             </div>
             <span
                 v-if="hasValue"
-                class="inline-flex items-center rounded-full bg-teal-50 px-2.5 py-0.5 text-[10px] font-semibold text-teal-700 dark:bg-teal-500/15 dark:text-teal-300"
+                class="inline-flex items-center rounded-full bg-orange-50 px-2.5 py-0.5 text-[10px] font-semibold text-orange-700 dark:bg-orange-500/15 dark:text-orange-300"
             >
                 {{ t('settings.dnsOverrideActive') }}
             </span>
@@ -110,7 +110,7 @@
                 rows="20"
                 spellcheck="false"
                 :placeholder="t('settings.dnsOverridePlaceholder')"
-                class="block w-full rounded-lg border bg-white px-4 py-3 font-mono text-xs leading-relaxed text-gray-900 shadow-sm transition-colors duration-200 focus:border-teal-500 focus-visible:ring-teal-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
+                class="block w-full rounded-lg border bg-white px-4 py-3 font-mono text-xs leading-relaxed text-gray-900 shadow-sm transition-colors duration-200 focus:border-orange-500 focus-visible:ring-orange-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
                 :class="
                     jsonError
                         ? 'border-red-300 focus:border-red-500 focus-visible:ring-red-500 dark:border-red-500/50'

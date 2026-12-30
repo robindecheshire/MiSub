@@ -232,7 +232,7 @@
                     :class="[
                         'text-[10px] font-medium transition-colors',
                         props.modelValue.template?.enabled
-                            ? 'text-teal-600'
+                            ? 'text-orange-600'
                             : 'text-gray-500 dark:text-gray-400',
                     ]"
                 >
@@ -242,14 +242,14 @@
 
             <div v-if="props.modelValue.template?.enabled" class="space-y-3">
                 <div
-                    class="p-3 bg-teal-50/20 dark:bg-teal-900/5 rounded-xl border border-teal-100/50 dark:border-teal-900/30"
+                    class="p-3 bg-orange-50/20 dark:bg-orange-900/5 rounded-xl border border-orange-100/50 dark:border-orange-900/30"
                 >
                     <div class="space-y-2">
                         <input
                             :value="props.modelValue.template.template || ''"
                             @input="(e) => updateTemplate({ template: e.target.value })"
                             placeholder="{emoji}{region}-{index}"
-                            class="w-full px-3 py-2 text-xs rounded-lg bg-white dark:bg-gray-800 border border-teal-100/50 dark:border-teal-900/30 outline-none focus-visible:ring-2 focus-visible:ring-teal-500/10"
+                            class="w-full px-3 py-2 text-xs rounded-lg bg-white dark:bg-gray-800 border border-orange-100/50 dark:border-orange-900/30 outline-none focus-visible:ring-2 focus-visible:ring-orange-500/10"
                             :aria-label="t('operators.templateRewrite')"
                         />
                         <div class="flex flex-wrap gap-1.5">
@@ -269,7 +269,7 @@
                                     '{server}',
                                 ]"
                                 :key="tag"
-                                class="text-[9px] bg-white dark:bg-gray-800 text-teal-600 px-1.5 py-0.5 rounded border border-teal-100/30 hover:bg-teal-50 dark:hover:bg-teal-900/20 transition-colors touch-target-min"
+                                class="text-[9px] bg-white dark:bg-gray-800 text-orange-600 px-1.5 py-0.5 rounded border border-orange-100/30 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-colors touch-target-min"
                                 @click="
                                     updateTemplate({
                                         template: (props.modelValue.template.template || '') + tag,
@@ -287,15 +287,15 @@
                                 v-for="tpl in presetTemplates"
                                 :key="tpl.nameKey"
                                 @click="applyPresetTemplate(tpl.template)"
-                                class="text-[9px] px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-teal-100 dark:hover:bg-teal-900/40 transition-colors touch-target-min"
+                                class="text-[9px] px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-orange-100 dark:hover:bg-orange-900/40 transition-colors touch-target-min"
                             >
                                 {{ t(tpl.nameKey) }}
                             </button>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-2 mt-3 pt-3 border-t border-teal-100/20">
-                        <span class="text-[10px] text-teal-600/60 font-medium">{{
+                    <div class="flex items-center gap-2 mt-3 pt-3 border-t border-orange-100/20">
+                        <span class="text-[10px] text-orange-600/60 font-medium">{{
                             t('operators.startIndex')
                         }}</span>
                         <input
@@ -304,7 +304,7 @@
                                 (e) => updateTemplate({ offset: parseInt(e.target.value) || 1 })
                             "
                             type="number"
-                            class="w-14 px-2 py-1 text-[10px] rounded bg-white dark:bg-gray-800 border border-teal-100/30 outline-none"
+                            class="w-14 px-2 py-1 text-[10px] rounded bg-white dark:bg-gray-800 border border-orange-100/30 outline-none"
                             :aria-label="t('operators.startIndex')"
                         />
                     </div>

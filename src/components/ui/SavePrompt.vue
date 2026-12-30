@@ -18,7 +18,7 @@
             class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[70] w-[95%] max-w-2xl px-4 py-3 rounded-2xl flex flex-row items-center justify-between transition-all duration-300 gap-4 shadow-2xl backdrop-blur-xl border border-white/20 dark:border-white/10"
             :class="
                 saveState === 'success'
-                    ? 'bg-teal-50 dark:bg-teal-900/30 ring-1 ring-teal-500/20'
+                    ? 'bg-orange-50 dark:bg-orange-900/30 ring-1 ring-orange-500/20'
                     : 'bg-white/95 dark:bg-gray-900/95 ring-1 ring-gray-200/50 dark:ring-white/10 shadow-primary-500/10'
             "
         >
@@ -26,18 +26,18 @@
                 <span class="flex h-3 w-3 relative">
                     <span
                         class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                        :class="saveState === 'success' ? 'bg-teal-400' : 'bg-orange-400'"
+                        :class="saveState === 'success' ? 'bg-orange-400' : 'bg-orange-400'"
                     ></span>
                     <span
                         class="relative inline-flex rounded-full h-3 w-3"
-                        :class="saveState === 'success' ? 'bg-teal-500' : 'bg-orange-500'"
+                        :class="saveState === 'success' ? 'bg-orange-500' : 'bg-orange-500'"
                     ></span>
                 </span>
                 <p
                     class="text-sm font-semibold transition-colors duration-300"
                     :class="
                         saveState === 'success'
-                            ? 'text-teal-700 dark:text-teal-300'
+                            ? 'text-orange-700 dark:text-orange-300'
                             : 'text-gray-700 dark:text-gray-300'
                     "
                 >
@@ -64,7 +64,7 @@
                     :class="{
                         'bg-primary-600 hover:bg-primary-500': saveState === 'idle',
                         'bg-gray-500': saveState === 'saving',
-                        'bg-teal-500': saveState === 'success',
+                        'bg-orange-500': saveState === 'success',
                     }"
                 >
                     <div v-if="saveState === 'saving'" class="flex items-center">

@@ -38,7 +38,7 @@
                     }}</span>
                     {{ t('manualNodes.dedupWillRemoveMiddle') }}
                     {{ t('manualNodes.dedupWillRemoveSuffix') }}
-                    <span class="font-semibold text-emerald-600 dark:text-emerald-400">{{
+                    <span class="font-semibold text-red-600 dark:text-red-400">{{
                         plan?.keepCount || 0
                     }}</span>
                     {{ t('manualNodes.dedupKeptSuffix') }}

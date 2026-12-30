@@ -175,7 +175,7 @@
         </p>
         <p
             v-if="successMessage"
-            class="text-sm text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 misub-radius-md p-2"
+            class="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 misub-radius-md p-2"
         >
             {{ successMessage }}
         </p>

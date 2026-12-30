@@ -330,8 +330,8 @@
             unset: 'bg-gray-100 text-gray-600 dark:bg-gray-700/50 dark:text-gray-300',
             exclude: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-200',
             keepOnly:
-                'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-200',
-            mixed: 'bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-200',
+                'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-200',
+            mixed: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-200',
         };
 
         const errors = [];

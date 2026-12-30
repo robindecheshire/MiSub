@@ -92,7 +92,7 @@
         if (!backendTestStatus.value)
             return 'border-gray-100 bg-gray-50 text-gray-500 dark:border-white/5 dark:bg-white/5 dark:text-gray-400';
         return backendTestStatus.value.success
-            ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-900/20 dark:text-emerald-300'
+            ? 'border-red-200 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-900/20 dark:text-red-300'
             : 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/30 dark:bg-rose-900/20 dark:text-rose-300';
     });
 
@@ -436,7 +436,7 @@
                     />
                     <p
                         v-if="settings.transformConfigMode === 'custom_template'"
-                        class="mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-[10px] leading-relaxed text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300"
+                        class="mt-2 rounded-lg bg-red-50 px-3 py-2 text-[10px] leading-relaxed text-red-700 dark:bg-red-900/20 dark:text-red-300"
                     >
                         {{ t('settings.transformCustomTemplateSelectHint') }}
                     </p>

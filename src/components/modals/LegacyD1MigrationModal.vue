@@ -81,7 +81,7 @@
     };
 
     const getLogClass = (type) => {
-        if (type === 'success') return 'text-green-400';
+        if (type === 'success') return 'text-red-400';
         if (type === 'error') return 'text-red-400';
         return 'text-gray-500 dark:text-gray-400';
     };
@@ -135,7 +135,7 @@
                     </div>
                     <div
                         v-if="step === 'done'"
-                        class="mt-4 rounded border border-green-200 bg-green-50 p-3 text-sm text-green-700 dark:border-green-800 dark:bg-green-900/20 dark:text-green-300"
+                        class="mt-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/20 dark:text-red-300"
                     >
                         {{ t('d1Migration.legacyDoneHint') }}
                     </div>

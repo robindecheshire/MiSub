@@ -101,7 +101,7 @@
     const getLogClass = (type) => {
         switch (type) {
             case 'success':
-                return 'text-green-400';
+                return 'text-red-400';
             case 'error':
                 return 'text-red-400';
             case 'warning':
@@ -290,7 +290,7 @@ CREATE INDEX IF NOT EXISTS idx_settings_updated_at ON settings(updated_at);`;
 
                     <div
                         v-if="step === 'done'"
-                        class="mt-4 p-3 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300 rounded border border-green-200 dark:border-green-800 text-sm flex items-center gap-2"
+                        class="mt-4 p-3 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 rounded border border-red-200 dark:border-red-800 text-sm flex items-center gap-2"
                     >
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path

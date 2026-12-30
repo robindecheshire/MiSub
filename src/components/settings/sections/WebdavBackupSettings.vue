@@ -186,7 +186,7 @@
     >
         <div class="mb-5 flex items-start gap-3">
             <div
-                class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-300"
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-300"
             >
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -218,7 +218,7 @@
                 <input
                     type="checkbox"
                     v-model="settings.webdavBackup.enabled"
-                    class="h-4 w-4 text-sky-600 rounded border-gray-300"
+                    class="h-4 w-4 text-orange-600 rounded border-gray-300"
                 />
                 {{ t('settings.webdavEnable') }}
             </label>
@@ -310,7 +310,7 @@
                         <input
                             type="checkbox"
                             v-model="settings.webdavBackup.autoBackup"
-                            class="h-4 w-4 text-sky-600 rounded border-gray-300"
+                            class="h-4 w-4 text-orange-600 rounded border-gray-300"
                         />
                         {{ t('settings.webdavEnableAutoBackup') }}
                     </label>
@@ -367,7 +367,7 @@
                     <button
                         @click="testConnection"
                         :disabled="isTesting"
-                        class="px-4 py-2 text-sm font-medium text-white rounded-lg bg-sky-600 hover:bg-sky-700 disabled:opacity-50"
+                        class="px-4 py-2 text-sm font-medium text-white rounded-lg bg-orange-600 hover:bg-orange-700 disabled:opacity-50"
                     >
                         {{
                             isTesting
@@ -378,7 +378,7 @@
                     <button
                         @click="runBackup"
                         :disabled="isBackingUp"
-                        class="px-4 py-2 text-sm font-medium text-white rounded-lg bg-green-600 hover:bg-green-700 disabled:opacity-50"
+                        class="px-4 py-2 text-sm font-medium text-white rounded-lg bg-red-600 hover:bg-red-700 disabled:opacity-50"
                     >
                         {{
                             isBackingUp

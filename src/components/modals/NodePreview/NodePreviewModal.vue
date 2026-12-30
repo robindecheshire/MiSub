@@ -376,7 +376,7 @@
     const getProtocolStyle = (protocol) => {
         const styles = {
             vmess: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
-            vless: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
+            vless: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
             trojan: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
             ss: 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200',
             ssr: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
@@ -594,7 +594,7 @@
                 class="mx-4 mt-4 flex items-start gap-2 rounded-xl border px-4 py-3 text-xs leading-relaxed sm:mx-8"
                 :class="
                     nodeSource === 'persistence'
-                        ? 'border-emerald-200/70 bg-emerald-50/70 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300'
+                        ? 'border-red-200/70 bg-red-50/70 text-red-700 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-300'
                         : 'border-amber-200/70 bg-amber-50/70 text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300'
                 "
                 data-testid="node-preview-source-banner"
@@ -734,7 +734,7 @@
                     >
                         <div class="flex items-center gap-4">
                             <div
-                                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400"
+                                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400"
                             >
                                 <svg
                                     class="h-6 w-6"
@@ -762,7 +762,7 @@
                             </div>
                         </div>
                         <div
-                            class="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-emerald-500/10 transition-colors pointer-events-none"
+                            class="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-red-500/10 transition-colors pointer-events-none"
                         ></div>
                     </div>
                 </div>

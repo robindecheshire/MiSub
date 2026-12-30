@@ -209,14 +209,14 @@
                             :class="[
                                 'flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium misub-radius-md transition-all !min-h-0 !min-w-0 cursor-pointer',
                                 ruleModeModel === 'keep'
-                                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200 ring-1 ring-emerald-400 dark:ring-emerald-600 font-semibold'
+                                    ? 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200 ring-1 ring-red-400 dark:ring-red-600 font-semibold'
                                     : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600',
                             ]"
                         >
                             <span>{{ t('subscriptions.keepMode') }}</span>
                             <span
                                 v-if="effectiveKeepRules.length > 0"
-                                class="px-1.5 py-0.2 rounded-full text-xs bg-emerald-200 text-emerald-800 dark:bg-emerald-800 dark:text-emerald-100"
+                                class="px-1.5 py-0.2 rounded-full text-xs bg-red-200 text-red-800 dark:bg-red-800 dark:text-red-100"
                             >
                                 {{ effectiveKeepRules.length }}
                             </span>
@@ -258,7 +258,7 @@
                                     'px-2.5 py-1 text-xs sm:text-sm font-medium misub-radius-md transition-all !min-h-0 !min-w-0 cursor-pointer',
                                     isSelected(tag.pattern)
                                         ? ruleModeModel === 'keep'
-                                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200 ring-1 ring-emerald-400 dark:ring-emerald-600'
+                                            ? 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200 ring-1 ring-red-400 dark:ring-red-600'
                                             : 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 ring-1 ring-amber-400 dark:ring-amber-600'
                                         : isOtherSelected(tag.pattern)
                                           ? 'bg-gray-50 text-gray-500 dark:bg-gray-800/80 dark:text-gray-400 border border-dashed border-gray-300 dark:border-gray-600 hover:bg-gray-100'
@@ -286,7 +286,7 @@
                                     'px-2.5 py-1 text-xs sm:text-sm font-medium misub-radius-md transition-all !min-h-0 !min-w-0 cursor-pointer',
                                     isSelected(tag.pattern)
                                         ? ruleModeModel === 'keep'
-                                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200 ring-1 ring-emerald-400 dark:ring-emerald-600'
+                                            ? 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200 ring-1 ring-red-400 dark:ring-red-600'
                                             : 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 ring-1 ring-amber-400 dark:ring-amber-600'
                                         : isOtherSelected(tag.pattern)
                                           ? 'bg-gray-50 text-gray-500 dark:bg-gray-800/80 dark:text-gray-400 border border-dashed border-gray-300 dark:border-gray-600 hover:bg-gray-100'
@@ -314,7 +314,7 @@
                                     'px-2.5 py-1 text-xs sm:text-sm font-medium misub-radius-md transition-all !min-h-0 !min-w-0 cursor-pointer',
                                     isSelected(tag.pattern)
                                         ? ruleModeModel === 'keep'
-                                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200 ring-1 ring-emerald-400 dark:ring-emerald-600'
+                                            ? 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200 ring-1 ring-red-400 dark:ring-red-600'
                                             : 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 ring-1 ring-amber-400 dark:ring-amber-600'
                                         : isOtherSelected(tag.pattern)
                                           ? 'bg-gray-50 text-gray-500 dark:bg-gray-800/80 dark:text-gray-400 border border-dashed border-gray-300 dark:border-gray-600 hover:bg-gray-100'
@@ -358,19 +358,19 @@
                         <!-- 保留规则列表 -->
                         <div v-if="effectiveKeepRules.length > 0">
                             <div
-                                class="text-xs font-medium text-emerald-700 dark:text-emerald-400 mb-1"
+                                class="text-xs font-medium text-red-700 dark:text-red-400 mb-1"
                             >
                                 🟢 {{ t('subscriptions.keepRulesTitle') }} ({{
                                     effectiveKeepRules.length
                                 }})
                             </div>
                             <div
-                                class="flex flex-wrap gap-1.5 p-2 bg-emerald-50/60 dark:bg-emerald-950/20 misub-radius-md border border-emerald-100 dark:border-emerald-900/30"
+                                class="flex flex-wrap gap-1.5 p-2 bg-red-50/60 dark:bg-red-950/20 misub-radius-md border border-red-100 dark:border-red-900/30"
                             >
                                 <span
                                     v-for="(rule, index) in effectiveKeepRules"
                                     :key="'keep-' + index"
-                                    class="inline-flex items-center gap-1 px-2.5 py-1 text-xs sm:text-sm font-medium misub-radius-md bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200 !min-h-0 !min-w-0"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 text-xs sm:text-sm font-medium misub-radius-md bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200 !min-h-0 !min-w-0"
                                 >
                                     {{ rule.icon ? rule.icon + ' ' : '' }}{{ rule.label }}
                                     <button

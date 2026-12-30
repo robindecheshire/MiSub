@@ -189,7 +189,7 @@
                     class="text-sm"
                     :class="
                         testResult.success
-                            ? 'text-green-600 dark:text-green-400'
+                            ? 'text-red-600 dark:text-red-400'
                             : 'text-red-600 dark:text-red-400'
                     "
                 >
@@ -365,7 +365,7 @@
                         class="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 text-sm font-medium misub-radius-md border transition-colors flex-1"
                         :class="
                             showUsageGuide
-                                ? 'bg-green-50 dark:bg-green-900/30 border-green-300 dark:border-green-700 text-green-700 dark:text-green-300'
+                                ? 'bg-red-50 dark:bg-red-900/30 border-red-300 dark:border-red-700 text-red-700 dark:text-red-300'
                                 : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                         "
                         @click="showUsageGuide = !showUsageGuide"
@@ -390,9 +390,9 @@
 
                 <div
                     v-if="showUsageGuide"
-                    class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 misub-radius-md p-4"
+                    class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 misub-radius-md p-4"
                 >
-                    <div class="space-y-2 text-sm text-green-700 dark:text-green-300">
+                    <div class="space-y-2 text-sm text-red-700 dark:text-red-300">
                         <p>{{ t('settings.telegramUsageCommands') }}</p>
                         <p>{{ t('settings.telegramUsageImport') }}</p>
                         <p>{{ t('settings.telegramUsageIsolation') }}</p>

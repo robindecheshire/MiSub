@@ -29,7 +29,7 @@
             </h1>
             <span
                 v-if="formattedTotalRemainingTraffic !== '0 B'"
-                class="px-4 py-1.5 text-sm font-semibold text-green-700 bg-green-100/80 dark:text-green-300 dark:bg-green-500/20 rounded-full border border-green-200 dark:border-green-500/30 backdrop-blur-sm"
+                class="px-4 py-1.5 text-sm font-semibold text-red-700 bg-red-100/80 dark:text-red-300 dark:bg-red-500/20 rounded-full border border-red-200 dark:border-red-500/30 backdrop-blur-sm"
             >
                 {{
                     t('dashboard.totalRemainingTraffic', {

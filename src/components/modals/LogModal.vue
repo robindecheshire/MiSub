@@ -270,7 +270,7 @@
                             <div
                                 class="absolute left-0 top-0 bottom-0 w-1"
                                 :class="{
-                                    'bg-green-500': log.status === 'success',
+                                    'bg-red-500': log.status === 'success',
                                     'bg-yellow-500': log.status === 'partial',
                                     'bg-red-500': log.status === 'error',
                                 }"

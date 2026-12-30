@@ -110,7 +110,7 @@
                     @click.stop="emit('copy', node, node.url)"
                     class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gray-50 text-gray-500 dark:text-gray-400 transition-all active:bg-red-600 active:text-white dark:bg-white/5"
                     :class="{
-                        'text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10':
+                        'text-red-500 bg-red-50 dark:bg-red-500/10':
                             copiedNodeId === node.url,
                     }"
                     :aria-label="t('actions.copyNode')"
@@ -235,7 +235,7 @@
                                 @click.stop="emit('copy', node, node.url)"
                                 class="hover-reveal p-2 rounded-xl bg-gray-100 dark:bg-gray-700 hover:bg-red-600 hover:text-white transition-all transform scale-90 group-hover:scale-100"
                                 :class="{
-                                    'opacity-100 bg-green-500 text-white':
+                                    'opacity-100 bg-red-500 text-white':
                                         copiedNodeId === node.url,
                                 }"
                                 :aria-label="t('actions.copyNode')"

@@ -269,7 +269,7 @@
                             <div class="flex flex-wrap gap-1.5 justify-start sm:justify-end">
                                 <button
                                     @click="normalizeFullPageSource"
-                                    class="text-[10px] px-2 py-1 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 rounded border border-emerald-100 dark:border-emerald-800 hover:bg-emerald-100 transition-colors"
+                                    class="text-[10px] px-2 py-1 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded border border-red-100 dark:border-red-800 hover:bg-red-100 transition-colors"
                                 >
                                     {{ t('settings.customPageNormalizeSource') }}
                                 </button>

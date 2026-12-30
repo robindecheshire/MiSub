@@ -113,7 +113,7 @@
             case 'https':
                 return {
                     text: 'HTTPS',
-                    style: 'bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20',
+                    style: 'bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20',
                 };
             case 'clash':
                 return {
@@ -283,13 +283,13 @@
                 ? t('subscriptions.nodeCacheFreshStatus')
                 : t('subscriptions.nodeCacheStaleStatus'),
             valueClass: isFresh
-                ? 'font-medium text-emerald-600 dark:text-emerald-400'
+                ? 'font-medium text-red-600 dark:text-red-400'
                 : 'font-medium text-amber-600 dark:text-amber-400',
             dotClass: isFresh
-                ? 'bg-emerald-500 dark:bg-emerald-400'
+                ? 'bg-red-500 dark:bg-red-400'
                 : 'bg-amber-500 dark:bg-amber-400',
             badgeClass: isFresh
-                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                ? 'bg-red-500/15 text-red-600 dark:text-red-400'
                 : 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
         };
     });
@@ -555,7 +555,7 @@
                         class="h-1.5 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-white/10"
                     >
                         <div
-                            class="h-full rounded-full bg-gradient-to-r from-primary-400 to-cyan-400 transition-all duration-500"
+                            class="h-full rounded-full bg-gradient-to-r from-primary-400 to-orange-400 transition-all duration-500"
                             :style="{ width: trafficInfo.percentage + '%' }"
                         ></div>
                     </div>

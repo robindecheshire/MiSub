@@ -120,7 +120,7 @@ overwrite_original_rules=true`;
 
 <template>
     <div
-        class="rounded-xl border border-emerald-100/80 bg-white/90 p-6 shadow-xs dark:border-emerald-900/30 dark:bg-gray-900/70"
+        class="rounded-xl border border-red-100/80 bg-white/90 p-6 shadow-xs dark:border-red-900/30 dark:bg-gray-900/70"
     >
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -147,7 +147,7 @@ overwrite_original_rules=true`;
                 <button
                     type="button"
                     @click="createTemplate"
-                    class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+                    class="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-red-700"
                 >
                     {{ t('settings.ruleTemplatesNew') }}
                 </button>
@@ -187,7 +187,7 @@ overwrite_original_rules=true`;
                     @click="selectedId = template.id"
                     :class="
                         selectedId === template.id
-                            ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300'
+                            ? 'border-red-500 bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-300'
                             : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-white/5'
                     "
                     class="w-full rounded-lg border px-3 py-2 text-left transition"
@@ -258,7 +258,7 @@ overwrite_original_rules=true`;
                         <input
                             v-model="selectedTemplate.enabled"
                             type="checkbox"
-                            class="h-4 w-4 rounded border-gray-300 text-emerald-600 focus-visible:ring-emerald-500"
+                            class="h-4 w-4 rounded border-gray-300 text-red-600 focus-visible:ring-red-500"
                         />
                         {{ t('settings.ruleTemplateEnabled') }}
                     </label>

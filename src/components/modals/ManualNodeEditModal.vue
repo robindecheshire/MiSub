@@ -88,9 +88,9 @@
         if (lowerUrl.startsWith('hysteria://') || lowerUrl.startsWith('hy://'))
             return { name: 'Hysteria', color: 'fuchsia' };
         if (lowerUrl.startsWith('ssr://')) return { name: 'SSR', color: 'rose' };
-        if (lowerUrl.startsWith('tuic://')) return { name: 'TUIC', color: 'cyan' };
+        if (lowerUrl.startsWith('tuic://')) return { name: 'TUIC', color: 'orange' };
         if (lowerUrl.startsWith('ss://')) return { name: 'SS', color: 'orange' };
-        if (lowerUrl.startsWith('vmess://')) return { name: 'VMess', color: 'teal' };
+        if (lowerUrl.startsWith('vmess://')) return { name: 'VMess', color: 'orange' };
         if (lowerUrl.startsWith('vless://')) return { name: 'VLess', color: 'blue' };
         if (lowerUrl.startsWith('trojan://')) return { name: 'Trojan', color: 'red' };
         if (lowerUrl.startsWith('socks5://') || lowerUrl.startsWith('socks://'))
@@ -197,7 +197,7 @@
     const colorMap = {
         red: 'bg-red-500',
         orange: 'bg-orange-500',
-        green: 'bg-green-500',
+        green: 'bg-red-500',
         blue: 'bg-blue-500',
     };
 
@@ -206,15 +206,15 @@
         red: 'text-red-500 dark:text-red-400',
         fuchsia: 'text-fuchsia-500 dark:text-fuchsia-400',
         rose: 'text-rose-500 dark:text-rose-400',
-        cyan: 'text-cyan-500 dark:text-cyan-400',
         orange: 'text-orange-500 dark:text-orange-400',
-        teal: 'text-teal-500 dark:text-teal-400',
+        orange: 'text-orange-500 dark:text-orange-400',
+        orange: 'text-orange-500 dark:text-orange-400',
         blue: 'text-blue-500 dark:text-blue-400',
         red: 'text-red-500 dark:text-red-400',
         lime: 'text-lime-500 dark:text-lime-400',
         red: 'text-red-500 dark:text-red-400',
         pink: 'text-pink-500 dark:text-pink-400',
-        green: 'text-green-500 dark:text-green-400',
+        green: 'text-red-500 dark:text-red-400',
     };
 </script>
 

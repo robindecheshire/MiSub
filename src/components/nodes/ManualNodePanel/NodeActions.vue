@@ -214,7 +214,7 @@
                 </div>
                 <button
                     @click="emit('ping-all')"
-                    class="shrink-0 rounded-lg bg-green-500/10 px-4 py-2 text-sm font-medium text-green-700 transition-colors hover:bg-green-500/20 dark:text-green-400"
+                    class="shrink-0 rounded-lg bg-red-500/10 px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-500/20 dark:text-red-400"
                 >
                     {{ t('actions.pingAll') }}
                 </button>

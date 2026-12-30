@@ -36,7 +36,7 @@
         <!-- 成功信息 -->
         <div
             v-if="successMessage"
-            class="flex items-center space-x-2 text-sm text-green-600 dark:text-green-400"
+            class="flex items-center space-x-2 text-sm text-red-600 dark:text-red-400"
         >
             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path

@@ -234,7 +234,7 @@ export function getClientInfo(userAgent) {
     if (ua.includes('mihomo'))
         return {
             name: 'Mihomo',
-            className: 'bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300',
+            className: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300',
         };
 
     // === Sing-Box 衍生客户端 (需优先于通用 Sing-Box) ===
@@ -255,7 +255,7 @@ export function getClientInfo(userAgent) {
     if (ua.includes('hiddify'))
         return {
             name: 'Hiddify',
-            className: 'bg-sky-50 text-sky-600 dark:bg-sky-900/20 dark:text-sky-300',
+            className: 'bg-orange-50 text-orange-600 dark:bg-orange-900/20 dark:text-orange-300',
         };
 
     // === Clash 具体变种 (按特异性排序) ===
@@ -263,7 +263,7 @@ export function getClientInfo(userAgent) {
     if (ua.includes('clashx pro'))
         return {
             name: 'ClashX Pro',
-            className: 'bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300',
+            className: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
         };
     // ClashX
     if (ua.includes('clashx'))
@@ -317,7 +317,7 @@ export function getClientInfo(userAgent) {
     if (ua.includes('shadowrocket'))
         return {
             name: 'Shadowrocket',
-            className: 'bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300',
+            className: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300',
         };
     if (ua.includes('surge'))
         return {
@@ -338,24 +338,24 @@ export function getClientInfo(userAgent) {
         return {
             name: 'Stash',
             className:
-                'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300',
+                'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
         };
 
     // === Windows/安卓/其他 ===
     if (ua.includes('v2rayn'))
         return {
             name: 'v2rayN',
-            className: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300',
+            className: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
         };
     if (ua.includes('v2rayng'))
         return {
             name: 'v2rayNG',
-            className: 'bg-green-50 text-green-600 dark:bg-green-900/20 dark:text-green-300',
+            className: 'bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-300',
         };
     if (ua.includes('surfboard'))
         return {
             name: 'Surfboard',
-            className: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-300',
+            className: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300',
         };
 
     // === 浏览器/工具 ===

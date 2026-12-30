@@ -85,7 +85,7 @@
                 </p>
                 <p
                     v-else
-                    class="mt-1 text-xs text-emerald-600 dark:text-emerald-400"
+                    class="mt-1 text-xs text-red-600 dark:text-red-400"
                     data-testid="cron-available-hint"
                 >
                     {{ t('settings.cronAvailableHint') }}

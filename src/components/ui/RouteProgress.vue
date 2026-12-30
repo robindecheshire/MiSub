@@ -80,7 +80,7 @@
     <div class="pointer-events-none fixed inset-x-0 top-0 z-[120]" aria-hidden="true">
         <div v-show="visible" class="h-[2px] w-full bg-transparent">
             <div
-                class="h-full rounded-r-full bg-gradient-to-r from-red-500 via-violet-500 to-red-500 transition-[width,opacity] duration-200 ease-out"
+                class="h-full rounded-r-full bg-gradient-to-r from-red-500 via-red-500 to-red-500 transition-[width,opacity] duration-200 ease-out"
                 :style="barStyle"
             ></div>
         </div>

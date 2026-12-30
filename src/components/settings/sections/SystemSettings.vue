@@ -242,7 +242,7 @@ CREATE INDEX IF NOT EXISTS idx_settings_updated_at ON settings(updated_at);`;
         >
             <div class="mb-5 flex items-start gap-3">
                 <div
-                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-300"
+                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/10 text-red-600 dark:text-red-300"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -274,9 +274,9 @@ CREATE INDEX IF NOT EXISTS idx_settings_updated_at ON settings(updated_at);`;
             </div>
 
             <div
-                class="space-y-4 rounded-xl border border-violet-100 bg-violet-50/50 p-4 dark:border-violet-900/30 dark:bg-violet-900/10"
+                class="space-y-4 rounded-xl border border-red-100 bg-red-50/50 p-4 dark:border-red-900/30 dark:bg-red-900/10"
             >
-                <p class="text-xs leading-5 text-violet-700 dark:text-violet-300">
+                <p class="text-xs leading-5 text-red-700 dark:text-red-300">
                     {{ t('systemSettings.externalApiHint') }}
                 </p>
                 <p class="text-xs leading-5 text-gray-500 dark:text-gray-400">
@@ -299,7 +299,7 @@ CREATE INDEX IF NOT EXISTS idx_settings_updated_at ON settings(updated_at);`;
                 <div class="flex flex-wrap gap-3">
                     <button
                         @click="handleGenerateExternalApiToken(settings)"
-                        class="px-4 py-2 text-sm font-medium text-white rounded-lg bg-violet-600 hover:bg-violet-700 transition-colors"
+                        class="px-4 py-2 text-sm font-medium text-white rounded-lg bg-red-600 hover:bg-red-700 transition-colors"
                     >
                         {{ t('systemSettings.externalApiGenerateToken') }}
                     </button>
@@ -316,7 +316,7 @@ CREATE INDEX IF NOT EXISTS idx_settings_updated_at ON settings(updated_at);`;
         >
             <div class="mb-5 flex items-start gap-3">
                 <div
-                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-300"
+                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/10 text-red-600 dark:text-red-300"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -345,7 +345,7 @@ CREATE INDEX IF NOT EXISTS idx_settings_updated_at ON settings(updated_at);`;
             <div class="flex gap-4">
                 <button
                     @click="exportBackup"
-                    class="px-4 py-2 text-sm font-medium text-white misub-radius-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed bg-green-600 hover:bg-green-700"
+                    class="px-4 py-2 text-sm font-medium text-white misub-radius-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed bg-red-600 hover:bg-red-700"
                 >
                     {{ t('systemSettings.exportBackup') }}
                 </button>

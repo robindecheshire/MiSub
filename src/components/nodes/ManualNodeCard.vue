@@ -73,7 +73,7 @@
                     style: 'bg-fuchsia-500/20 text-fuchsia-500 dark:text-fuchsia-400',
                 };
             case 'tuic':
-                return { text: 'TUIC', style: 'bg-cyan-500/20 text-cyan-500 dark:text-cyan-400' };
+                return { text: 'TUIC', style: 'bg-orange-500/20 text-orange-500 dark:text-orange-400' };
             case 'trojan':
                 return { text: 'TROJAN', style: 'bg-red-500/20 text-red-500 dark:text-red-400' };
             case 'ssr':
@@ -84,13 +84,13 @@
                     style: 'bg-orange-500/20 text-orange-500 dark:text-orange-400',
                 };
             case 'vmess':
-                return { text: 'VMESS', style: 'bg-teal-500/20 text-teal-500 dark:text-teal-400' };
+                return { text: 'VMESS', style: 'bg-orange-500/20 text-orange-500 dark:text-orange-400' };
             case 'socks5':
                 return { text: 'SOCKS5', style: 'bg-lime-500/20 text-lime-500 dark:text-lime-400' };
             case 'http':
                 return {
                     text: 'HTTP',
-                    style: 'bg-green-500/20 text-green-500 dark:text-green-400',
+                    style: 'bg-red-500/20 text-red-500 dark:text-red-400',
                 };
             case 'snell':
                 return {
@@ -171,7 +171,7 @@
                 v-if="pingResult"
                 class="flex shrink-0 flex-row items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-medium"
                 :class="{
-                    'bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400':
+                    'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400':
                         pingResult.status === 'ok' && pingResult.latency < 300,
                     'bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400':
                         pingResult.status === 'ok' && pingResult.latency >= 300,
@@ -220,11 +220,11 @@
         >
             <button
                 @click.stop="emit('ping')"
-                class="flex h-10 w-10 items-center justify-center rounded-md text-gray-500 dark:text-gray-400 transition-colors hover:bg-green-500/10 hover:text-green-500 sm:h-11 sm:w-11"
+                class="flex h-10 w-10 items-center justify-center rounded-md text-gray-500 dark:text-gray-400 transition-colors hover:bg-red-500/10 hover:text-red-500 sm:h-11 sm:w-11"
                 :title="t('actions.ping')"
                 :aria-label="t('actions.ping')"
                 :disabled="isPinging"
-                :class="{ 'animate-pulse text-green-500': isPinging }"
+                :class="{ 'animate-pulse text-red-500': isPinging }"
             >
                 <svg
                     xmlns="http://www.w3.org/2000/svg"

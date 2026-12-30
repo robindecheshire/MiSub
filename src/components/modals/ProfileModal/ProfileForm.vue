@@ -435,7 +435,7 @@
                         />
                         <p
                             v-if="localProfile.transformConfigMode === 'custom_template'"
-                            class="mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-[10px] leading-relaxed text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300"
+                            class="mt-2 rounded-lg bg-red-50 px-3 py-2 text-[10px] leading-relaxed text-red-700 dark:bg-red-900/20 dark:text-red-300"
                         >
                             {{ t('profileModal.customTemplateHint') }}
                         </p>
@@ -445,7 +445,7 @@
 
             <!-- === 区块 B：参数微调与后处理 (Parameter Tuning) === -->
             <div class="space-y-4">
-                <div class="flex items-center gap-2 border-l-4 border-emerald-500 pl-3">
+                <div class="flex items-center gap-2 border-l-4 border-red-500 pl-3">
                     <h3 class="text-sm font-bold text-gray-900 dark:text-white">
                         {{ t('profileModal.tuningTitle') }}
                     </h3>

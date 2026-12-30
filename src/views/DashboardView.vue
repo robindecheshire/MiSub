@@ -138,7 +138,7 @@
 
     const readinessToneClass = computed(() => {
         if (!hasHealthItems.value && totalNodesCount.value > 0) {
-            return 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-400/20';
+            return 'bg-red-50 text-red-700 border-red-200/80 dark:bg-red-500/10 dark:text-red-300 dark:border-red-400/20';
         }
         return 'bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-400/20';
     });
@@ -147,13 +147,13 @@
         danger: 'border-red-200/80 bg-red-50/80 text-red-700 dark:border-red-400/20 dark:bg-red-500/10 dark:text-red-200',
         warning:
             'border-amber-200/80 bg-amber-50/80 text-amber-700 dark:border-amber-400/20 dark:bg-amber-500/10 dark:text-amber-200',
-        info: 'border-sky-200/80 bg-sky-50/80 text-sky-700 dark:border-sky-400/20 dark:bg-sky-500/10 dark:text-sky-200',
+        info: 'border-orange-200/80 bg-orange-50/80 text-orange-700 dark:border-orange-400/20 dark:bg-orange-500/10 dark:text-orange-200',
     };
 
     const healthDotClasses = {
         danger: 'bg-red-500',
         warning: 'bg-amber-500',
-        info: 'bg-sky-500',
+        info: 'bg-orange-500',
     };
 
     const handleStatNavigate = (path, query = {}) => {
@@ -470,7 +470,7 @@
                         </div>
                         <div
                             v-else
-                            class="rounded-[var(--misub-radius-md)] border border-emerald-200/80 bg-emerald-50/80 p-4 text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-500/10 dark:text-emerald-200"
+                            class="rounded-[var(--misub-radius-md)] border border-red-200/80 bg-red-50/80 p-4 text-red-700 dark:border-red-400/20 dark:bg-red-500/10 dark:text-red-200"
                         >
                             <p class="font-semibold">{{ t('dashboard.health.allGood') }}</p>
                             <p class="mt-1 text-sm opacity-80">

@@ -134,10 +134,10 @@
                 class="flex flex-col items-center justify-center py-8 text-center animate-fade-in"
             >
                 <div
-                    class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30"
+                    class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30"
                 >
                     <svg
-                        class="w-8 h-8 text-green-600 dark:text-green-400"
+                        class="w-8 h-8 text-red-600 dark:text-red-400"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"

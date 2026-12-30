@@ -174,7 +174,7 @@
                                     @click.stop="emit('copy', node, node.url)"
                                     class="inline-flex items-center justify-center w-8 h-8 rounded text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 transition-all duration-150 touch-target"
                                     :class="{
-                                        'text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20':
+                                        'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20':
                                             copiedNodeId === node.url,
                                     }"
                                     :aria-label="t('actions.copyNode')"

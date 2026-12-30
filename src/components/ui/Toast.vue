@@ -14,9 +14,9 @@
     const getToastConfig = (type) => {
         const configs = {
             success: {
-                bg: 'bg-gradient-to-r from-green-500 to-emerald-500',
+                bg: 'bg-gradient-to-r from-red-500 to-red-500',
                 icon: 'M5 13l4 4L19 7',
-                ring: 'ring-green-500/20',
+                ring: 'ring-red-500/20',
             },
             error: {
                 bg: 'bg-gradient-to-r from-red-500 to-rose-500',

@@ -96,7 +96,7 @@
                     :class="
                         hasTrafficWarning
                             ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'
-                            : 'bg-green-50 text-green-600 dark:bg-green-900/30 dark:text-green-400'
+                            : 'bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400'
                     "
                 >
                     <svg
@@ -131,7 +131,7 @@
                     :class="
                         hasTrafficWarning
                             ? 'bg-gradient-to-r from-amber-400 to-orange-500'
-                            : 'bg-gradient-to-r from-green-400 to-emerald-500'
+                            : 'bg-gradient-to-r from-red-400 to-red-500'
                     "
                     :style="{ width: isVisible ? remainingTrafficPercentage + '%' : '0%' }"
                 ></div>
@@ -214,13 +214,13 @@
                 :class="
                     hasSubscriptionWarning
                         ? 'text-amber-700 dark:text-amber-300'
-                        : 'text-green-600 dark:text-green-400'
+                        : 'text-red-600 dark:text-red-400'
                 "
             >
                 <span
                     class="inline-block w-2 h-2 rounded-full"
                     :class="
-                        hasSubscriptionWarning ? 'bg-amber-500' : 'bg-green-500 animate-ping-slow'
+                        hasSubscriptionWarning ? 'bg-amber-500' : 'bg-red-500 animate-ping-slow'
                     "
                 ></span>
                 <span>{{
