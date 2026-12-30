@@ -33,6 +33,12 @@
 
     const clients = computed(() => [
         {
+            name: t('copyLink.autoDetect'),
+            type: 'default',
+            icon: 'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1',
+            format: '',
+        },
+        {
             name: 'Clash',
             type: 'clash',
             icon: 'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1',
@@ -44,6 +50,7 @@
             icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
             format: '?base64',
         },
+        { name: 'Surge', type: 'surge', icon: 'M13 10V3L4 14h7v7l9-11h-7z', format: '?surge' },
     ]);
 
     const copyToClipboard = async (format) => {

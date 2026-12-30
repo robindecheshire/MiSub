@@ -19,8 +19,8 @@
     const uiStore = useUIStore();
     const { t } = useI18n();
 
-    const formats = ['Clash', 'Shadowrocket'];
-    const selectedFormat = ref('Clash');
+    const formats = ['universal', 'Clash', 'Shadowrocket', 'Surge'];
+    const selectedFormat = ref('universal');
     const selectedId = ref('default');
 
     const formatLabel = (format) => {
