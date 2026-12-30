@@ -234,7 +234,7 @@ it('refreshes measured usage without re-fetching node credentials',async()=>{
     expect(memberWorkspace.value.credentialsReady).toBe(true)
 })
 
-it('shares dashboard reads and only confirms newer probe results',async()=>{
+it('shares dashboard reads and keeps local latency requests separate from account data',async()=>{
     vi.useFakeTimers({toFake:['Date','setTimeout','clearTimeout','setInterval','clearInterval']})
     try {
         await login()
@@ -248,14 +248,16 @@ it('shares dashboard reads and only confirms newer probe results',async()=>{
         const test=workspaceView.get('[data-testid=measure-rtt]')
         await test.trigger('click')
         await vi.advanceTimersByTimeAsync(6100)
-        expect(workspaceView.text()).toContain('暂无新结果')
+        expect(workspaceView.text()).toContain('未连接')
+        expect(fetch.mock.calls.at(-1)[1].credentials).toBe('omit')
+        expect(fetch.mock.calls.at(-1)[1].headers).toEqual({'X-SC-Measure':'1'})
         await vi.advanceTimersByTimeAsync(15000)
         fetch.mockImplementation(async()=>({ok:true,json:async()=>({
-            ...memberWorkspace.value.usage, health:{updated:Math.floor(Date.now()/1000),nodes:[{name:'Personal node',status:'reachable',rttMs:42}]}
+            'Personal node':42
         })}))
         await test.trigger('click')
         await vi.advanceTimersByTimeAsync(50)
-        expect(workspaceView.text()).toContain('已获取新一轮探测结果')
+        expect(workspaceView.text()).toContain('本机测速完成')
         expect(workspaceView.text()).toContain('42 ms')
     } finally { vi.useRealTimers() }
 })

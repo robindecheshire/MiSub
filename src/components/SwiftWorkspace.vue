@@ -47,7 +47,6 @@ const healthMap = computed(() => new Map((healthFresh.value ? workspace.value?.u
 const healthFor = name => healthMap.value.get(name) || {status:'unknown'};
 const reachable = computed(() => nodes.value.filter(node=>healthFor(node.name).status==='reachable').length);
 const noResponse = computed(() => nodes.value.filter(node=>healthFor(node.name).status==='no-response').length);
-const healthStamp = computed(() => healthFresh.value ? workspace.value.usage.health.updated : 0);
 // Each column is a measured minute. Leave missing intervals empty.
 const recentBars = computed(() => {
     const rows = workspace.value?.usage?.history?.intervals;
@@ -96,41 +95,46 @@ const autoRefresh = () => {
     if (document.visibilityState === 'hidden') return;
     return props.admin ? refreshAdminWorkspace() : refreshMemberWorkspace({ refreshUsage: true });
 };
-// The feed probes every minute. Only accept a newer measurement, never
-// present a cached health response or browser request duration as a new RTT.
-const probing = ref(false), probeMessage = ref('')
-let probeTimer, generation = 0, lastProbe = 0, lastUsage = Date.now()
-function cancelProbe(){
-    generation++
-    clearTimeout(probeTimer)
-    probing.value = false
-    probeMessage.value = ''
+// Only an explicit click may request measurements from the optional local companion.
+const probing = ref(false), probeMessage = ref(''), measured = ref({}), measuredAt = ref(0)
+let probeController, lastProbe = 0, lastUsage = Date.now()
+const localFor = name => {
+    const delay = measured.value[name]
+    if (Number.isInteger(delay) && delay >= 0) return {status:'reachable', rttMs:delay}
+    return {status:delay === null ? 'no-response' : 'unknown'}
 }
-function measure(){
+function cancelProbe(){
+    probeController?.abort()
+    probing.value=false
+    probeMessage.value=''
+}
+async function measure(){
     if(probing.value || loading.value)return
-    if(Date.now()-lastProbe < 15000){probeMessage.value='probeCooldown';return}
+    if(Date.now()-lastProbe<15000){probeMessage.value='probeCooldown';return}
     lastProbe=Date.now()
-    const previous=workspace.value.usage?.health?.updated || 0
-    const id=++generation
+    const controller=probeController=new AbortController()
     probing.value=true
     probeMessage.value='probeWaiting'
-    const read=async(retry)=>{
-        if(id!==generation)return
-        if(document.hidden){cancelProbe();return}
-        lastUsage=Date.now()
-        await refreshTrafficUsage({admin:props.admin})
-        if(id!==generation)return
-        clock.value=Math.floor(Date.now()/1000)
-        if(healthStamp.value>previous){
-            probeMessage.value='probeDone'
-        }else if(retry){
-            probeTimer=setTimeout(()=>read(false),6000)
-            return
-        }else probeMessage.value='probeUnavailable'
-        probing.value=false
+    measured.value={}
+    measuredAt.value=0
+    try{
+        const response=await fetch('http://127.0.0.1:38473/sc/v1/delay',{
+            method:'POST',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
+            headers:{'X-SC-Measure':'1'},signal:AbortSignal.any([controller.signal,AbortSignal.timeout(22000)])
+        })
+        if(response.status===429){probeMessage.value='probeCooldown';return}
+        if(!response.ok)throw Error()
+        const results=await response.json()
+        if(controller.signal.aborted)return
+        if(!nodes.value.some(n=>Object.hasOwn(results,n.name)))throw Error()
+        measured.value=results
+        measuredAt.value=Math.floor(Date.now()/1000)
+        probeMessage.value=nodes.value.some(n=>localFor(n.name).status==='reachable')?'probeDone':'probeFailed'
+    }catch{
+        if(!controller.signal.aborted){probeMessage.value='probeUnavailable';lastProbe=0}
+    }finally{
+        if(!controller.signal.aborted)probing.value=false
     }
-    const delay=Math.min(64000,Math.max(0,(previous+64)*1000-Date.now()))
-    probeTimer=setTimeout(()=>read(true),delay)
 }
 function updateVisible(){
     if(document.hidden)return
@@ -275,13 +279,13 @@ function qrcode(url, title) {
                         <button :class="button" data-testid="measure-rtt" :aria-busy="probing" :disabled="loading || probing" @click="measure">{{ tr(probing?'probing':'measure') }}</button>
                     </div>
                 </div>
-                <div class="mt-4 border-t border-gray-100 pt-3 dark:border-white/10 text-xs text-gray-500 flex flex-wrap justify-between gap-2"><span>{{ tr('healthSource') }}</span><span v-if="probeMessage" role="status">{{ tr(probeMessage) }}</span><span>{{ healthStamp ? tr('probeAt')+' '+displayTime(healthStamp) : tr('notChecked') }}</span></div>
+                <div class="mt-4 border-t border-gray-100 pt-3 dark:border-white/10 text-xs text-gray-500 flex flex-wrap justify-between gap-2"><span>{{ tr('healthSource') }}</span><span v-if="probeMessage" role="status">{{ tr(probeMessage) }}</span><span>{{ measuredAt ? tr('probeAt')+' '+displayTime(measuredAt) : tr('notChecked') }}</span></div>
             </section>
             <div v-if="filteredNodes.length && viewMode === 'card'" class="sc-view-grid grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
                 <ManualNodeCard v-for="node in filteredNodes" :key="node.id" :node="node" read-only>
                     <template #managed-actions>
-                        <span class="mr-auto text-xs tabular-nums" :class="healthFor(node.name).status==='reachable'?'text-emerald-600':'text-gray-500'">
-                            {{ healthFor(node.name).status==='reachable' ? healthFor(node.name).rttMs+' ms' : tr(healthFor(node.name).status==='no-response'?'noResponse':'unknown') }}
+                        <span class="mr-auto text-xs tabular-nums" :class="localFor(node.name).status==='reachable'?'text-emerald-600':'text-gray-500'">
+                            {{ localFor(node.name).status==='reachable' ? localFor(node.name).rttMs+' ms' : tr(localFor(node.name).status==='no-response'?'noResponse':'unknown') }}
                         </span>
                         <CopyButton variant="soft" size="sm" :label="tr('copyConfig')" :title="tr('copyClash')" :value="canImport ? node.clash : ''" :disabled="!canImport" /></template>
                 </ManualNodeCard>
@@ -293,7 +297,7 @@ function qrcode(url, title) {
                         <tr v-for="node in filteredNodes" :key="node.id">
                             <td class="px-3 sm:px-5 py-3"><span class="flex items-center gap-2 font-semibold break-words"><img v-if="managedNodeFlag(node.name)" :src="'/icons/flags/'+managedNodeFlag(node.name)+'.svg'" class="w-5 h-4 object-cover rounded-sm shrink-0 border border-black/10" alt="" data-testid="node-flag"/>{{ managedNodeName(node.name, locale) }}</span></td>
                             <td class="hidden sm:table-cell px-2 sm:px-5 py-3"><span class="rounded-md bg-gray-100 dark:bg-white/10 text-xs px-2 py-1">{{ node.type.toUpperCase() }}</span></td>
-                            <td class="px-2 sm:px-5 py-3 text-xs"><span class="inline-flex items-center gap-1.5 whitespace-nowrap" :class="healthFor(node.name).status==='reachable'?'text-emerald-600 dark:text-emerald-400':healthFor(node.name).status==='no-response'?'text-amber-600':'text-gray-500'"><span class="w-2 h-2 rounded-full bg-current shrink-0"></span>{{ tr(healthFor(node.name).status==='reachable'?'confirmed':healthFor(node.name).status==='no-response'?'noResponse':'unknown') }}</span><span v-if="healthFor(node.name).status==='reachable'" class="block sm:inline sm:ml-2 text-gray-500 tabular-nums">{{ healthFor(node.name).rttMs }} ms</span></td>
+                            <td class="px-2 sm:px-5 py-3 text-xs"><span class="inline-flex items-center gap-1.5 whitespace-nowrap" :class="localFor(node.name).status==='reachable'?'text-emerald-600 dark:text-emerald-400':localFor(node.name).status==='no-response'?'text-amber-600':'text-gray-500'"><span class="w-2 h-2 rounded-full bg-current shrink-0"></span>{{ tr(localFor(node.name).status==='reachable'?'confirmed':localFor(node.name).status==='no-response'?'noResponse':'unknown') }}</span><span v-if="localFor(node.name).status==='reachable'" class="block sm:inline sm:ml-2 text-gray-500 tabular-nums">{{ localFor(node.name).rttMs }} ms</span></td>
                             <td class="px-3 sm:px-5 py-3 text-right"><CopyButton variant="soft" size="sm" :label="tr('copyConfig')" :title="tr('copyClash')" :value="canImport ? node.clash : ''" :disabled="!canImport" /></td>
                         </tr>
                     </tbody>
