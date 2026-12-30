@@ -10,7 +10,7 @@ function reply(status, data = {}) {
 
 async function upstream(path, key, body) {
     return fetch(host+path, {
-        method:body ? 'POST' : 'GET', body, redirect:'error',
+        method:body ? 'POST' : 'GET', body, redirect:'manual',
         headers:{'Cache-Control':'no-store',Authorization:'Bearer '+key, 'Content-Type':'application/json', Origin:origin},
         signal:AbortSignal.timeout(8500)
     })
