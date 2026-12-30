@@ -83,7 +83,7 @@
                             isActive(item.path) ? 'scale-105' : 'opacity-75 group-hover:opacity-100'
                         "
                     />
-                    <span class="relative z-10">{{ item.key ? t(item.key) : item.name }}</span>
+                    <span class="relative z-10">{{ t(item.key) }}</span>
                 </router-link>
             </nav>
 
@@ -121,7 +121,7 @@
 
                 <span
                     class="text-[clamp(0.625rem,2.6vw,0.75rem)] font-medium tracking-tight leading-tight text-center"
-                    >{{ item.key ? t(item.key) : item.name }}</span
+                    >{{ t(item.key) }}</span
                 >
             </router-link>
         </div>

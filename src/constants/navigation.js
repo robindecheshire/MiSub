@@ -30,6 +30,4 @@ export const MAIN_NAV_ITEMS = [
         path: '/dashboard/settings',
         iconPath: NAV_ICONS.settings,
     },
-    { name: '用量与导入', path: '/account', iconPath: NAV_ICONS.subscriptions },
-    { name: '使用教程', path: '/help', iconPath: NAV_ICONS.groups },
 ];
