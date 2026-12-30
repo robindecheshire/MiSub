@@ -19,16 +19,8 @@
     const uiStore = useUIStore();
     const { t } = useI18n();
 
-    const formats = [
-        'universal',
-        'Base64',
-        'Clash',
-        'singbox-new',
-        'singbox-legacy',
-        'Surge',
-        'Loon',
-    ];
-    const selectedFormat = ref('universal');
+    const formats = ['Clash', 'Shadowrocket'];
+    const selectedFormat = ref('Clash');
     const selectedId = ref('default');
 
     const formatLabel = (format) => {
@@ -123,7 +115,7 @@
             return `${baseUrl}?singbox&sbver=legacy`;
         }
 
-        const targetMapping = { QuanX: 'quanx' };
+        const targetMapping = { QuanX: 'quanx', Shadowrocket: 'base64' };
         const formatKey = targetMapping[selectedFormat.value] || selectedFormat.value.toLowerCase();
         return `${baseUrl}?${formatKey}`;
     });
