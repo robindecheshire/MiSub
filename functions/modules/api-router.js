@@ -1,4 +1,5 @@
 import {panelRequest} from './swift-panel.js'
+import { swiftWorkspace } from './swift-workspace.js';
 /**
  * API路由处理模块
  * 处理所有API请求的路由分发
@@ -96,6 +97,7 @@ export async function handleApiRequest(request, env, context = null) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/^\/api/, '');
 
+    if (path === '/swift/v1/workspace') return swiftWorkspace(request);
     if (path.startsWith('/swift/')) return panelRequest(request,env,path.slice(6));
 
     if (path === '/external-nodes-callback') {

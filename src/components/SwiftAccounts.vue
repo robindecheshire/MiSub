@@ -4,6 +4,7 @@ import {loadAdminLink, SWIFT_SUBSCRIPTION_ORIGIN as host} from '../lib/adminLink
 const resolveLink = account => loadAdminLink(host,account,expired)
 import SwiftImport from './SwiftImport.vue'
 import SwiftDownloads from './SwiftDownloads.vue'
+import SwiftWorkspace from './SwiftWorkspace.vue'
 const remaining = u => Math.max(0,u.total-u.up-u.down)
 const pct = u => u.total ? 100*remaining(u)/u.total : 0
 import { ref, onBeforeUnmount, onMounted } from 'vue'
@@ -52,6 +53,7 @@ async function request(change=null){
         })
         if(!res.ok){
             if(props.admin && [401,403].includes(res.status)){expired();return}
+            if(!props.admin && [401,403].includes(res.status))lock()
             if(res.status===409)draft.value=null
             note.value=({401:'凭据无效',403:'凭据无效或无权访问',409:'其他会话已修改，请刷新后重试',503:'计量暂时离线，请稍后刷新'})[res.status]||'请求失败，请检查输入'
             return
@@ -97,10 +99,10 @@ async function request(change=null){
       </template>
     </div>
     <form v-else-if="!data" @submit.prevent="unlock">
-      <p>{{'输入专属 HTTPS 链接即可查看用量和导入配置，无需登录。'}}</p>
+      <p>使用专属订阅链接登录，访问自己的用量、订阅和节点。</p>
       <div class="line">
         <input v-model="input" type="password" autocomplete="off" required placeholder="https://…" aria-label="订阅链接" class="flex-1">
-        <button class="primary" :disabled="busy">{{busy?'查询中…':'查看订阅'}}</button>
+        <button class="primary" :disabled="busy">{{busy?'登录中…':'登录'}}</button>
       </div>
     </form>
     <template v-else>
@@ -156,6 +158,12 @@ async function request(change=null){
     </template>
     <div role="status" class="mt-3">{{note}}</div>
   </section>
+  <SwiftWorkspace
+    v-if="!admin && data?.users.some(u => status(u) === '正常')"
+    :key="token"
+    :token="token"
+    :subscription="host+'/s/'+token"
+  />
   <SwiftDownloads v-if="!admin" />
   </div>
 </template>

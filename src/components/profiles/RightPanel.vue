@@ -166,10 +166,10 @@
         }
         const baseProfileName =
             selectedId.value === 'default'
-                ? 'MiSub'
+                ? 'Swift Cloud'
                 : (props.profiles || []).find(
                       (p) => getProfileShareIdentifier(p) === selectedId.value
-                  )?.name || 'MiSub';
+                  )?.name || 'Swift Cloud';
         const profileName = `${baseProfileName} (${singboxVersionLabel.value})`;
         return `sing-box://import-remote-profile?url=${encodeURIComponent(subLink.value)}#${encodeURIComponent(profileName)}`;
     });
