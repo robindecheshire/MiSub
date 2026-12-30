@@ -11,8 +11,8 @@ const { t } = useI18n();
 const formats = [
     { id: 'Clash', label: 'Clash', icon: 'clash-original.png', key: 'clash' },
     { id: 'Shadowrocket', label: 'Shadowrocket', icon: 'shadowrocket-official.jpg', key: 'shadowrocket' },
-    { id: 'Surge', label: 'Surge', icon: 'surge-official.jpg', key: 'surge' },
-    { id: 'QuantumultX', label: 'Quantumult X', icon: 'quantumultx-official.jpg', key: 'quanx' },
+    { id: 'Surge', label: 'Surge', icon: 'surge-brand-official.png', key: 'surge' },
+    { id: 'QuantumultX', label: 'Quantumult X', icon: 'quantumultx-brand-official.png', key: 'quanx' },
     { id: 'Singbox', label: 'sing-box', icon: 'singbox-official.png', key: 'singbox' },
     { id: 'Surfboard', label: 'Surfboard', icon: 'surfboard-official.png', key: 'surfboard' },
     { id: 'V2Ray', label: 'V2Ray', icon: 'v2rayng-official.png', key: 'base64' },
@@ -70,7 +70,7 @@ function showQr() {
                 class="inline-flex flex-none max-w-full min-w-0 items-center justify-center gap-1.5 px-2.5 py-2 min-h-11 text-sm font-semibold misub-radius-pill border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/40 bg-white dark:bg-gray-800/60 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-white/10 hover:bg-primary-50 hover:border-primary-300 hover:text-primary-700 dark:hover:bg-gray-800"
                 @click="selected = format.id"
             >
-                <img :src="'/icons/clients/' + format.icon" class="h-6 w-6 rounded-full shrink-0 bg-white object-contain" alt="" />
+                <img :src="'/icons/clients/' + format.icon" class="h-6 w-6 rounded-full shrink-0 bg-white object-contain" :class="{ 'grayscale brightness-200': format.id === 'Surfboard' }" alt="" />
                 <span class="break-words text-left min-w-0">{{ format.label }}</span>
             </a>
         </div>

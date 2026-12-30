@@ -46,6 +46,8 @@ it('shows the authenticated subscription and copies the selected format in one c
     await login()
     expect(router.currentRoute.value.path).toBe('/dashboard')
     expect(workspaceView.text()).toContain('197 GB')
+    expect(workspaceView.text()).toContain('订阅状态')
+    expect(workspaceView.text()).not.toContain('订阅健康')
     expect(workspaceView.text()).toContain('导入订阅链接')
     expect(workspaceView.text()).not.toContain('生成订阅链接')
     expect(workspaceView.text()).not.toContain('新手使用指南')

@@ -20,7 +20,7 @@ describe('integrated managed link card', () => {
         expect(grid.classes()).toContain('flex-wrap');
         expect(grid.findAll('a')).toHaveLength(7);
         expect(grid.findAll('a').every(button => button.classes().includes('flex-none') && !button.classes().includes('w-full'))).toBe(true);
-        for (const [id, filename] of [['Clash','clash-original.png'], ['QuantumultX','quantumultx-official.jpg'], ['Singbox','singbox-official.png'], ['Surfboard','surfboard-official.png'], ['V2Ray','v2rayng-official.png'], ['Shadowrocket','shadowrocket-official.jpg'], ['Surge','surge-official.jpg']]) {
+        for (const [id, filename] of [['Clash','clash-original.png'], ['QuantumultX','quantumultx-brand-official.png'], ['Singbox','singbox-official.png'], ['Surfboard','surfboard-official.png'], ['V2Ray','v2rayng-official.png'], ['Shadowrocket','shadowrocket-official.jpg'], ['Surge','surge-brand-official.png']]) {
             expect(wrapper.get('[data-format='+id+'] img').attributes('src')).toBe('/icons/clients/'+filename);
         }
         wrapper.unmount();

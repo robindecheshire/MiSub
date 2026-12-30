@@ -118,7 +118,7 @@ function qrcode(url, title) {
                             </span>
                             <span v-if="admin" data-testid="admin-role-badge" class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600 dark:bg-white/10 dark:text-gray-300">管理员</span>
                         </div>
-                        <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-400 flex flex-wrap items-center gap-x-2 gap-y-1">概览订阅健康与节点容量 <span class="hidden sm:inline">|</span> <span>上次更新: {{ syncedAt }}</span></p>
+                        <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-400 flex flex-wrap items-center gap-x-2 gap-y-1">概览订阅状态与节点容量 <span class="hidden sm:inline">|</span> <span>上次更新: {{ syncedAt }}</span></p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
                         <button :class="button" :disabled="loading" @click="refresh">刷新数据</button>
@@ -137,7 +137,7 @@ function qrcode(url, title) {
                 <div class="lg:col-span-2 space-y-6">
                     <section :class="card">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                            <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2"><BaseIcon :path="NAV_ICONS.dashboard" className="h-5 w-5 text-primary-500" />订阅健康</h2>
+                            <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2"><BaseIcon :path="NAV_ICONS.dashboard" className="h-5 w-5 text-primary-500" />订阅状态</h2>
                             <span class="text-xs text-gray-500">{{ active ? '1 项订阅已启用' : '订阅不可用' }}</span>
                         </div>
                         <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gray-100 bg-gray-50/80 p-4 dark:border-white/10 dark:bg-white/5">

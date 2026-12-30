@@ -1,98 +1,66 @@
 <script setup>
-    import SwiftDownloads from '../components/SwiftDownloads.vue';
-    const stats = [
-        { label: '节点地区', value: '3 地', note: '日本 / 美国 / 新加坡', color: '#e11d2e', icon: '◎' },
-        { label: '线路数量', value: '8 条', note: '每人完整线路', color: 'var(--color-orange-700)', icon: '≡' },
-        { label: '月流量', value: '按账户', note: '三地共享计量', color: 'var(--color-amber-700)', icon: '◐' },
-        { label: '导入格式', value: '4 种', note: 'Clash / V2Ray / Shadowrocket / Surge', color: '#f97316', icon: '▣' },
-    ];
-    const clients = [
-        {
-            name: 'Clash（Windows / macOS / Android）',
-            steps: [
-                '复制管理员发给你的订阅链接，或在面板里点「Clash → 一键导入 Clash」',
-                'Clash Verge：左侧「订阅」→ 粘贴链接 → 导入',
-                '在「代理」里选一个节点，开启系统代理即可',
-                '更新订阅：订阅卡片上点刷新按钮',
-            ],
-        },
-        {
-            name: 'V2Ray（v2rayN / v2rayNG）',
-            steps: [
-                '在便捷导入中选择 V2Ray。Android 可选择一键导入 v2rayNG。',
-                '使用 v2rayN 时，复制 V2Ray 链接，在「订阅分组」中新增分组并粘贴地址。',
-                '保存后更新订阅，选择线路。如客户端无法识别某种协议，请使用支持该协议的版本。',
-            ],
-        },
-        {
-            name: 'Shadowrocket（iOS）',
-            steps: [
-                '复制订阅链接，或在面板里点「Shadowrocket → 一键导入 Shadowrocket」',
-                '打开 Shadowrocket，右上角 + → 类型选 Subscribe → 粘贴链接 → 完成',
-                '选中订阅里的节点，打开顶部开关',
-                '更新订阅：左滑订阅 → 更新',
-            ],
-        },
-        {
-            name: 'Surge（iOS / macOS）',
-            steps: [
-                '复制订阅链接，或在面板里点「Surge → 一键导入 Surge」',
-                'Surge 首页「从 URL 下载配置」→ 粘贴链接',
-                '选中配置后开启开关',
-            ],
-        },
-    ];
+import SwiftDownloads from '../components/SwiftDownloads.vue';
+const clients = [
+    { name: 'Clash / Mihomo', supported: 'Clash Verge Rev、Clash Party、FlClash、ClashMI、ClashBox、Clash Meta for Android', steps: [
+        '安装适合设备的客户端，进入仪表盘点击 Clash，若浏览器询问是否打开客户端，确认即可。',
+        '也可以复制订阅链接，在客户端的订阅或配置页面选择从 URL 导入，保存并更新。',
+        '选择节点，并在客户端开启所需的连接模式。'] },
+    { name: 'V2Ray', supported: 'v2rayN、v2rayNG', steps: [
+        'Android 设备可以点击仪表盘的 V2Ray 直接导入 v2rayNG。',
+        'v2rayN 或未自动打开时，点击 V2Ray 后复制专用链接，在客户端的订阅分组添加地址并更新。',
+        '选择一个客户端支持的节点后连接。'] },
+    { name: 'Shadowrocket', supported: 'iOS', steps: [
+        '点击仪表盘的 Shadowrocket，确认打开应用并添加订阅。',
+        '手动导入时复制 Shadowrocket 专用链接，在应用右上角添加 Subscribe，再更新订阅。',
+        '选择可用节点，打开连接开关。'] },
+    { name: 'Surge', supported: 'iOS、macOS', steps: [
+        '点击仪表盘的 Surge，确认从 URL 导入配置。',
+        '手动导入时复制 Surge 专用链接，在配置页面选择从 URL 下载并保存。',
+        '选择导入的配置并开启连接。'] },
+    { name: 'Quantumult X', supported: 'iOS、macOS', steps: [
+        '点击仪表盘的 Quantumult X，确认添加远程服务器资源。',
+        '若未唤起客户端，可复制对应链接，在服务器资源中手动添加并更新。',
+        '目前订阅提供兼容的 Shadowsocks 节点。'] },
+    { name: 'sing-box', supported: '官方图形客户端', steps: [
+        '点击仪表盘的 sing-box，确认导入远程配置。',
+        '手动导入时复制 sing-box 专用地址，新建 Remote Profile 并更新。',
+        '当前提供 SS 和 VLESS，暂不提供 HY2。'] },
+    { name: 'Surfboard', supported: 'Android', steps: [
+        '点击仪表盘的 Surfboard，确认导入配置。',
+        '手动导入时复制 Surfboard 专用链接，在配置页面选择从 URL 导入。',
+        '选择导入的配置，启动连接。'] },
+];
 </script>
 
 <template>
-    <main class="mx-auto max-w-3xl px-4 py-10">
-        <RouterLink to="/account" class="mb-5 inline-block rounded-full bg-red-600 px-5 py-3 text-white">查看用量与一键导入 →</RouterLink>
-        <div class="rounded-lg bg-red-600 px-4 py-3 text-sm font-medium text-white">
-            新手上路？先看下面对应客户端的导入步骤，轻松上手！
-        </div>
-        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div v-for="stat in stats" :key="stat.label" class="rounded-lg bg-white p-4 shadow-sm dark:bg-gray-800">
-                <div class="flex items-center gap-3">
-                    <div class="flex h-12 w-12 items-center justify-center rounded-xl text-white" :style="{ background: stat.color }">
-                        {{ stat.icon }}
-                    </div>
-                    <div>
-                        <div class="text-xs text-gray-500 dark:text-gray-400">{{ stat.label }}</div>
-                        <div class="text-xl font-bold text-gray-900 dark:text-white">{{ stat.value }}</div>
-                    </div>
-                </div>
-                <div class="mt-3 rounded bg-gray-50 px-2 py-1 text-xs text-gray-500 dark:bg-white/5 dark:text-gray-400">{{ stat.note }}</div>
-            </div>
-        </div>
-        <h1 class="mt-8 text-2xl font-bold text-gray-900 dark:text-white">使用教程</h1>
-        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-            订阅仅限本人使用，请妥善保管链接。更换设备时可以使用原链接重新导入。
-        </p>
-
-        <section
-            class="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 dark:border-red-500/30 dark:bg-red-500/10"
-        >
-            <h2 class="text-sm font-semibold text-red-700 dark:text-red-300">公告</h2>
-            <p class="mt-1 text-sm text-red-600 dark:text-red-200">
-                节点覆盖日本、美国、新加坡。维护或线路变更会在这里通知。
-            </p>
-        </section>
+    <main class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6" data-testid="swift-help-page">
+        <header>
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">使用教程</h1>
+            <p class="mt-3 text-sm leading-relaxed text-gray-500 dark:text-gray-400">先下载适合设备的客户端，再返回仪表盘使用对应的快速导入入口。订阅仅限本人使用，请妥善保管专属链接。</p>
+        </header>
 
         <SwiftDownloads />
-        <section v-for="client in clients" :key="client.name" class="mt-8">
-            <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{{ client.name }}</h2>
-            <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-                <li v-for="step in client.steps" :key="step">{{ step }}</li>
-            </ol>
+
+        <section aria-labelledby="import-instructions">
+            <h2 id="import-instructions" class="mb-4 text-xl font-semibold text-gray-900 dark:text-white">导入说明</h2>
+            <div class="grid gap-x-10 gap-y-5 grid-cols-1 lg:grid-cols-2">
+                <article v-for="client in clients" :key="client.name" class="border-t border-gray-200/80 dark:border-gray-700 pt-4 min-w-0">
+                    <h3 class="text-base font-semibold text-gray-900 dark:text-white">{{ client.name }}</h3>
+                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ client.supported }}</p>
+                    <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                        <li v-for="step in client.steps" :key="step">{{ step }}</li>
+                    </ol>
+                </article>
+            </div>
         </section>
 
-        <section class="mt-8">
+        <section class="border-t border-gray-200/80 dark:border-gray-700 pt-5">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">常见问题</h2>
             <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-                <li>导入后没节点：先更新一次订阅，还不行就找管理员。</li>
-                <li>某个节点连不上：换同地区的另一条线路，节点会不定期维护。</li>
-                <li>流量查询：在「我的订阅」查看本月已用和剩余额度。</li>
-                <li>不要把订阅链接分享给别人，请妥善保管。</li>
+                <li>没有节点：先更新订阅，检查客户端支持格式和账户额度。</li>
+                <li>连接异常：尝试其他可用线路，仍有问题请联系管理员。</li>
+                <li>用量和剩余流量在仪表盘查看；更换设备时可使用原链接重新导入。</li>
+                <li>链接为个人凭证，请勿转发。若怀疑泄露，请联系管理员处理。</li>
             </ul>
         </section>
     </main>

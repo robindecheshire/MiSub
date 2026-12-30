@@ -1,3 +1,4 @@
+import { SWIFT_CLIENTS, findSwiftClient } from '../../../src/constants/swift-clients.js';
 import {
     createJsonResponse,
     createErrorResponse,
@@ -61,7 +62,7 @@ const LEGACY_ICON_ALIASES = {
     '/icons/clients/clashbox.png': '/icons/clients/clashbox.svg',
 };
 
-const DEFAULT_CLIENTS = [
+const LEGACY_DEFAULT_CLIENTS = [
     {
         id: 'clash-verge-rev',
         name: 'Clash Verge Rev',
@@ -154,6 +155,11 @@ const DEFAULT_CLIENTS = [
     },
 ];
 
+const DEFAULT_CLIENTS = SWIFT_CLIENTS.map(client => ({
+    description: '', version: null, repo: null,
+    ...(LEGACY_DEFAULT_CLIENTS.find(old => old.id === client.id) || {}),
+    ...client,
+}));
 const DEFAULT_ICON_BY_ID = DEFAULT_CLIENTS.reduce((map, client) => {
     map[client.id] = client.icon;
     return map;
@@ -162,6 +168,12 @@ const DEFAULT_ICON_BY_ID = DEFAULT_CLIENTS.reduce((map, client) => {
 function migrateClientIcons(clients) {
     let updated = false;
     const nextClients = clients.map((client) => {
+        const official = findSwiftClient(client);
+        if (official) {
+            if (client.icon === official.icon) return client;
+            updated = true;
+            return { ...client, icon: official.icon };
+        }
         const legacyIcon = LEGACY_CLIENT_ICONS[client.id];
         const defaultIcon = DEFAULT_ICON_BY_ID[client.id];
         if (!defaultIcon) return client;

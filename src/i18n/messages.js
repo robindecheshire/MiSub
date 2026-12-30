@@ -579,7 +579,7 @@ export const messages = {
             saveSuccessStatus: '保存成功',
             unsavedPending: '有未保存的更改',
             title: '仪表盘',
-            subtitle: '概览订阅健康、节点容量与生成链接',
+            subtitle: '概览订阅状态、节点容量与生成链接',
             lastUpdate: '上次更新',
             never: '从未',
             readiness: {
