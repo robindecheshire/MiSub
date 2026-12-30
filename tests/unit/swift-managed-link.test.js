@@ -15,6 +15,11 @@ const view = (props, locale = 'zh-CN') => mount(SwiftManagedLink, {
 describe('integrated managed link card', () => {
     it('renders the authentic bundled brand artwork rather than generic client placeholders', () => {
         const wrapper = view({subscription: link, active: true});
+        const grid = wrapper.get('[data-testid="managed-format-grid"]');
+        expect(grid.classes()).toContain('grid');
+        expect(grid.classes()).toContain('min-[350px]:grid-cols-2');
+        expect(grid.findAll('button')).toHaveLength(8);
+        expect(grid.findAll('button').every(button => button.classes().includes('w-full'))).toBe(true);
         for (const [id, filename] of [['Clash','clash-original.png'], ['QuantumultX','quantumultx-official.jpg'], ['Singbox','singbox-official.png'], ['Surfboard','surfboard-official.png'], ['V2Ray','v2rayng-official.png'], ['Shadowrocket','shadowrocket-official.jpg'], ['Surge','surge-official.jpg']]) {
             expect(wrapper.get('[data-format='+id+'] img').attributes('src')).toBe('/icons/clients/'+filename);
         }

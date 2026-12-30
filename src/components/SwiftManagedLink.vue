@@ -78,11 +78,11 @@ function showQr() {
             <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ t('dashboard.linkCard.managedSelectFormat') }}</span>
             <RouterLink to="/help" class="shrink-0 text-xs font-medium text-gray-500 hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-400">{{ t('dashboard.linkCard.managedHelp') }} ↗</RouterLink>
         </div>
-        <div class="flex flex-wrap gap-2" role="group" :aria-label="t('dashboard.linkCard.managedSelectFormat')">
+        <div class="grid grid-cols-1 min-[350px]:grid-cols-2 gap-2 w-full" data-testid="managed-format-grid" role="group" :aria-label="t('dashboard.linkCard.managedSelectFormat')">
             <button
                 v-for="format in formats" :key="format.id" type="button"
                 :data-format="format.id" :aria-pressed="selected === format.id"
-                class="min-w-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-10 text-xs font-semibold misub-radius-pill border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/40"
+                class="w-full min-w-0 inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-2 min-h-11 text-xs font-semibold misub-radius-pill border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/40"
                 :class="selected === format.id
                     ? 'bg-primary-600 border-primary-600 text-white shadow-sm shadow-primary-500/20'
                     : 'bg-white dark:bg-gray-800/60 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-white/10 hover:bg-primary-50 hover:border-primary-200 dark:hover:bg-gray-800'"
