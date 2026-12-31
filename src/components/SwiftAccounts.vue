@@ -101,7 +101,7 @@ async function request(change=null){
     <h1>{{ t('swiftAccount.welcome') }}</h1>
     <p>{{ t('swiftAccount.intro') }}</p>
     <h3>{{ t('swiftAccount.traffic') }}</h3>
-    <div class="regions"><span>{{ t('swiftAccount.tokyo') }} · 3</span><span>{{ t('swiftAccount.oregon') }} · 2</span><span>{{ t('swiftAccount.singapore') }} · 3</span></div>
+    <div class="regions"><span>{{ t('swiftAccount.tokyo') }} · 3</span><span>{{ t('swiftAccount.oregon') }} · 2</span></div>
     <p>{{ t('swiftAccount.metering') }}</p>
     <p>{{ t('swiftAccount.quota') }}</p>
     <h3>{{ t('swiftAccount.reminders') }}</h3>
@@ -188,7 +188,7 @@ async function request(change=null){
         <p v-else>{{u.total?'本月额度已用完，重置后可继续使用。':'订阅已暂停，暂时无法导入。'}}</p>
       </article>
       <p v-if="admin && !allocated.length">暂无已分配成员。</p>
-      <p v-if="admin">每位成员的额度在三地共享，每月 1 日北京时间 08:00 重置。调整后请等待计量同步。</p>
+      <p v-if="admin">每位成员的额度在各地区共享，每月 1 日北京时间 08:00 重置。调整后请等待计量同步。</p>
     </template>
     <div v-if="note" role="status" class="mt-3">{{note}}</div>
   </section>
